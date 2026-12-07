@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geometrie EN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{/* plan: pagina de caiet de matematica; cerneala albastra pentru text, marker galben pentru ce conteaza, creion portocaliu pe figuri */
+--ink:#1c2f6e;--ink2:#4a5a94;--hi:#ffd84d;--acc:#c75f00;--paper:#f6f8fd;--card:#fff;--rule:#c9d5ee;--soft:#dde5f5;--muted:#6a748f;--red:#cf3038;--ok:#128a5c;
+--font:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--disp:"Fredoka","Nunito",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;color:var(--ink);font:15.5px/1.5 var(--font);background-color:var(--paper);background-image:linear-gradient(#e7edf9 1px,transparent 1px),linear-gradient(90deg,#e7edf9 1px,transparent 1px);background-size:22px 22px}
+main,header.top,nav.tabs,footer{max-width:720px;margin:0 auto}
+main{padding:0 16px 24px;display:flex;flex-direction:column;gap:14px}
+h2{font:600 22px/1.2 var(--disp);margin:6px 0 0;text-wrap:balance}
+h3{font:600 18px/1.25 var(--disp);margin:0}
+p{margin:0}
+.lead{color:var(--ink2)}
+.view{display:flex;flex-direction:column;gap:14px;padding-top:8px}
+.js .view{display:none}.js .view.on{display:flex}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.cap{font-size:11.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--ink2)}
+.btn{font:700 14.5px var(--font);color:var(--ink);background:#fff;border:1.5px solid var(--rule);border-radius:10px;padding:9px 15px;cursor:pointer}
+.btn:hover{border-color:var(--ink);background:#f3f6fd}.btn:disabled{color:#a9b0c4;cursor:default}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chips,.row{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:700 13.5px var(--font);color:var(--ink2);background:#fff;border:1.5px solid var(--rule);border-radius:999px;padding:7px 13px;cursor:pointer}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.top{padding:14px 16px 10px}
+.hero{background:#fff linear-gradient(90deg,transparent 15px,#f3a9ad 15px,#f3a9ad 17px,transparent 17px);border:1px solid var(--rule);border-radius:16px;padding:14px 14px 14px 30px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.brand{display:flex;gap:12px;align-items:center;flex:1 1 230px}
+.brand svg{flex:none}
+.brand h1{margin:0;font:600 27px/1.05 var(--disp)}
+.brand p{color:var(--ink2);font-size:13.5px;font-weight:600;line-height:1.3;margin-top:3px}
+.tiles{display:flex;gap:8px;flex:1 1 260px}
+.tile{flex:1;background:#fff3c4;border-radius:10px;padding:7px 10px}
+.tile b{display:block;font:600 20px/1.15 var(--disp);font-variant-numeric:tabular-nums}
+.tile span{font-size:11.5px;font-weight:700;color:var(--ink2);line-height:1.25;display:block}
+nav.tabs{position:sticky;top:0;z-index:5;padding:6px 16px 8px;background:var(--paper)}
+nav.tabs div{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;background:#e6ecf7;border:1px solid var(--rule);border-radius:14px;padding:4px}
+nav.tabs a{text-align:center;text-decoration:none;font-weight:800;font-size:13px;color:var(--ink2);padding:9px 2px 10px;border-radius:10px;position:relative}
+nav.tabs a.on{background:var(--ink);color:#fff}
+nav.tabs a.on::after{content:"";position:absolute;left:28%;right:28%;bottom:4px;height:3px;border-radius:2px;background:var(--hi)}
+</style>
+<header class="top">
+ <div class="hero">
+  <div class="brand">
+   <svg width="50" height="50" viewBox="0 0 50 50" aria-hidden="true"><path d="M8 42V8l34 34z" fill="#ffd84d" stroke="#1c2f6e" stroke-width="2.6" stroke-linejoin="round"/><path d="M8 33h9v9" fill="none" stroke="#1c2f6e" stroke-width="2"/><path d="M16 36V24l12 12z" fill="#fff" stroke="#1c2f6e" stroke-width="2" stroke-linejoin="round"/></svg>
+   <div><h1>Geometrie EN</h1><p>Teoreme, exerciții și modelul oficial 2027 · clasa a VIII-a</p></div>
+  </div>
+  <div class="tiles">
+   <div class="tile"><b>13</b><span>teoreme de stăpânit</span></div>
+   <div class="tile"><b>45 / 90</b><span>puncte vin din geometrie</span></div>
+   <div class="tile"><b>9 itemi</b><span>6 grilă și 3 probleme</span></div>
+  </div>
+ </div>
+</header>
+<nav class="tabs" aria-label="Secțiuni"><div>
+ <a href="#teoreme" class="on">Teoreme</a><a href="#grila">Grilă</a><a href="#probleme">Probleme</a><a href="#figuri">Figuri</a><a href="#examen">Examen</a>
+</div></nav>
+
+<main>
+
+<style>
+#thBox{display:flex;flex-direction:column;gap:12px;scroll-margin-top:64px}
+.card.list{gap:0}.card.list .cap{margin-bottom:4px}
+.throw{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:0;border-top:1px solid #e9eef8;padding:10px 2px;font:inherit;color:inherit;cursor:pointer}
+.throw:first-of-type{border-top:0}
+.throw b{display:block;font-weight:800}.throw small{color:var(--ink2);font-size:13.5px;font-weight:600}
+.pips{display:flex;gap:4px;flex:none}
+.pips i{width:12px;height:12px;border-radius:50%;border:2px solid var(--rule);background:#fff}
+.pips i.on{background:var(--ok);border-color:var(--ok)}
+.formula{font:600 20px/1.3 var(--disp);text-align:center;background:#fff3c4;border-radius:10px;padding:10px}
+.tip{background:#f2f5fb;border-left:4px solid var(--ink);border-radius:0 10px 10px 0;padding:9px 12px;font-size:14.5px}
+.tip b{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.7px}
+.tip.trap{border-color:var(--red);background:#fdf5f5}
+.app{margin:6px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.opts.one{grid-template-columns:1fr}
+</style>
+<section class="view" id="v-teoreme">
+ <h2>Teoremele care aduc puncte</h2>
+ <p class="lead">Pentru fiecare teoremă: figura, formula, semnalul după care o recunoști în test și exerciții cu numere noi de fiecare dată.</p>
+ <div id="thBox"></div>
+</section>
+
+<style>
+.bar{display:flex;gap:3px;height:46px}
+.bar div{border-radius:8px;display:grid;place-items:center;font-size:12px;font-weight:800;border:1px solid var(--rule);background:#fff;color:var(--muted)}
+.bar .alg{background:#dfe7f7;color:var(--ink2)}
+.bar .geo{background:var(--hi);border-color:#e0b92e;color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--ink2)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid var(--rule)}
+.facts{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.need{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.need li{display:grid;grid-template-columns:44px 1fr auto;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #e9eef8}
+.need li:first-child{border-top:0}
+.need b{font-variant-numeric:tabular-nums;color:var(--ink2);font-size:13px}
+.need a{font-weight:700;font-size:13px;color:var(--ink);white-space:nowrap}
+.need small{display:block;color:var(--muted);font-size:12px}
+.prog{display:flex;flex-direction:column;gap:7px}
+.prog div{display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-size:13px}
+.prog span{color:var(--muted);font-variant-numeric:tabular-nums}
+.prog i{grid-column:1/-1;height:6px;border-radius:3px;background:#e6ecf7;overflow:hidden;display:block}
+.prog i u{display:block;height:100%;background:var(--ok)}
+</style>
+<section class="view" id="v-examen">
+ <h2>Jumătate din notă se joacă la geometrie</h2>
+ <div class="card">
+  <span class="cap">Cele 100 de puncte ale testului</span>
+  <div class="bar" role="img" aria-label="10 puncte din oficiu, 30 Subiectul I, 30 Subiectul II geometrie, 15 algebră și 15 geometrie la Subiectul III">
+   <div style="flex:10">10</div><div class="alg" style="flex:30">I · 30</div><div class="geo" style="flex:30">II · 30</div><div class="alg" style="flex:15">15</div><div class="geo" style="flex:15">15</div>
+  </div>
+  <div class="legend"><span><i style="background:#fff"></i>din oficiu</span><span><i style="background:#dfe7f7"></i>aritmetică și algebră</span><span><i style="background:var(--hi)"></i>geometrie</span></div>
+  <ul class="facts">
+   <li><b>Subiectul I și II:</b> 12 itemi grilă, 5 puncte sau 0. Contează doar litera aleasă.</li>
+   <li><b>Subiectul III:</b> 6 probleme cu rezolvare completă, fiecare cu a) 2p și b) 3p. Aici primești puncte și pentru pași parțiali corecți.</li>
+   <li>Nota este punctajul total împărțit la 10.</li>
+  </ul>
+ </div>
+ <div class="card">
+  <span class="cap">Ce cere modelul 2027 la geometrie</span>
+  <ul class="need">
+   <li><b>II.1</b><span>Simetricul unui punct față de alt punct</span><a href="#grila">Exersează</a></li>
+   <li><b>II.2</b><span>Unghiuri formate de drepte paralele cu o secantă</span><a href="#grila">Exersează</a></li>
+   <li><b>II.3</b><span>Triunghi isoscel: laturi din perimetru</span><a href="#grila">Exersează</a></li>
+   <li><b>II.4</b><span>Aria paralelogramului cu un unghi de 45°</span><a href="#figuri">Vezi figura</a></li>
+   <li><b>II.5</b><span>Unghi înscris în cerc și arce egale</span><a href="#grila">Exersează</a></li>
+   <li><b>II.6</b><span>Unghiul a două drepte în cub</span><a href="#corpuri">Rotește cubul</a></li>
+   <li><b>III.4</b><span>Dreptunghi: centru de greutate, asemănare, Pitagora<small>cea mai lungă demonstrație de geometrie plană</small></span><a href="#probleme">Pas cu pas</a></li>
+   <li><b>III.5</b><span>Trapez: cosinus, înălțime, arie</span><a href="#probleme">Pas cu pas</a></li>
+   <li><b>III.6</b><span>Piramidă cu baza romb: plane paralele și distanța dintre ele</span><a href="#probleme">Pas cu pas</a></li>
+  </ul>
+ </div>
+ <div class="card">
+  <span class="cap">Progresul tău pe acest dispozitiv</span>
+  <div class="prog" id="prog"></div>
+ </div>
+</section>
+
+<style>
+.fig{display:block;width:100%;max-width:440px;margin:0 auto;background:#fff;border:1px solid var(--soft);border-radius:12px}
+.grab{touch-action:none;cursor:grab}
+.e{stroke:var(--ink);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.eh{stroke:#9aa7ab;stroke-width:1.3;fill:none;stroke-dasharray:4 4}
+.hl{stroke:#e06c00;stroke-width:3.4;fill:none;stroke-linecap:round}
+.hl2{stroke:#0e8f8f;stroke-width:3.4;fill:none;stroke-linecap:round}
+.aux{stroke:var(--ink2);stroke-width:1.4;fill:none;stroke-dasharray:5 4}
+.fill{fill:rgba(255,216,77,.5);stroke:none}
+.mk{stroke:var(--ink);stroke-width:1.2;fill:none}
+.lb{font:700 14px var(--font);fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:3px}
+.sm{font:700 12px var(--font);fill:var(--ink2);paint-order:stroke;stroke:#fff;stroke-width:3px}
+.dot{fill:var(--ink)}
+.hd{fill:var(--hi);stroke:var(--ink);stroke-width:2}
+.note{color:var(--ink2);font-size:14px;min-height:21px}
+.par{display:grid;grid-template-columns:110px 1fr 58px;gap:10px;align-items:center;font-size:14px;font-weight:600}
+.par output{text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--ink)}
+table.f{width:100%;border-collapse:collapse;font-size:14px}
+table.f td{padding:7px 4px;border-top:1px solid #e9eef8;vertical-align:top}
+table.f tr:first-child td{border-top:0}
+table.f td:nth-child(2){color:var(--ink2);font-weight:600}
+table.f td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+</style>
+<section class="view" id="v-corpuri">
+ <h2>Corpuri pe care le poți roti</h2>
+ <p class="lead">Trage cu degetul pe figură ca să o rotești. Alege un element și vezi triunghiul din care iese formula.</p>
+ <div class="chips" id="bodyChips"></div>
+ <div class="card">
+  <svg id="bodySvg" class="fig grab" viewBox="0 0 320 250" role="img" aria-label="Corp geometric care se poate roti"></svg>
+  <div class="row"><button class="btn" id="rotL">Rotește spre stânga</button><button class="btn" id="rotR">Rotește spre dreapta</button></div>
+  <span class="cap">Evidențiază</span>
+  <div class="chips" id="optChips"></div>
+  <p class="note" id="optNote"></p>
+ </div>
+ <div class="card"><span class="cap">Dimensiuni</span><div id="bodyPars" style="display:flex;flex-direction:column;gap:8px"></div></div>
+ <div class="card"><span class="cap">Formule cu valorile tale</span><table class="f" id="bodyRows"></table></div>
+</section>
+
+<style>
+.verdict{background:#fff3c4;border:1px solid #f2dc86;border-radius:10px;padding:10px 12px;font-size:14px}
+</style>
+<section class="view" id="v-figuri">
+ <h2>Figuri plane pe care le modifici tu</h2>
+ <div class="card">
+  <h3>Triunghiul și teorema lui Pitagora</h3>
+  <p class="lead">Mută vârfurile galbene. Un pătrățel are latura de 1 cm.</p>
+  <svg id="triSvg" class="fig grab" viewBox="0 0 320 260" role="img" aria-label="Triunghi cu vârfuri care se pot muta"></svg>
+  <table class="f" id="triRows"></table>
+  <div class="verdict" id="triVerdict"></div>
+ </div>
+ <div class="card">
+  <h3>Aria paralelogramului</h3>
+  <p class="lead">Itemul II.4 din model cere aria când știi două laturi și unghiul dintre ele. Cheia este înălțimea.</p>
+  <svg id="parSvg" class="fig" viewBox="0 0 320 185" role="img" aria-label="Paralelogram cu înălțimea desenată"></svg>
+  <span class="cap">Unghiul BAD</span>
+  <div class="chips" id="parAng"></div>
+  <div class="par"><label for="parAB">Latura AB</label><input type="range" id="parAB" min="4" max="20" step="2" value="20"><output id="parABo"></output></div>
+  <div class="par"><label for="parAD">Latura AD</label><input type="range" id="parAD" min="2" max="12" step="2" value="10"><output id="parADo"></output></div>
+  <div class="verdict" id="parVerdict"></div>
+ </div>
+</section>
+
+<style>
+.qhead{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.pts{font-size:12px;font-weight:800;background:#fff3c4;color:var(--acc);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.qdots{display:flex;gap:5px}
+.qdots i{flex:1;height:5px;border-radius:3px;background:#e6ecf7}
+.qdots i.ok{background:var(--ok)}.qdots i.no{background:var(--red)}.qdots i.cur{background:var(--ink)}
+.q{font-size:15.5px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{font:600 15px var(--font);color:var(--ink);text-align:left;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:11px 12px;cursor:pointer}
+.opt:disabled{cursor:default;color:var(--ink)}
+.opt.ok{border-color:var(--ok);background:#e6f2ea}
+.opt.no{border-color:var(--red);background:#fdf5f5;color:var(--red)}
+.why{background:#f2f5fb;border-radius:10px;padding:10px 12px;font-size:14px}
+.cap2{font-size:12px;color:var(--muted);text-align:center}
+.res{list-style:none;margin:0;padding:0}
+.res li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid #e9eef8;font-size:14px}
+.res .y{color:var(--ok);font-weight:700}.res .n{color:var(--red);font-weight:700}
+</style>
+<section class="view" id="v-grila">
+ <h2>Antrenament ca la Subiectul al II-lea</h2>
+ <p class="lead">Șase itemi, câte unul din fiecare tip din model, cu numere noi la fiecare set. 5 puncte sau 0.</p>
+ <div class="card" id="quiz"></div>
+</section>
+
+<style>
+.part{font-weight:700}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.steps li{display:grid;grid-template-columns:34px 1fr;gap:8px;font-size:14.5px;background:#f2f5fb;border-radius:10px;padding:9px 10px}
+.steps li.hint{background:#fff3c4}
+.steps .pt{font-size:12px;font-weight:800;color:#fff;background:var(--ink);border-radius:999px;height:22px;display:grid;place-items:center}
+.steps .pt.q{background:var(--hi);color:var(--ink)}
+</style>
+<section class="view" id="v-probleme">
+ <h2>Probleme rezolvate pas cu pas</h2>
+ <p class="lead">Încearcă întâi pe hârtie. Fiecare pas de mai jos valorează 1 punct în barem, deci și o rezolvare începută aduce puncte.</p>
+ <div class="chips" id="probChips"></div>
+ <div class="card" id="probCard"></div>
+</section>
+
+</main>
+
+<style>
+footer{padding:4px 16px 28px;font-size:12px;color:var(--muted)}
+footer a{color:var(--ink2)}
+</style>
+<footer>
+ Structura și temele urmează modelul de subiect pentru Evaluarea Națională 2027, publicat de CNCE la 1 noiembrie 2026 pe <a href="https://subiecte.edu.ro">subiecte.edu.ro</a>. Itemii grilă sunt variante generate, cu alte numere decât în model. Problemele 4, 5 și 6 folosesc datele din model, cu rezolvarea împărțită după pașii din barem. Prototip v0.3.
+</footer>
+
+<script>
+(function(){'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const fmt=(x,d=2)=>String(Math.round(x*10**d)/10**d).replace('.',',');
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const KEY='geometrie-en-v1';
+let store={g:{},p:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.g&&s.p)store=s;}catch(e){}
+store.t=store.t||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}};
+const rad=(c,n)=>c===1?'√'+n:fmt(c)+'√'+n;
+const sq=n=>{const r=Math.sqrt(n);if(Number.isInteger(n))return Number.isInteger(r)?String(r):'√'+n+' ≈ '+fmt(r);return '≈ '+fmt(r);};
+const pim=c=>fmt(c)+'π ≈ '+fmt(c*Math.PI);
+const TYPES=['Simetricul unui punct','Unghiuri și drepte paralele','Triunghiul isoscel','Aria paralelogramului','Unghiuri în cerc','Unghiul a două drepte în cub'];
+
+/* ---------- desen 2D ---------- */
+const f1=v=>v.toFixed(1);
+const svgw=(w,h,inner)=>'<svg class="fig" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Figura problemei">'+inner+'</svg>';
+const ln=(a,b,c)=>'<line class="'+(c||'e')+'" x1="'+f1(a[0])+'" y1="'+f1(a[1])+'" x2="'+f1(b[0])+'" y2="'+f1(b[1])+'"/>';
+const tx=(p,t,dx,dy,c)=>'<text class="'+(c||'lb')+'" x="'+f1(p[0]+(dx||0))+'" y="'+f1(p[1]+(dy||0))+'" text-anchor="middle">'+t+'</text>';
+const dt=p=>'<circle class="dot" cx="'+f1(p[0])+'" cy="'+f1(p[1])+'" r="3"/>';
+const pg=(ps,c)=>'<polygon class="'+(c||'fill')+'" points="'+ps.map(p=>f1(p[0])+','+f1(p[1])).join(' ')+'"/>';
+const un=(A,P)=>{const d=Math.hypot(A[0]-P[0],A[1]-P[1])||1;return[(A[0]-P[0])/d,(A[1]-P[1])/d];};
+const ra=(P,A,B,s)=>{s=s||9;const u=un(A,P),v=un(B,P),a=[P[0]+u[0]*s,P[1]+u[1]*s],b=[P[0]+v[0]*s,P[1]+v[1]*s],c=[a[0]+v[0]*s,a[1]+v[1]*s];return '<polyline class="mk" points="'+[a,c,b].map(p=>f1(p[0])+','+f1(p[1])).join(' ')+'"/>';};
+const arc=(P,A,B,r)=>{r=r||18;const u=un(A,P),v=un(B,P),a=[P[0]+u[0]*r,P[1]+u[1]*r],b=[P[0]+v[0]*r,P[1]+v[1]*r],cr=u[0]*v[1]-u[1]*v[0];return '<path class="mk" d="M'+f1(a[0])+' '+f1(a[1])+'A'+r+' '+r+' 0 0 '+(cr>0?1:0)+' '+f1(b[0])+' '+f1(b[1])+'"/>';};
+const tick=(a,b)=>{const m=[(a[0]+b[0])/2,(a[1]+b[1])/2],u=un(b,a),n=[-u[1]*5,u[0]*5];return ln([m[0]-n[0],m[1]-n[1]],[m[0]+n[0],m[1]+n[1]],'mk');};
+
+/* ---------- desen 3D ---------- */
+function render3D(svg,sc,yaw,pitch){
+ const W=320,H=250,cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),fw=[cp*sy,cp*cy,-sp];
+ const pr=p=>{const y=p[0]*sy+p[1]*cy;return[p[0]*cy-p[1]*sy,-(p[2]*cp+y*sp)];};
+ const pt=n=>Array.isArray(n)?n:sc.pts[n];
+ const circ=(c,t)=>[c.R*Math.cos(t),c.R*Math.sin(t),c.z];
+ const all=Object.values(sc.pts).slice();
+ (sc.circles||[]).forEach(c=>{for(let i=0;i<8;i++)all.push(circ(c,i*Math.PI/4));});
+ const mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];
+ all.forEach(p=>{for(let i=0;i<3;i++){mn[i]=Math.min(mn[i],p[i]);mx[i]=Math.max(mx[i],p[i]);}});
+ const c=[0,1,2].map(i=>(mn[i]+mx[i])/2);let r=0;
+ all.forEach(p=>{r=Math.max(r,Math.hypot(p[0]-c[0],p[1]-c[1],p[2]-c[2]));});
+ const s=(Math.min(W,H)/2-24)/r,c2=pr(c);
+ const S=n=>{const q=pr(pt(n));return[W/2+(q[0]-c2[0])*s,H/2+(q[1]-c2[1])*s];};
+ let o='';
+ (sc.polys||[]).forEach(pl=>{o+=pg(pl.map(S));});
+ const em=new Map(),fp=[];
+ (sc.faces||[]).forEach(f=>f.forEach(n=>fp.push(sc.pts[n])));
+ const fc=[0,1,2].map(i=>fp.reduce((a,p)=>a+p[i],0)/(fp.length||1));
+ (sc.faces||[]).forEach(f=>{const P=f.map(n=>sc.pts[n]),u=[0,1,2].map(i=>P[1][i]-P[0][i]),v=[0,1,2].map(i=>P[2][i]-P[0][i]);
+  let n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+  const m=[0,1,2].map(i=>P.reduce((a,p)=>a+p[i],0)/P.length);
+  if(n[0]*(m[0]-fc[0])+n[1]*(m[1]-fc[1])+n[2]*(m[2]-fc[2])<0)n=n.map(x=>-x);
+  const vis=n[0]*fw[0]+n[1]*fw[1]+n[2]*fw[2]<0;
+  f.forEach((a,i)=>{const b=f[(i+1)%f.length],k=a<b?a+'|'+b:b+'|'+a;em.set(k,em.get(k)||vis);});});
+ em.forEach((vis,k)=>{const ab=k.split('|');o+=ln(S(ab[0]),S(ab[1]),vis?'e':'eh');});
+ (sc.circles||[]).forEach(cc=>{let ds='',dh='';const N=60;
+  for(let i=0;i<N;i++){const t0=i*2*Math.PI/N,t1=(i+1)*2*Math.PI/N,tm=(t0+t1)/2,rr=Math.cos(tm)*fw[0]+Math.sin(tm)*fw[1];let vis=true;
+   if(cc.kind==='cylb')vis=rr<0;
+   if(cc.kind==='cone')vis=cc.h*rr+cc.R*fw[2]<0;
+   const A=S(circ(cc,t0)),B=S(circ(cc,t1)),seg='M'+f1(A[0])+' '+f1(A[1])+'L'+f1(B[0])+' '+f1(B[1]);
+   if(vis)ds+=seg;else dh+=seg;}
+  if(ds)o+='<path class="e" d="'+ds+'"/>';if(dh)o+='<path class="eh" d="'+dh+'"/>';});
+ if(sc.gens){const g=sc.gens,k=g.type==='cone'?g.R*sp/(g.h*cp):0;
+  if(Math.abs(k)<1){const a=Math.asin(k);[a-yaw,Math.PI-a-yaw].forEach(t=>{const b=[g.R*Math.cos(t),g.R*Math.sin(t),0];o+=ln(S(b),S(g.type==='cone'?[0,0,g.h]:[b[0],b[1],g.h]),'e');});}}
+ (sc.segs||[]).forEach(sg=>{o+=ln(S(sg[0]),S(sg[1]),sg[2]||'aux');});
+ (sc.dots||[]).forEach(n=>{o+=dt(S(n));});
+ (sc.labels||Object.keys(sc.pts)).forEach(n=>{const q=S(n);let dx=q[0]-W/2,dy=q[1]-H/2;const d=Math.hypot(dx,dy);if(d<6){dx=.75;dy=-.66;}else{dx/=d;dy/=d;}o+=tx(q,n,dx*14,dy*14+5);});
+ svg.innerHTML=o;
+}
+function mount3D(svg,getScene,st){
+ const draw=()=>render3D(svg,getScene(),st.yaw,st.pitch);let last=null;
+ svg.addEventListener('pointerdown',e=>{last=[e.clientX,e.clientY];try{svg.setPointerCapture(e.pointerId);}catch(x){}});
+ svg.addEventListener('pointermove',e=>{if(!last)return;st.yaw+=(e.clientX-last[0])*.012;st.pitch=Math.max(.08,Math.min(1.3,st.pitch+(e.clientY-last[1])*.01));last=[e.clientX,e.clientY];draw();});
+ const end=()=>{last=null;};svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+ draw();return draw;
+}
+const cubeScene=a=>({pts:{A:[-a,-a,0],B:[a,-a,0],C:[a,a,0],D:[-a,a,0],"A'":[-a,-a,2*a],"B'":[a,-a,2*a],"C'":[a,a,2*a],"D'":[-a,a,2*a]},
+ faces:[['A','B','C','D'],["A'","B'","C'","D'"],['A','B',"B'","A'"],['B','C',"C'","B'"],['C','D',"D'","C'"],['D','A',"A'","D'"]]});
+
+/* ---------- corpuri ---------- */
+const BODIES={
+ cub:{name:'Cub',par:[['l','Muchia l',2,12,6]],
+  build:v=>cubeScene(v.l/2),
+  opts:[{id:'db',t:'Diagonala bazei',segs:[['A','C','hl']],note:'AC este diagonala pătratului ABCD: AC = l√2.'},
+   {id:'dc',t:'Diagonala cubului',segs:[['A','C','aux'],['A',"C'",'hl']],polys:[['A','C',"C'"]],note:"Triunghiul ACC' este dreptunghic în C: AC'² = AC² + CC'² = 2l² + l², deci AC' = l√3."},
+   {id:'un',t:"Unghiul dintre AC și DD'",segs:[['A','C','hl'],['D',"D'",'hl2']],note:"DD' este perpendiculară pe planul bazei, iar AC este în acest plan. Deci unghiul dintre AC și DD' este de 90°. Așa arată itemul II.6 din model."}],
+  rows:v=>{const l=v.l;return[['Diagonala bazei','l√2',rad(l,2)+' ≈ '+fmt(l*Math.SQRT2)+' cm'],['Diagonala cubului','l√3',rad(l,3)+' ≈ '+fmt(l*Math.sqrt(3))+' cm'],['Aria laterală','4l²',4*l*l+' cm²'],['Aria totală','6l²',6*l*l+' cm²'],['Volumul','l³',l**3+' cm³']];}},
+ piramida:{name:'Piramidă patrulateră',par:[['l','Latura bazei l',2,12,6],['h','Înălțimea h',2,12,4]],
+  build:v=>{const a=v.l/2;return{pts:{A:[-a,-a,0],B:[a,-a,0],C:[a,a,0],D:[-a,a,0],V:[0,0,v.h],O:[0,0,0],M:[a,0,0]},faces:[['A','B','C','D'],['V','A','B'],['V','B','C'],['V','C','D'],['V','D','A']],labels:['A','B','C','D','V']};},
+  opts:[{id:'h',t:'Înălțimea',segs:[['V','O','hl'],['A','C','aux'],['B','D','aux']],labels:['O'],note:'VO ⊥ (ABC). O este centrul bazei, punctul în care se intersectează diagonalele.'},
+   {id:'ap',t:'Apotema',segs:[['V','O','aux'],['O','M','aux'],['V','M','hl']],polys:[['V','O','M']],labels:['O','M'],note:'M este mijlocul lui BC. În triunghiul dreptunghic VOM: VM² = VO² + OM², cu OM = l/2.'},
+   {id:'ml',t:'Muchia laterală',segs:[['V','O','aux'],['O','A','aux'],['V','A','hl']],polys:[['V','O','A']],labels:['O'],note:'În triunghiul dreptunghic VOA: VA² = VO² + OA², cu OA = l√2/2.'}],
+  rows:v=>{const l=v.l,h=v.h,ap=Math.sqrt(h*h+l*l/4);return[['Apotema piramidei','√(h² + (l/2)²)',sq(h*h+l*l/4)+' cm'],['Muchia laterală','√(h² + l²/2)',sq(h*h+l*l/2)+' cm'],['Aria bazei','l²',l*l+' cm²'],['Aria laterală','P<sub>b</sub> · a<sub>p</sub> / 2',fmt(2*l*ap)+' cm²'],['Aria totală','A<sub>l</sub> + A<sub>b</sub>',fmt(2*l*ap+l*l)+' cm²'],['Volumul','A<sub>b</sub> · h / 3',fmt(l*l*h/3)+' cm³']];}},
+ prisma:{name:'Prismă triunghiulară',par:[['l','Latura bazei l',2,12,6],['h','Înălțimea h',2,12,8]],
+  build:v=>{const l=v.l,r=l*Math.sqrt(3)/6,R=l*Math.sqrt(3)/3,h=v.h;return{pts:{A:[-l/2,-r,0],B:[l/2,-r,0],C:[0,R,0],"A'":[-l/2,-r,h],"B'":[l/2,-r,h],"C'":[0,R,h],M:[0,-r,0]},faces:[['A','B','C'],["A'","B'","C'"],['A','B',"B'","A'"],['B','C',"C'","B'"],['C','A',"A'","C'"]],labels:['A','B','C',"A'","B'","C'"]};},
+  opts:[{id:'df',t:'Diagonala feței laterale',segs:[['A',"B'",'hl']],polys:[['A','B',"B'"]],note:"Fața ABB'A' este dreptunghi. În triunghiul dreptunghic ABB': AB'² = l² + h²."},
+   {id:'hb',t:'Înălțimea bazei',segs:[['C','M','hl']],labels:['M'],note:'Baza este triunghi echilateral. CM = l√3/2, iar aria bazei este l²√3/4.'}],
+  rows:v=>{const l=v.l,h=v.h,ab=l*l*Math.sqrt(3)/4;return[['Aria bazei','l²√3 / 4',rad(l*l/4,3)+' ≈ '+fmt(ab)+' cm²'],['Aria laterală','P<sub>b</sub> · h',3*l*h+' cm²'],['Aria totală','A<sub>l</sub> + 2 · A<sub>b</sub>','≈ '+fmt(3*l*h+2*ab)+' cm²'],['Volumul','A<sub>b</sub> · h',rad(l*l*h/4,3)+' ≈ '+fmt(ab*h)+' cm³'],['Diagonala feței laterale','√(l² + h²)',sq(l*l+h*h)+' cm']];}},
+ cilindru:{name:'Cilindru',par:[['R','Raza R',1,8,3],['h','Generatoarea G',2,12,6]],
+  build:v=>{const R=v.R,h=v.h;return{pts:{O:[0,0,0],"O'":[0,0,h],A:[R,0,0],B:[-R,0,0],"A'":[R,0,h],"B'":[-R,0,h]},circles:[{z:0,R:R,kind:'cylb'},{z:h,R:R,kind:'top'}],gens:{type:'cyl',R:R,h:h},labels:['O',"O'"],dots:['O',"O'"]};},
+  opts:[{id:'r',t:'Raza',segs:[['O','A','hl']],labels:['A'],note:'OA este raza bazei.'},
+   {id:'h',t:'Înălțimea',segs:[['O',"O'",'hl']],note:'La cilindrul circular drept, înălțimea este egală cu generatoarea.'},
+   {id:'sa',t:'Secțiunea axială',segs:[['A','B','hl'],['B',"B'",'hl'],["B'","A'",'hl'],["A'",'A','hl']],polys:[['A','B',"B'","A'"]],labels:['A','B',"A'","B'"],note:"Secțiunea axială este dreptunghiul ABB'A', cu laturile 2R și G."}],
+  rows:v=>{const R=v.R,h=v.h;return[['Aria laterală','2πRG',pim(2*R*h)+' cm²'],['Aria totală','2πR(G + R)',pim(2*R*(h+R))+' cm²'],['Volumul','πR²h',pim(R*R*h)+' cm³']];}},
+ con:{name:'Con',par:[['R','Raza R',1,8,3],['h','Înălțimea h',2,12,4]],
+  build:v=>{const R=v.R,h=v.h;return{pts:{V:[0,0,h],O:[0,0,0],A:[R,0,0],B:[-R,0,0]},circles:[{z:0,R:R,kind:'cone',h:h}],gens:{type:'cone',R:R,h:h},labels:['V','O'],dots:['O']};},
+  opts:[{id:'tri',t:'Triunghiul VOA',segs:[['V','O','hl'],['O','A','hl'],['V','A','hl']],polys:[['V','O','A']],labels:['A'],note:'Triunghiul VOA este dreptunghic în O: G² = R² + h².'},
+   {id:'sa',t:'Secțiunea axială',segs:[['V','A','hl'],['V','B','hl'],['A','B','hl']],polys:[['V','A','B']],labels:['A','B'],note:'Secțiunea axială este triunghiul isoscel VAB, cu baza 2R și laturile egale cu G.'}],
+  rows:v=>{const R=v.R,h=v.h,G=Math.sqrt(R*R+h*h),ig=Number.isInteger(G);return[['Generatoarea','√(R² + h²)',sq(R*R+h*h)+' cm'],['Aria laterală','πRG',(ig?pim(R*G):'≈ '+fmt(Math.PI*R*G))+' cm²'],['Aria totală','πR(G + R)',(ig?pim(R*(G+R)):'≈ '+fmt(Math.PI*R*(G+R)))+' cm²'],['Volumul','πR²h / 3',pim(R*R*h/3)+' cm³']];}}
+};
+let bodyId='piramida',bodyOpt='ap';const bodyVals={},bodySt={yaw:-.55,pitch:.42};
+Object.keys(BODIES).forEach(k=>{bodyVals[k]={};BODIES[k].par.forEach(p=>{bodyVals[k][p[0]]=p[4];});});
+function bodyScene(){const b=BODIES[bodyId],sc=b.build(bodyVals[bodyId]),op=b.opts.find(o=>o.id===bodyOpt);
+ sc.labels=(sc.labels||Object.keys(sc.pts)).slice();sc.dots=(sc.dots||[]).slice();
+ if(op){sc.segs=(sc.segs||[]).concat(op.segs||[]);sc.polys=op.polys||[];(op.labels||[]).forEach(n=>{if(!sc.labels.includes(n))sc.labels.push(n);if(!sc.dots.includes(n))sc.dots.push(n);});}
+ return sc;}
+let bodyDraw=()=>{};
+function bodyUI(){const b=BODIES[bodyId],v=bodyVals[bodyId];
+ $('#bodyChips').innerHTML=Object.keys(BODIES).map(k=>'<button class="chip'+(k===bodyId?' on':'')+'" data-b="'+k+'">'+BODIES[k].name+'</button>').join('');
+ $('#optChips').innerHTML=b.opts.map(o=>'<button class="chip'+(o.id===bodyOpt?' on':'')+'" data-o="'+o.id+'">'+o.t+'</button>').join('');
+ const op=b.opts.find(o=>o.id===bodyOpt);$('#optNote').textContent=op?op.note:'Alege un element ca să îl vezi pe figură.';
+ $('#bodyPars').innerHTML=b.par.map(p=>'<div class="par"><label for="bp_'+p[0]+'">'+p[1]+'</label><input type="range" id="bp_'+p[0]+'" data-p="'+p[0]+'" min="'+p[2]+'" max="'+p[3]+'" step="1" value="'+v[p[0]]+'"><output>'+v[p[0]]+' cm</output></div>').join('');
+ bodyRows();bodyDraw();}
+function bodyRows(){$('#bodyRows').innerHTML=BODIES[bodyId].rows(bodyVals[bodyId]).map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>').join('');}
+$('#bodyChips').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;bodyId=b.dataset.b;bodyOpt=null;bodyUI();});
+$('#optChips').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;bodyOpt=bodyOpt===b.dataset.o?null:b.dataset.o;bodyUI();});
+$('#bodyPars').addEventListener('input',e=>{const p=e.target.dataset.p;if(!p)return;bodyVals[bodyId][p]=+e.target.value;e.target.nextElementSibling.textContent=e.target.value+' cm';bodyRows();bodyDraw();});
+$('#rotL').addEventListener('click',()=>{bodySt.yaw-=.3;bodyDraw();});
+$('#rotR').addEventListener('click',()=>{bodySt.yaw+=.3;bodyDraw();});
+bodyDraw=mount3D($('#bodySvg'),bodyScene,bodySt);bodyUI();
+
+/* ---------- triunghi ---------- */
+const tri={P:[[3,10],[11,10],[3,4]],act:-1};
+function drawTri(){const N=['A','B','C'],P=tri.P.map(p=>[p[0]*20,p[1]*20]),cen=[(P[0][0]+P[1][0]+P[2][0])/3,(P[0][1]+P[1][1]+P[2][1])/3];
+ const d2=(a,b)=>(a[0]-b[0])**2+(a[1]-b[1])**2,A=tri.P[0],B=tri.P[1],C=tri.P[2];
+ const s2=[d2(A,B),d2(B,C),d2(C,A)],sn=['AB','BC','CA'],opp=['C','A','B'];
+ const ar2=Math.abs((B[0]-A[0])*(C[1]-A[1])-(B[1]-A[1])*(C[0]-A[0]));
+ let o='<defs><pattern id="gr" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#d5def0" stroke-width="1"/></pattern></defs><rect width="320" height="260" fill="url(#gr)"/>';
+ o+=pg(P)+pg(P,'e');
+ if(ar2>0)for(let i=0;i<3;i++){const a=P[i],b=P[(i+1)%3],m=[(a[0]+b[0])/2,(a[1]+b[1])/2],u=un(m,cen),r=Math.sqrt(s2[i]);o+=tx(m,Number.isInteger(r)?r:fmt(r,1),u[0]*13,u[1]*13+4,'sm');}
+ P.forEach((p,i)=>{const u=ar2>0?un(p,cen):[0,-1];o+='<circle class="hd" cx="'+p[0]+'" cy="'+p[1]+'" r="8"/>'+tx(p,N[i],u[0]*19,u[1]*19+5);});
+ $('#triSvg').innerHTML=o;
+ if(ar2===0){$('#triRows').innerHTML='';$('#triVerdict').textContent='Punctele sunt pe aceeași dreaptă, deci nu formează un triunghi. Mută un vârf.';return;}
+ const L=s2.map(Math.sqrt),ang=k=>{const a=s2[k],b=s2[(k+1)%3],c=s2[(k+2)%3];return Math.acos((b+c-a)/(2*Math.sqrt(b*c)))*180/Math.PI;};
+ const an={C:ang(0),A:ang(1),B:ang(2)};
+ $('#triRows').innerHTML='<tr><td>Laturi</td><td></td><td>'+sn.map((n,i)=>n+' = '+(Number.isInteger(L[i])?L[i]:'√'+s2[i])).join(' · ')+'</td></tr><tr><td>Unghiuri</td><td>suma lor este 180°</td><td>A ≈ '+fmt(an.A,1)+'° · B ≈ '+fmt(an.B,1)+'° · C ≈ '+fmt(an.C,1)+'°</td></tr><tr><td>Perimetrul</td><td>AB + BC + CA</td><td>'+(L.every(Number.isInteger)?'':'≈ ')+fmt(L[0]+L[1]+L[2])+' cm</td></tr><tr><td>Aria</td><td>baza · înălțimea / 2</td><td>'+fmt(ar2/2)+' cm²</td></tr>';
+ let k=0;for(let i=1;i<3;i++)if(s2[i]>s2[k])k=i;const i1=(k+1)%3,i2=(k+2)%3,sum=s2[i1]+s2[i2];
+ const iso=s2[0]===s2[1]||s2[1]===s2[2]||s2[0]===s2[2]?' Are două laturi egale, deci este și isoscel.':'';
+ let v='Cea mai lungă latură este '+sn[k]+'. '+sn[k]+'² = '+s2[k]+', iar '+sn[i1]+'² + '+sn[i2]+'² = '+s2[i1]+' + '+s2[i2]+' = '+sum+'. ';
+ v+=s2[k]===sum?'Sunt egale, deci triunghiul este <b>dreptunghic în '+opp[k]+'</b> (reciproca teoremei lui Pitagora).':s2[k]>sum?'Pătratul laturii mari este mai mare decât suma, deci unghiul '+opp[k]+' este <b>obtuz</b>.':'Pătratul laturii mari este mai mic decât suma, deci triunghiul este <b>ascuțitunghic</b>.';
+ $('#triVerdict').innerHTML=v+iso;}
+(function(){const svg=$('#triSvg'),pos=e=>{const r=svg.getBoundingClientRect();return[(e.clientX-r.left)*320/r.width,(e.clientY-r.top)*260/r.height];};
+ svg.addEventListener('pointerdown',e=>{const q=pos(e);let best=-1,bd=40;tri.P.forEach((p,i)=>{const d=Math.hypot(p[0]*20-q[0],p[1]*20-q[1]);if(d<bd){bd=d;best=i;}});tri.act=best;if(best>=0)try{svg.setPointerCapture(e.pointerId);}catch(x){}});
+ svg.addEventListener('pointermove',e=>{if(tri.act<0)return;const q=pos(e),x=Math.max(1,Math.min(15,Math.round(q[0]/20))),y=Math.max(1,Math.min(12,Math.round(q[1]/20))),p=tri.P[tri.act];if(p[0]!==x||p[1]!==y){p[0]=x;p[1]=y;drawTri();}});
+ const end=()=>{tri.act=-1;};svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);})();
+drawTri();
+
+/* ---------- paralelogram ---------- */
+const par={ab:20,ad:10,ang:45};
+const exs=(k,b)=>b===90?fmt(k):b===30?fmt(k/2):rad(k/2,b===45?2:3);
+function drawPar(){const t=par.ang*Math.PI/180,cx=par.ad*Math.cos(t),hy=par.ad*Math.sin(t),sc=Math.min(270/(par.ab+Math.abs(cx)),125/hy),x0=25+Math.max(0,-cx)*sc,y0=(178+hy*sc)/2;
+ const A=[x0,y0],B=[x0+par.ab*sc,y0],D=[x0+cx*sc,y0-hy*sc],C=[B[0]+cx*sc,D[1]],N=[D[0],y0];
+ let o=pg([A,B,C,D])+pg([A,B,C,D],'e');
+ if(par.ang!==90){if(N[0]<A[0])o+=ln(N,A,'aux');if(N[0]>B[0])o+=ln(B,N,'aux');o+=ln(D,N,'hl')+ra(N,D,[N[0]+10,N[1]])+tx(N,'N',0,17)+tx([(D[0]+N[0])/2,(D[1]+N[1])/2],'h',10,4,'sm');}
+ o+=arc(A,B,D,16)+tx(A,'A',-9,15)+tx(B,'B',9,15)+tx(C,'C',9,-6)+tx(D,'D',-9,-6);
+ $('#parSvg').innerHTML=o;
+ $('#parAng').innerHTML=[30,45,60,90,120,135,150].map(a=>'<button class="chip'+(a===par.ang?' on':'')+'" data-a="'+a+'">'+a+'°</button>').join('');
+ $('#parABo').textContent=par.ab+' cm';$('#parADo').textContent=par.ad+' cm';
+ const b=par.ang>90?180-par.ang:par.ang,ex=b!==90&&b!==30;
+ let v=par.ang>90?'Unghiul ascuțit al paralelogramului este 180° − '+par.ang+'° = '+b+'°. Cu el calculezi înălțimea. ':'';
+ v+=b===90?'Paralelogramul este dreptunghi, deci înălțimea este chiar AD = '+par.ad+' cm. ':'În triunghiul dreptunghic AND: h = AD · sin '+b+'° = <b>'+exs(par.ad,b)+' cm</b>'+(ex?' (≈ '+fmt(hy)+')':'')+'. ';
+ v+='Aria = AB · h = <b>'+exs(par.ab*par.ad,b)+' cm²</b>'+(ex?' (≈ '+fmt(par.ab*hy)+')':'')+'.';
+ $('#parVerdict').innerHTML=v;}
+$('#parAng').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;par.ang=+b.dataset.a;drawPar();});
+$('#parAB').addEventListener('input',e=>{par.ab=+e.target.value;drawPar();});
+$('#parAD').addEventListener('input',e=>{par.ad=+e.target.value;drawPar();});
+drawPar();
+
+/* ---------- itemi grila ---------- */
+function mk(correct,cands,f){const set=[correct];cands.forEach(c=>{if(set.length<4&&c>0&&Number.isInteger(c)&&!set.includes(c))set.push(c);});
+ let k=1;while(set.length<4){const c=correct+5*k*(k%2?1:-1);if(c>0&&!set.includes(c))set.push(c);k++;}
+ set.sort((a,b)=>a-b);return{options:set.map(f),ans:set.indexOf(correct)};}
+function g1(){const n=rnd([5,6]),st=rnd(['A','M','P']).charCodeAt(0),nm=[];for(let i=0;i<n;i++)nm.push(String.fromCharCode(st+i));
+ let i,c,j;do{i=Math.floor(Math.random()*n);c=Math.floor(Math.random()*n);j=2*c-i;}while(i===c||j<0||j>=n);
+ const k=Math.abs(c-i),oth=[];for(let x=0;x<n;x++)if(x!==j&&x!==i)oth.push(x);
+ const ix=[j];while(ix.length<4)ix.push(oth.splice(Math.floor(Math.random()*oth.length),1)[0]);ix.sort((a,b)=>a-b);
+ const X=x=>30+x*260/(n-1);let o=ln([10,45],[310,45]);
+ nm.forEach((s,x)=>{o+=dt([X(x),45])+tx([X(x),45],s,0,22);if(x<n-1)o+=ln([(X(x)+X(x+1))/2,40],[(X(x)+X(x+1))/2,50],'mk');});
+ const segs=[];for(let x=0;x<n-1;x++)segs.push(nm[x]+nm[x+1]);
+ return{t:0,fig:svgw(320,85,o),q:'Punctele '+nm.join(', ')+' sunt pe o dreaptă, în această ordine, iar segmentele '+segs.join(', ')+' sunt egale. Simetricul punctului '+nm[i]+' față de punctul '+nm[c]+' este punctul:',
+  options:ix.map(x=>nm[x]),ans:ix.indexOf(j),
+  why:'Simetricul lui '+nm[i]+' față de '+nm[c]+' este punctul pentru care '+nm[c]+' este mijlocul segmentului. De la '+nm[i]+' la '+nm[c]+' '+(k===1?'este un segment':'sunt '+k+' segmente')+'; numeri tot atâtea dincolo de '+nm[c]+' și ajungi în '+nm[j]+'.'};}
+function g2(){const x=rnd([25,30,35,40,50,55,65]),t=x*Math.PI/180,c=210,D=[70,150],C=[280,150],A=[70+c*Math.cos(t)**2,150-c*Math.cos(t)*Math.sin(t)],B=[A[0]-75,A[1]];
+ const o=ln([40,150],[305,150])+ln([B[0]-18,B[1]],[A[0]+30,A[1]])+ln(D,A)+ln(A,C)+ra(A,D,C)+arc(D,C,A,24)+tx(D,x+'°',42*Math.cos(t/2),-42*Math.sin(t/2)+5,'sm')+[A,B,C,D].map(dt).join('')+tx(A,'A',0,-10)+tx(B,'B',0,-10)+tx(C,'C',4,19)+tx(D,'D',-6,19);
+ const m=mk(90+x,[90-x,90,180-x],v=>v+'°');
+ return{t:1,fig:svgw(320,185,o),q:'În figură, dreptele AB și CD sunt paralele, iar punctele B și C sunt de o parte și de alta a dreptei DA. Dreapta DA este perpendiculară pe AC și ∢ADC = '+x+'°. Măsura unghiului CAB este:',options:m.options,ans:m.ans,
+  why:'AB ∥ CD și DA este secantă, deci ∢DAB = ∢ADC = '+x+'° (unghiuri alterne interne). Apoi ∢CAB = ∢CAD + ∢DAB = 90° + '+x+'° = '+(90+x)+'°.'};}
+function g3(){const b=rnd([6,8,10,12,14,16]);let L;do{L=b/2+1+Math.floor(Math.random()*9);}while(L===b);const P=2*L+b,A=[160,28],B=[85,140],C=[235,140];
+ const o=pg([A,B,C],'e')+tick(A,B)+tick(A,C)+tx(A,'A',0,-8)+tx(B,'B',-10,14)+tx(C,'C',10,14)+tx([160,140],b+' cm',0,18,'sm');
+ const m=mk(L,[2*L,b,L-2,L+2],v=>v+' cm');
+ return{t:2,fig:svgw(320,170,o),q:'Triunghiul ABC este isoscel, cu AB = AC. Dacă BC = '+b+' cm și perimetrul triunghiului este '+P+' cm, atunci lungimea laturii AB este:',options:m.options,ans:m.ans,
+  why:'AB = AC, deci perimetrul este 2 · AB + BC. Rezultă 2 · AB = '+P+' − '+b+' = '+(2*L)+', adică AB = '+L+' cm.'};}
+function g4(){const ad=rnd([4,6,8,10]),ab=rnd([12,16,20].concat(ad<8?[8,10]:[])),an=rnd([30,45,60]),k=ab*ad/2,r=an===45?2:3;
+ let list;if(an===30)list=[[k/2,fmt(k/2)],[k,fmt(k)],[k*Math.sqrt(3),rad(k,3)],[2*k,fmt(2*k)]];else list=[[k/2*Math.sqrt(r),rad(k/2,r)],[k,fmt(k)],[k*Math.sqrt(r),rad(k,r)],[2*k,fmt(2*k)]];
+ const corr=an===30?k:k*Math.sqrt(r);list.sort((a,b)=>a[0]-b[0]);
+ const t=an*Math.PI/180,A=[40,140],B=[220,140],D=[40+95*Math.cos(t),140-95*Math.sin(t)],C=[B[0]+95*Math.cos(t),D[1]];
+ const o=pg([A,B,C,D],'e')+arc(A,B,D,20)+tx(A,an+'°',38*Math.cos(t/2),-38*Math.sin(t/2)+5,'sm')+tx(A,'A',-9,15)+tx(B,'B',9,15)+tx(C,'C',9,-6)+tx(D,'D',-9,-6)+tx([(A[0]+B[0])/2,140],ab+' cm',0,17,'sm')+tx([(A[0]+D[0])/2,(A[1]+D[1])/2],ad+' cm',-24,0,'sm');
+ return{t:3,fig:svgw(320,170,o),q:'Paralelogramul ABCD are AB = '+ab+' cm, AD = '+ad+' cm și ∢BAD = '+an+'°. Aria paralelogramului este:',options:list.map(x=>x[1]+' cm²'),ans:list.findIndex(x=>x[0]===corr),
+  why:'Duci înălțimea DN pe AB. În triunghiul dreptunghic AND: DN = AD · sin '+an+'° = '+exs(ad,an)+' cm. Aria = AB · DN = '+ab+' · '+exs(ad,an)+' = '+exs(ab*ad,an)+' cm².'};}
+function g5(){const v=rnd([0,1]),x=v?2*rnd([20,25,30,35,40,50,55,65,70]):rnd([40,50,60,70,80,100,110,130,140]),cx=160,cy=95,r=72;
+ const P=d=>[cx+r*Math.cos(d*Math.PI/180),cy-r*Math.sin(d*Math.PI/180)],A=P(270-x/2),B=P(270+x/2),C=P(105),O=[cx,cy],lab=(p,s)=>{const u=un(p,O);return tx(p,s,u[0]*13,u[1]*13+5);};
+ const o='<circle class="e" cx="'+cx+'" cy="'+cy+'" r="'+r+'"/>'+ln(O,A,'aux')+ln(O,B,'aux')+ln(C,A)+ln(C,B)+[A,B,C,O].map(dt).join('')+lab(A,'A')+lab(B,'B')+lab(C,'C')+tx(O,'O',11,-6);
+ const m=v?mk(x,[x/2,180-x/2,90+x/2,x/4],d=>d+'°'):mk(x/2,[x,180-x,90+x/2,2*x],d=>d+'°');
+ return{t:4,fig:svgw(320,190,o),q:v?'Punctele A, B și C sunt pe un cerc de centru O, C este pe arcul mare AB și ∢ACB = '+(x/2)+'°. Măsura unghiului AOB este:':'Punctele A, B și C sunt pe un cerc de centru O, iar arcul mic AB are '+x+'°. Punctul C este pe arcul mare AB. Măsura unghiului ACB este:',options:m.options,ans:m.ans,
+  why:v?'∢ACB este unghi înscris în cerc, deci arcul mic AB are 2 · '+(x/2)+'° = '+x+'°. ∢AOB este unghi la centru și are măsura arcului: '+x+'°.':'∢ACB este unghi înscris în cerc și cuprinde între laturi arcul mic AB. Măsura lui este jumătate din arc: '+x+'° : 2 = '+(x/2)+'°.'};}
+const CUBE=[
+ {a:['A','C'],b:['D',"D'"],ans:90,why:"DD' ⊥ (ABC), iar AC este o dreaptă din planul (ABC). O dreaptă perpendiculară pe un plan este perpendiculară pe orice dreaptă din plan, deci unghiul este de 90°."},
+ {a:['A',"B'"],b:['D','C'],ans:45,why:"DC ∥ AB, deci unghiul căutat este ∢B'AB. ABB'A' este pătrat și AB' este diagonala lui, deci ∢B'AB = 45°."},
+ {a:['A','C'],b:["B'","D'"],ans:90,why:"B'D' ∥ BD, deci unghiul căutat este cel dintre AC și BD. Diagonalele pătratului ABCD sunt perpendiculare: 90°."},
+ {a:['A',"B'"],b:['B',"C'"],ans:60,why:"BC' ∥ AD', deci unghiul căutat este ∢B'AD'. Laturile triunghiului AB'D' sunt diagonale de fețe, toate egale, deci triunghiul este echilateral: 60°."},
+ {a:['A',"D'"],b:['B','C'],ans:45,why:"BC ∥ AD, deci unghiul căutat este ∢D'AD. ADD'A' este pătrat și AD' este diagonala lui: 45°."},
+ {a:["A'","C'"],b:['A','B'],ans:45,why:"A'C' ∥ AC, deci unghiul căutat este ∢CAB. AC este diagonala pătratului ABCD: 45°."},
+ {a:['A','B'],b:['C',"C'"],ans:90,why:"CC' ∥ BB', deci unghiul căutat este ∢ABB'. Fața ABB'A' este pătrat: 90°."}];
+function g6(){const p=rnd(CUBE),st={yaw:-.5,pitch:.38},sc=cubeScene(3);sc.segs=[[p.a[0],p.a[1],'hl'],[p.b[0],p.b[1],'hl2']];
+ return{t:5,fig:'<svg class="fig grab" id="q3d" viewBox="0 0 320 250" role="img" aria-label="Cub care se poate roti"></svg><p class="cap2">Trage pe figură ca să rotești cubul.</p>',
+  q:"ABCDA'B'C'D' este un cub. Măsura unghiului dintre dreptele "+p.a.join('')+' și '+p.b.join('')+' este:',options:['30°','45°','60°','90°'],ans:[30,45,60,90].indexOf(p.ans),why:p.why,mount:svg=>mount3D(svg,()=>sc,st)};}
+let quiz=null;
+function newQuiz(){quiz={items:[g1(),g2(),g3(),g4(),g5(),g6()],i:0,res:[],picked:null};drawQuiz();}
+function drawQuiz(){const el=$('#quiz');
+ if(quiz.i>=6){const okn=quiz.res.filter(Boolean).length,bad=quiz.res.map((r,i)=>r?null:TYPES[i]).filter(Boolean);
+  el.innerHTML='<span class="cap">Rezultatul setului</span><h3>Ai obținut '+okn*5+' din 30 de puncte</h3><ul class="res">'+quiz.res.map((r,i)=>'<li><span>'+TYPES[i]+'</span><span class="'+(r?'y':'n')+'">'+(r?'corect · 5p':'greșit · 0p')+'</span></li>').join('')+'</ul>'+(bad.length?'<p class="note">De reluat: '+bad.join(', ').toLowerCase()+'. Figurile din secțiunile Corpuri și Figuri te ajută să vezi de ce.</p>':'<p class="note">Toate corecte. Treci la problemele de la Subiectul al III-lea.</p>')+'<div class="row"><button class="btn primary" id="qnew">Set nou de 6 itemi</button></div>';return;}
+ const it=quiz.items[quiz.i],done=quiz.picked!==null;
+ let h='<div class="qhead"><span class="cap">Itemul '+(quiz.i+1)+' din 6 · '+TYPES[it.t]+'</span><span class="pts">5p</span></div><div class="qdots">'+[0,1,2,3,4,5].map(k=>'<i class="'+(k<quiz.res.length?(quiz.res[k]?'ok':'no'):k===quiz.i?'cur':'')+'"></i>').join('')+'</div>'+it.fig+'<p class="q">'+it.q+'</p><div class="opts">';
+ it.options.forEach((o,k)=>{let c='opt',tag='';if(done){if(k===it.ans){c+=' ok';tag=' · corect';}else if(k===quiz.picked){c+=' no';tag=' · greșit';}}
+  h+='<button class="'+c+'" data-k="'+k+'"'+(done?' disabled':'')+'><b>'+'ABCD'[k]+'.</b> '+o+tag+'</button>';});
+ h+='</div>';
+ if(done)h+='<div class="why"><b>'+(quiz.picked===it.ans?'Corect, 5 puncte.':'Greșit, 0 puncte. La grilă nu există punctaj parțial.')+'</b> '+it.why+'</div><div class="row"><button class="btn primary" id="qnext">'+(quiz.i<5?'Următorul item':'Vezi rezultatul')+'</button></div>';
+ el.innerHTML=h;if(it.mount)it.mount($('#q3d',el));}
+$('#quiz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='qnew'){newQuiz();return;}
+ if(b.id==='qnext'){quiz.i++;quiz.picked=null;drawQuiz();return;}
+ if(b.dataset.k!==undefined&&quiz.picked===null){const it=quiz.items[quiz.i],k=+b.dataset.k,ok=k===it.ans;quiz.picked=k;quiz.res.push(ok);
+  const s=store.g['t'+it.t]||(store.g['t'+it.t]=[0,0]);s[1]++;if(ok)s[0]++;save();drawQuiz();}});
+newQuiz();
+
+/* ---------- probleme ---------- */
+const PROBS=[
+{id:'p4',chip:'III.4 · Dreptunghi',title:'Problema 4 · geometrie plană',
+ st:'ABCD este un dreptunghi cu AB = 9 cm și BC = 6 cm. Punctele M, N și P sunt mijloacele laturilor CD, BC și AD. Dreptele AM și CP se intersectează în punctul G.',
+ parts:['a) Demonstrează că punctul G aparține dreptei BD. (2p)','b) Demonstrează că GN = √37 cm. (3p)'],
+ steps:[
+  {part:0,hint:'Uită-te la triunghiul ACD. Ce sunt AM și CP în acest triunghi?',text:'În triunghiul ACD, M este mijlocul lui CD și P este mijlocul lui AD. Deci AM și CP sunt mediane, iar G, punctul lor de intersecție, este centrul de greutate al triunghiului ACD.'},
+  {part:0,hint:'A treia mediană pleacă din D. Prin ce punct al lui AC trece?',text:'A treia mediană este DO, unde O este mijlocul lui AC, deci G ∈ DO. În dreptunghi diagonalele se înjumătățesc, așa că O este și mijlocul lui BD. Punctele D, G, O, B sunt coliniare, adică G ∈ BD.'},
+  {part:1,hint:'Construiește GQ ⊥ BC, cu Q pe BC. Cu ce latură a dreptunghiului este paralelă GQ?',text:'Fie Q pe BC astfel încât GQ ⊥ BC. Atunci GQ ∥ DC, deci triunghiurile BGQ și BDC sunt asemenea.'},
+  {part:1,hint:'Centrul de greutate împarte mediana în raportul 2 : 1. Cât este BG din BD?',text:'DG = 2/3 · DO = 1/3 · BD, deci BG = 2/3 · BD. Din asemănare: GQ = 2/3 · DC = 6 cm și BQ = 2/3 · BC = 4 cm. Cum BN = 3 cm, rezultă NQ = 1 cm.'},
+  {part:1,hint:'Triunghiul NGQ este dreptunghic în Q. Ce teoremă folosești?',text:'În triunghiul dreptunghic NGQ: GN² = GQ² + NQ² = 36 + 1 = 37, deci GN = √37 cm.'}],
+ fig:s=>{const T=(x,y)=>[30+x*29,195-y*29],A=T(0,0),B=T(9,0),C=T(9,6),D=T(0,6),M=T(4.5,6),N=T(9,3),P=T(0,3),G=T(3,4),O=T(4.5,3),Q=T(9,4);let o='';
+  if(s===1)o+=pg([A,C,D]);if(s===3)o+=pg([B,G,Q]);if(s===4)o+=pg([B,D,C]);if(s===5)o+=pg([N,G,Q]);
+  o+=pg([A,B,C,D],'e')+ln(A,M,s===1?'hl':'e')+ln(C,P,s===1?'hl':'e');
+  if(s>=1)o+=ln(A,C,'aux');
+  if(s>=2)o+=ln(B,D,s===2?'hl':'aux')+dt(O)+tx(O,'O',11,15);
+  if(s>=3)o+=ln(G,Q,s===3||s===4?'hl':'e')+ra(Q,G,C,7)+dt(Q)+tx(Q,'Q',13,0);
+  if(s===5)o+=ln(G,N,'hl');
+  o+=[M,N,P,G].map(dt).join('')+tx(A,'A',-10,14)+tx(B,'B',10,14)+tx(C,'C',10,-6)+tx(D,'D',-10,-6)+tx(M,'M',0,-8)+tx(N,'N',13,9)+tx(P,'P',-12,5)+tx(G,'G',-3,-10);
+  return svgw(320,215,o);}},
+{id:'p5',chip:'III.5 · Trapez',title:'Problema 5 · geometrie plană',
+ st:'ABCD este un trapez cu AB ∥ CD, CD = 4 cm și AD = 6 cm. Punctul M este pe segmentul AB astfel încât DM ⊥ AD și AM = 12 cm.',
+ parts:['a) Află măsura unghiului DAB. (2p)','b) Aria trapezului este 57√3/2 cm². Află lungimea segmentului BM. (3p)'],
+ steps:[
+  {part:0,hint:'Triunghiul ADM este dreptunghic în D. Ce raport trigonometric leagă AD de AM?',text:'DM ⊥ AD, deci triunghiul ADM este dreptunghic în D, cu ipotenuza AM. cos(∢DAM) = AD / AM = 6 / 12 = 1/2.'},
+  {part:0,hint:'Ce unghi ascuțit are cosinusul 1/2?',text:'cos 60° = 1/2, deci ∢DAM = 60°. M este pe AB, așadar ∢DAB = 60°.'},
+  {part:1,hint:'Pentru arie ai nevoie de înălțime. Coboară perpendiculara din D pe AB.',text:'Fie DN ⊥ AB, cu N pe AB. În triunghiul dreptunghic AND: sin 60° = DN / AD, deci DN = 6 · √3/2 = 3√3 cm.'},
+  {part:1,hint:'Scrie formula ariei trapezului și înlocuiește ce știi.',text:'Aria = (AB + CD) · DN / 2, adică (AB + 4) · 3√3 / 2 = 57√3 / 2. Rezultă AB + 4 = 19, deci AB = 15 cm.'},
+  {part:1,hint:'M este între A și B.',text:'BM = AB − AM = 15 − 12 = 3 cm.'}],
+ fig:s=>{const h=3*Math.sqrt(3),T=(x,y)=>[20+x*18.5,128-y*18.5],A=T(0,0),B=T(15,0),C=T(7,h),D=T(3,h),M=T(12,0),N=T(3,0);let o='';
+  if(s===1)o+=pg([A,D,M]);if(s===3)o+=pg([A,N,D]);if(s===4)o+=pg([A,B,C,D]);
+  o+=pg([A,B,C,D],'e')+ln(D,M)+ra(D,A,M,8);
+  if(s>=2)o+=arc(A,B,D,18)+tx(A,'60°',32,-7,'sm');
+  if(s>=3)o+=ln(D,N,s===3?'hl':'aux')+ra(N,D,A,7)+dt(N)+tx(N,'N',0,17);
+  if(s===5)o+=ln(M,B,'hl');
+  o+=dt(M)+tx(A,'A',-8,15)+tx(B,'B',8,15)+tx(C,'C',8,-7)+tx(D,'D',-8,-7)+tx(M,'M',0,17);
+  return svgw(320,160,o);}},
+{id:'p6',chip:'III.6 · Piramidă',title:'Problema 6 · geometrie în spațiu',is3d:true,
+ st:'ABCD este un romb cu AB = 12 cm și ∢ADC = 60°, iar O este punctul de intersecție a diagonalelor. Dreapta VO este perpendiculară pe planul (ABC) și VO = 6 cm. Punctele M, N și P sunt pe segmentele VA, VD și VO, astfel încât VM / VA = 2/3, DN = 4 cm și VP = 2 · PO.',
+ parts:['a) Arată că OD = 6√3 cm. (2p)','b) Află distanța dintre planele (MNP) și (ABC). (3p)'],
+ steps:[
+  {part:0,hint:'Uită-te la triunghiul ADC: două laturi egale și un unghi de 60° între ele.',text:'ABCD este romb, deci AD = DC = 12 cm. Triunghiul ADC este isoscel cu un unghi de 60°, deci este echilateral: AC = 12 cm.'},
+  {part:0,hint:'Ce este DO în triunghiul echilateral ADC?',text:'O este mijlocul lui AC, deci DO este mediană și înălțime în triunghiul echilateral ADC. DO = 12 · √3 / 2 = 6√3 cm.'},
+  {part:1,hint:'Calculează VD din triunghiul VOD, apoi compară VN / VD cu VM / VA.',text:'VO ⊥ (ABC), deci triunghiul VOD este dreptunghic în O: VD² = 6² + (6√3)² = 36 + 108 = 144, VD = 12 cm. Atunci VN = 12 − 4 = 8 cm și VN / VD = 2/3 = VM / VA. Din reciproca teoremei lui Thales în triunghiul VAD, MN ∥ AD.'},
+  {part:1,hint:'Arată la fel că MP ∥ AO. Ce știi despre un plan care conține două drepte concurente, paralele cu alt plan?',text:'VP = 2 · PO, deci VP / VO = 2/3 = VM / VA și MP ∥ AO. Dreptele concurente MN și MP sunt paralele cu AD și AO din planul (ABC), deci (MNP) ∥ (ABC).'},
+  {part:1,hint:'VO este perpendiculară pe ambele plane. În ce puncte le intersectează?',text:'VO ⊥ (ABC) și (MNP) ∥ (ABC), deci VO ⊥ (MNP). VO intersectează planele în P și O, așadar distanța dintre plane este PO = VO / 3 = 2 cm.'}],
+ scene:s=>{const k=6*Math.sqrt(3),sc={pts:{A:[-6,0,0],B:[0,k,0],C:[6,0,0],D:[0,-k,0],V:[0,0,6],O:[0,0,0],M:[-4,0,2],N:[0,-k*2/3,2],P:[0,0,2]},
+   faces:[['A','B','C','D'],['V','A','B'],['V','B','C'],['V','C','D'],['V','D','A']],dots:['O','M','N','P'],
+   segs:[['A','C','aux'],['B','D','aux'],['V','O','aux'],['M','N','e'],['N','P','e'],['M','P','e']],polys:[]};
+  if(s===1)sc.polys.push(['A','D','C']);
+  if(s===2)sc.segs.push(['D','O','hl']);
+  if(s===3)sc.segs.push(['V','D','hl2'],['M','N','hl'],['A','D','hl']);
+  if(s===4){sc.polys.push(['M','N','P']);sc.segs.push(['M','P','hl'],['A','O','hl']);}
+  if(s===5){sc.polys.push(['M','N','P']);sc.segs.push(['P','O','hl']);}
+  return sc;}}];
+let probI=0;const pst={},p3={yaw:-.6,pitch:.5};
+function drawProb(){const p=PROBS[probI],st=pst[p.id]||(pst[p.id]={r:0,h:false});
+ $('#probChips').innerHTML=PROBS.map((q,i)=>'<button class="chip'+(i===probI?' on':'')+'" data-i="'+i+'">'+q.chip+'</button>').join('');
+ let h='<span class="cap">'+p.title+' · după modelul 2027</span><p>'+p.st+'</p>'+(p.is3d?'<svg class="fig grab" id="p3d" viewBox="0 0 320 250" role="img" aria-label="Piramidă care se poate roti"></svg><p class="cap2">Trage pe figură ca să o rotești.</p>':p.fig(st.r));
+ p.parts.forEach((t,k)=>{h+='<p class="part">'+t+'</p><ul class="steps">';
+  p.steps.forEach((s,i)=>{if(s.part!==k)return;if(i<st.r)h+='<li><span class="pt">1p</span><span>'+s.text+'</span></li>';else if(i===st.r&&st.h)h+='<li class="hint"><span class="pt q">?</span><span>'+s.hint+'</span></li>';});h+='</ul>';});
+ h+='<p class="note">Puncte din barem parcurse: <b>'+st.r+' din 5</b></p><div class="row">';
+ if(st.r<5)h+='<button class="btn" id="pHint"'+(st.h?' disabled':'')+'>Dă-mi un indiciu</button><button class="btn primary" id="pStep">Arată pasul următor</button>';
+ h+=(st.r>0?'<button class="btn" id="pReset">De la capăt</button>':'')+'</div>';
+ $('#probCard').innerHTML=h;if(p.is3d)mount3D($('#p3d'),()=>p.scene(st.r),p3);}
+$('#probChips').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;probI=+b.dataset.i;drawProb();});
+$('#probCard').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=PROBS[probI],st=pst[p.id];
+ if(b.id==='pHint')st.h=true;
+ if(b.id==='pStep'){st.r++;st.h=false;store.p[p.id]=Math.max(store.p[p.id]||0,st.r);save();}
+ if(b.id==='pReset'){st.r=0;st.h=false;}
+ drawProb();});
+drawProb();
+
+/* ---------- teoreme ---------- */
+const lp=(P,Q,f)=>[P[0]+(Q[0]-P[0])*f,P[1]+(Q[1]-P[1])*f],mid=(P,Q)=>lp(P,Q,.5);
+const sl=(P,Q,t,R,d)=>{const m=mid(P,Q),u=un(m,R);d=d||13;return tx(m,t,u[0]*d,u[1]*d+4,'sm');};
+const rtP=(p,q)=>{const a=p+q,D=[40+240*p/a,150];return{B:[40,150],C:[280,150],D:D,A:[D[0],150-240*Math.sqrt(p*q)/a],M:[160,150]};};
+const rtBase=g=>pg([g.A,g.B,g.C],'e')+ra(g.A,g.B,g.C,9)+tx(g.A,'A',0,-9)+tx(g.B,'B',-11,15)+tx(g.C,'C',11,15);
+const rtAlt=(g,c)=>ln(g.A,g.D,c||'aux')+ra(g.D,g.A,g.C,7)+dt(g.D)+tx(g.D,'D',0,18);
+const TA=[150,25],TB=[45,150],TC=[285,150];
+const triBase=()=>pg([TA,TB,TC],'e')+tx(TA,'A',0,-8)+tx(TB,'B',-10,14)+tx(TC,'C',10,14);
+const triMN=(f,c)=>{const M=lp(TA,TB,f),N=lp(TA,TC,f);return{M:M,N:N,s:ln(M,N,c||'e')+dt(M)+dt(N)+tx(M,'M',-13,3)+tx(N,'N',13,3)};};
+const fPit=(ab,ac,bc,p,q)=>{const g=rtP(p,q);return svgw(320,178,rtBase(g)+sl(g.A,g.B,ab,g.C)+sl(g.A,g.C,ac,g.B)+sl(g.B,g.C,bc,g.A,15));};
+const fAlt=(p,q,ad,bd,dc,ab)=>{const g=rtP(p,q);return svgw(320,178,rtBase(g)+rtAlt(g,ab===undefined?'hl':'aux')+(ab!==undefined?ln(g.A,g.B,'hl')+ln(g.B,g.D,'hl2')+sl(g.A,g.B,ab,g.C):'')+(ad!==''?tx(mid(g.A,g.D),ad,12,4,'sm'):'')+tx(mid(g.B,g.D),bd,0,-6,'sm')+(dc!==''?tx(mid(g.D,g.C),dc,0,-6,'sm'):''));};
+const f30=(ac,bc,atC)=>{const B=[40,150],A=[250,150],C=[250,150-210*Math.tan(Math.PI/6)];return svgw(320,178,pg([A,B,C],'e')+ln(A,C,'hl')+ln(B,C,'hl2')+ra(A,B,C,9)+(atC?arc(C,A,B,22)+tx(C,'60°',-21,42,'sm'):arc(B,A,C,36)+tx(B,'30°',56,-6,'sm'))+tx(A,'A',9,15)+tx(B,'B',-11,15)+tx(C,'C',9,-5)+tx(mid(A,C),ac,17,4,'sm')+tx(mid(B,C),bc,-12,-9,'sm'));};
+const fMed=(am,bc,ab,ac)=>{const g=rtP(9,16);return svgw(320,178,rtBase(g)+ln(g.A,g.M,'hl')+tick(g.B,g.M)+tick(g.M,g.C)+dt(g.M)+tx(g.M,'M',0,18)+tx(mid(g.A,g.M),am,14,2,'sm')+(bc!==''?tx(lp(g.B,g.C,.8),bc,0,18,'sm'):'')+(ab?sl(g.A,g.B,ab,g.C)+sl(g.A,g.C,ac,g.B):''));};
+const fMN=(f,am,mb,an,nc,mn,bc)=>{const t=triMN(f,mn!==''?'hl':'e');return svgw(320,172,triBase()+t.s+(am!==''?sl(TA,t.M,am,TC):'')+(mb!==''?sl(t.M,TB,mb,TC):'')+(an!==''?sl(TA,t.N,an,TB):'')+(nc!==''?sl(t.N,TC,nc,TB):'')+(mn!==''?tx(mid(t.M,t.N),mn,0,-7,'sm'):'')+(bc!==''?tx(mid(TB,TC),bc,0,17,'sm'):''));};
+const fLm=(mn,bc,all)=>{const M=mid(TA,TB),N=mid(TA,TC),P=mid(TB,TC);return svgw(320,172,triBase()+(all?pg([M,N,P],'hl')+dt(P)+tx(P,'P',0,17):ln(M,N,'hl'))+tick(TA,M)+tick(M,TB)+tick(TA,N)+tick(N,TC)+dt(M)+dt(N)+tx(M,'M',-13,3)+tx(N,'N',13,3)+(mn!==''?tx(mid(M,N),mn,0,-7,'sm'):'')+(bc!==''?tx(lp(TB,TC,all?.78:.5),bc,0,17,'sm'):''));};
+const fCg=(ag,gm)=>{const M=mid(TB,TC),N=mid(TA,TC),G=[(TA[0]+TB[0]+TC[0])/3,(TA[1]+TB[1]+TC[1])/3];return svgw(320,172,triBase()+ln(TB,N)+ln(TA,G,'hl')+ln(G,M,'hl2')+tick(TB,M)+tick(M,TC)+tick(TA,N)+tick(N,TC)+[M,N,G].map(dt).join('')+tx(M,'M',0,17)+tx(N,'N',13,0)+tx(G,'G',13,-5)+tx(mid(TA,G),ag,-13,4,'sm')+tx(mid(G,M),gm,-13,4,'sm'));};
+const fBis=(ab,ac,bd,dc)=>{const D=lp(TB,TC,.47);return svgw(320,172,triBase()+ln(TA,D,'hl')+arc(TA,TB,D,24)+arc(TA,D,TC,29)+dt(D)+tx(D,'D',0,17)+sl(TA,TB,ab,TC)+sl(TA,TC,ac,TB)+(bd!==''?tx(mid(TB,D),bd,0,-6,'sm'):'')+(dc!==''?tx(mid(D,TC),dc,0,-6,'sm'):''));};
+const fExt=(a,b,e)=>{const A=[130,30],B=[50,150],C=[215,150],D=[300,150];return svgw(320,175,pg([A,B,C],'e')+ln(C,D)+arc(C,D,A,20)+arc(A,B,C,18)+arc(B,C,A,22)+tx(A,a,-2,38,'sm')+tx(B,b,38,-6,'sm')+tx(C,e,36,-16,'sm')+tx(A,'A',0,-8)+tx(B,'B',-10,14)+tx(C,'C',0,18)+tx(D,'D',6,18));};
+let th3sc=null;const th3st={yaw:-.75,pitch:.42};
+const sc3p=(d,h)=>{const sc=BODIES.piramida.build({l:2*d,h:h});sc.labels=['A','B','C','D','V','O','M'];sc.dots=['O','M'];sc.segs=[['V','O','aux'],['O','M','hl2'],['V','M','hl']];sc.polys=[['V','O','M']];th3sc=sc;return '<svg class="fig grab th3d" viewBox="0 0 320 250" role="img" aria-label="Piramidă care se poate roti"></svg><p class="cap2">Trage pe figură ca să o rotești.</p>';};
+const cm=x=>x+' cm',dg=x=>x+'°';
+const TH=[
+{id:'pit',n:'Teorema lui Pitagora',f:'BC² = AB² + AC²',
+ s:'În triunghiul dreptunghic, pătratul ipotenuzei este egal cu suma pătratelor catetelor.',
+ w:'Triunghi dreptunghic în care știi două laturi și o cauți pe a treia. Apare și ascunsă: diagonala dreptunghiului, înălțimea triunghiului isoscel, apotema piramidei.',
+ c:'Ipotenuza este latura opusă unghiului drept. Când cauți o catetă, scazi: AB² = BC² − AC².',
+ fig:()=>fPit('catetă','catetă','ipotenuză',9,16),
+ gen(){const t=rnd([[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15],[7,24,25],[12,16,20],[10,24,26]]),v=rnd([0,1]),a=t[0],b=t[1],c=t[2];
+  if(!v){const m=mk(c,[a+b,c*c,c+2,c-1],cm);return{fig:fPit(a,b,'?',a*a,b*b),q:'În triunghiul ABC, ∢A = 90°, AB = '+a+' cm și AC = '+b+' cm. Lungimea ipotenuzei BC este:',options:m.options,ans:m.ans,steps:['Triunghi dreptunghic, știu catetele și caut ipotenuza.','BC² = AB² + AC²','BC² = '+a*a+' + '+b*b+' = '+c*c+', deci BC = '+c+' cm.']};}
+  const m=mk(a,[c-b,c+b,a+1,a+3],cm);return{fig:fPit('?',b,c,a*a,b*b),q:'În triunghiul ABC, ∢A = 90°, BC = '+c+' cm și AC = '+b+' cm. Lungimea catetei AB este:',options:m.options,ans:m.ans,steps:['Triunghi dreptunghic, știu ipotenuza și o catetă.','AB² = BC² − AC²','AB² = '+c*c+' − '+b*b+' = '+a*a+', deci AB = '+a+' cm.']};}},
+{id:'inalt',n:'Teorema înălțimii',f:'AD² = BD · DC',
+ s:'În triunghiul dreptunghic, înălțimea dusă din unghiul drept este media geometrică a segmentelor pe care le determină pe ipotenuză.',
+ w:'Triunghi dreptunghic cu înălțimea din unghiul drept și cele două bucăți ale ipotenuzei, BD și DC.',
+ c:'Merge doar pentru înălțimea din unghiul drept. Dacă știi catetele și ipotenuza, folosești forma a doua: AD = AB · AC / BC.',
+ fig:()=>fAlt(4,9,'AD','BD','DC'),
+ gen(){let t=rnd([[2,8],[4,9],[3,12],[4,16],[9,16],[2,18],[3,27],[5,20],[8,18]]);if(rnd([0,1]))t=[t[1],t[0]];const p=t[0],q=t[1],hh=Math.sqrt(p*q);
+  if(rnd([0,1])){const m=mk(hh,[p*q,p+q,Math.abs(p-q),hh+2],cm);return{fig:fAlt(p,q,'?',p,q),q:'În triunghiul ABC, ∢A = 90° și AD ⊥ BC, cu D pe BC. Dacă BD = '+p+' cm și DC = '+q+' cm, atunci AD este:',options:m.options,ans:m.ans,steps:['Triunghi dreptunghic, înălțimea din A și segmentele BD, DC de pe ipotenuză.','AD² = BD · DC','AD² = '+p+' · '+q+' = '+p*q+', deci AD = '+hh+' cm.']};}
+  const m=mk(q,[hh*p,hh+p,Math.abs(hh-p),q+2],cm);return{fig:fAlt(p,q,hh,p,'?'),q:'În triunghiul ABC, ∢A = 90° și AD ⊥ BC, cu D pe BC. Dacă AD = '+hh+' cm și BD = '+p+' cm, atunci DC este:',options:m.options,ans:m.ans,steps:['Triunghi dreptunghic, înălțimea din A și o bucată a ipotenuzei.','AD² = BD · DC','DC = AD² : BD = '+hh*hh+' : '+p+' = '+q+' cm.']};}},
+{id:'cat',n:'Teorema catetei',f:'AB² = BD · BC',
+ s:'În triunghiul dreptunghic, pătratul unei catete este egal cu produsul dintre proiecția ei pe ipotenuză și ipotenuză. La fel, AC² = DC · BC.',
+ w:'Triunghi dreptunghic cu înălțimea din unghiul drept, în care apar o catetă, proiecția ei și ipotenuza întreagă.',
+ c:'Cateta se leagă de proiecția EI, cea lipită de ea, și de ipotenuza întreagă. Nu de cealaltă bucată.',
+ fig:()=>fAlt(4,12,'','BD','','AB'),
+ gen(){const t=rnd([[4,9],[2,8],[3,12],[4,16],[9,25],[16,25],[5,20],[2,18]]),p=t[0],a=t[1],ab=Math.sqrt(p*a);
+  if(rnd([0,1])){const m=mk(ab,[p*a,p+a,a-p,ab+2],cm);return{fig:fAlt(p,a-p,'',p,'','?'),q:'În triunghiul ABC, ∢A = 90° și AD ⊥ BC, cu D pe BC. Dacă BD = '+p+' cm și BC = '+a+' cm, atunci AB este:',options:m.options,ans:m.ans,steps:['Triunghi dreptunghic: cateta AB, proiecția ei BD și ipotenuza BC.','AB² = BD · BC','AB² = '+p+' · '+a+' = '+p*a+', deci AB = '+ab+' cm.']};}
+  const m=mk(a,[ab*p,ab+p,ab*ab,a+3],cm);return{fig:fAlt(p,a-p,'',p,'',ab),q:'În triunghiul ABC, ∢A = 90° și AD ⊥ BC, cu D pe BC. Dacă AB = '+ab+' cm și BD = '+p+' cm, atunci ipotenuza BC este:',options:m.options,ans:m.ans,steps:['Triunghi dreptunghic: știu cateta AB și proiecția ei BD.','AB² = BD · BC','BC = AB² : BD = '+ab*ab+' : '+p+' = '+a+' cm.']};}},
+{id:'u30',n:'Teorema unghiului de 30°',f:'AC = BC / 2',
+ s:'În triunghiul dreptunghic, cateta opusă unghiului de 30° are lungimea egală cu jumătate din ipotenuză.',
+ w:'Triunghi dreptunghic cu un unghi de 30° sau de 60° (atunci celălalt unghi ascuțit are 30°).',
+ c:'Jumătate din ipotenuză este cateta OPUSĂ unghiului de 30°. Cealaltă catetă este (BC / 2) · √3.',
+ fig:()=>f30('BC / 2','BC'),
+ gen(){const k=rnd([3,4,5,6,7,8,9,10,12]),v=rnd([0,1,2]);
+  if(v===1){const m=mk(2*k,[k,3*k,2*k+2,4*k],cm);return{fig:f30(k,'?'),q:'În triunghiul ABC, ∢A = 90°, ∢B = 30° și AC = '+k+' cm. Lungimea ipotenuzei BC este:',options:m.options,ans:m.ans,steps:['Triunghi dreptunghic cu un unghi de 30°; AC este cateta opusă lui.','AC = BC / 2','BC = 2 · AC = '+2*k+' cm.']};}
+  const m=mk(k,[2*k,4*k,k+2,k-1],cm);return{fig:f30('?',2*k,v===2),q:'În triunghiul ABC, ∢A = 90°, '+(v===2?'∢C = 60°':'∢B = 30°')+' și BC = '+2*k+' cm. Lungimea catetei AC este:',options:m.options,ans:m.ans,steps:[(v===2?'∢C = 60°, deci ∢B = 90° − 60° = 30°. ':'')+'AC este cateta opusă unghiului de 30°.','AC = BC / 2','AC = '+2*k+' : 2 = '+k+' cm.']};}},
+{id:'med',n:'Mediana pe ipotenuză',f:'AM = BC / 2',
+ s:'În triunghiul dreptunghic, mediana corespunzătoare ipotenuzei are lungimea egală cu jumătate din ipotenuză.',
+ w:'Triunghi dreptunghic și mijlocul ipotenuzei.',
+ c:'Doar mediana dusă din unghiul drept. Bonus util: AM = BM = CM, deci triunghiurile AMB și AMC sunt isoscele.',
+ fig:()=>fMed('AM',''),
+ gen(){const v=rnd([0,1,2]),k=rnd([4,5,6,7,8,9,11,13]);
+  if(v===0){const m=mk(k,[2*k,4*k,k+2,k-1],cm);return{fig:fMed('?',2*k),q:'În triunghiul ABC, ∢A = 90°, M este mijlocul lui BC și BC = '+2*k+' cm. Lungimea medianei AM este:',options:m.options,ans:m.ans,steps:['Triunghi dreptunghic și mediana dusă din unghiul drept.','AM = BC / 2','AM = '+2*k+' : 2 = '+k+' cm.']};}
+  if(v===1){const m=mk(2*k,[k,3*k,2*k+2,4*k],cm);return{fig:fMed(k,'?'),q:'În triunghiul ABC, ∢A = 90°, M este mijlocul lui BC și AM = '+k+' cm. Lungimea ipotenuzei BC este:',options:m.options,ans:m.ans,steps:['Triunghi dreptunghic și mediana dusă din unghiul drept.','AM = BC / 2','BC = 2 · AM = '+2*k+' cm.']};}
+  const t=rnd([[6,8,10],[12,16,20],[10,24,26],[16,30,34]]),m=mk(t[2]/2,[t[2],(t[0]+t[1])/2,t[2]/2+2,t[0]],cm);return{fig:fMed('?','',t[0],t[1]),q:'În triunghiul ABC, ∢A = 90°, AB = '+t[0]+' cm, AC = '+t[1]+' cm și M este mijlocul lui BC. Lungimea medianei AM este:',options:m.options,ans:m.ans,steps:['Triunghi dreptunghic și mijlocul ipotenuzei. Întâi am nevoie de BC.','BC² = AB² + AC², apoi AM = BC / 2','BC² = '+t[0]*t[0]+' + '+t[1]*t[1]+' = '+t[2]*t[2]+', BC = '+t[2]+' cm, deci AM = '+t[2]/2+' cm.']};}},
+{id:'thales',n:'Teorema lui Thales',f:'AM / MB = AN / NC',
+ s:'O paralelă la una dintre laturile unui triunghi determină pe celelalte două laturi segmente proporționale.',
+ w:'O paralelă la o latură (MN ∥ BC) și segmente de pe cele două laturi tăiate. Reciproca: dacă rapoartele sunt egale, dreptele sunt paralele. Așa se demonstrează paralelismul la problema III.6 din model.',
+ c:'Thales leagă doar segmentele de pe AB și AC. Pentru MN și BC ai nevoie de teorema fundamentală a asemănării.',
+ fig:()=>fMN(.4,'AM','MB','AN','NC','',''),
+ gen(){const t=rnd([.5,1.5,2,3]);let a,b;do{a=rnd([2,4,6,8]);b=rnd([2,4,6,8]);}while(a===b);const mb=a*t,nc=b*t,m=mk(nc,[b+mb-a,b*a/mb,nc+1,nc+3],cm);
+  return{fig:fMN(1/(1+t),a,mb,b,'?','',''),q:'În triunghiul ABC, M este pe AB, N este pe AC și MN ∥ BC. Dacă AM = '+a+' cm, MB = '+mb+' cm și AN = '+b+' cm, atunci NC este:',options:m.options,ans:m.ans,steps:['MN ∥ BC și am segmente pe laturile AB și AC.','AM / MB = AN / NC',a+' / '+mb+' = '+b+' / NC, deci NC = '+b+' · '+mb+' : '+a+' = '+nc+' cm.']};}},
+{id:'tfa',n:'Teorema fundamentală a asemănării',f:'AM / AB = AN / AC = MN / BC',
+ s:'O paralelă la una dintre laturile unui triunghi formează cu celelalte două laturi un triunghi asemenea cu cel inițial: ΔAMN ~ ΔABC.',
+ w:'O paralelă la o latură și se cere chiar paralela MN sau latura BC. Tot ea îți dă asemănarea când duci o perpendiculară paralelă cu o latură, ca la problema III.4 din model.',
+ c:'Rapoartele se scriu cu laturile întregi AB și AC, nu cu bucățile MB și NC.',
+ fig:()=>fMN(.5,'','','','','MN','BC'),
+ gen(){const r=rnd([[1,1],[1,2],[2,1],[1,3],[3,1],[2,3],[3,2]]),s=rnd([2,3]),k=rnd([2,3,4,5]),a=r[0]*s,mm=r[1]*s,bc=(r[0]+r[1])*k,mn=r[0]*k,f=a/(a+mm);
+  if(rnd([0,1])){const m=mk(mn,[bc*a/mm,bc-mm,Math.abs(bc-a),mn+2],cm);return{fig:fMN(f,a,mm,'','','?',bc),q:'În triunghiul ABC, M este pe AB, N este pe AC și MN ∥ BC. Dacă AM = '+a+' cm, MB = '+mm+' cm și BC = '+bc+' cm, atunci MN este:',options:m.options,ans:m.ans,steps:['MN ∥ BC, deci ΔAMN ~ ΔABC. Am nevoie de latura întreagă: AB = '+a+' + '+mm+' = '+(a+mm)+' cm.','AM / AB = MN / BC',a+' / '+(a+mm)+' = MN / '+bc+', deci MN = '+mn+' cm.']};}
+  const m=mk(bc,[mn*mm/a,mn+mm,mn+a,bc+3],cm);return{fig:fMN(f,a,mm,'','',mn,'?'),q:'În triunghiul ABC, M este pe AB, N este pe AC și MN ∥ BC. Dacă AM = '+a+' cm, MB = '+mm+' cm și MN = '+mn+' cm, atunci BC este:',options:m.options,ans:m.ans,steps:['MN ∥ BC, deci ΔAMN ~ ΔABC. Am nevoie de latura întreagă: AB = '+a+' + '+mm+' = '+(a+mm)+' cm.','AM / AB = MN / BC',a+' / '+(a+mm)+' = '+mn+' / BC, deci BC = '+bc+' cm.']};}},
+{id:'lm',n:'Linia mijlocie în triunghi',f:'MN ∥ BC și MN = BC / 2',
+ s:'Segmentul care unește mijloacele a două laturi ale unui triunghi este paralel cu a treia latură și are jumătate din lungimea ei.',
+ w:'Două mijloace de laturi în același triunghi. Uneori construiești tu triunghiul, ducând o diagonală.',
+ c:'Ambele puncte trebuie să fie mijloace. Linia mijlocie este jumătate din latura pe care NU o atinge.',
+ fig:()=>fLm('MN','BC'),
+ gen(){const v=rnd([0,1,2]),k=rnd([3,4,5,6,7,8,9,11]);
+  if(v===0){const m=mk(k,[2*k,4*k,k+2,k-1],cm);return{fig:fLm('?',2*k),q:'În triunghiul ABC, M și N sunt mijloacele laturilor AB și AC, iar BC = '+2*k+' cm. Lungimea segmentului MN este:',options:m.options,ans:m.ans,steps:['M și N sunt mijloace, deci MN este linie mijlocie.','MN = BC / 2','MN = '+2*k+' : 2 = '+k+' cm.']};}
+  if(v===1){const m=mk(2*k,[k,3*k,2*k+2,4*k],cm);return{fig:fLm(k,'?'),q:'În triunghiul ABC, M și N sunt mijloacele laturilor AB și AC, iar MN = '+k+' cm. Lungimea laturii BC este:',options:m.options,ans:m.ans,steps:['M și N sunt mijloace, deci MN este linie mijlocie.','MN = BC / 2','BC = 2 · MN = '+2*k+' cm.']};}
+  const t=rnd([[10,12,14],[8,10,12],[12,16,20],[6,8,10],[14,16,18]]),P=t[0]+t[1]+t[2],m=mk(P/2,[P,2*P,P/2+3,P/2-2],cm);return{fig:fLm('','',true),q:'Triunghiul ABC are laturile de '+t[0]+' cm, '+t[1]+' cm și '+t[2]+' cm. M, N și P sunt mijloacele laturilor. Perimetrul triunghiului MNP este:',options:m.options,ans:m.ans,steps:['Fiecare latură a triunghiului MNP este linie mijlocie în ABC.','MN = BC / 2, NP = AB / 2, MP = AC / 2','Perimetrul MNP = ('+t[0]+' + '+t[1]+' + '+t[2]+') : 2 = '+P/2+' cm.']};}},
+{id:'cg',n:'Centrul de greutate',f:'AG = 2/3 · AM și GM = 1/3 · AM',
+ s:'Medianele unui triunghi se intersectează într-un punct G, centrul de greutate. Pe fiecare mediană, G se află la două treimi de vârf și la o treime de mijlocul laturii.',
+ w:'Două mediane care se intersectează, sau un punct despre care afli că este centrul de greutate. Exact așa începe problema III.4 din model.',
+ c:'Bucata mare este spre vârf: AG = 2 · GM.',
+ fig:()=>fCg('2/3','1/3'),
+ gen(){const k=rnd([2,3,4,5,6,7,8]),v=rnd([0,1,2,3]),Q='În triunghiul ABC, medianele AM și BN se intersectează în G. ';
+  if(v===0){const m=mk(2*k,[k,3*k,2*k+1,4*k],cm);return{fig:fCg('?',''),q:Q+'Dacă AM = '+3*k+' cm, atunci AG este:',options:m.options,ans:m.ans,steps:['G este intersecția medianelor, deci centrul de greutate.','AG = 2/3 · AM','AG = 2/3 · '+3*k+' = '+2*k+' cm.']};}
+  if(v===1){const m=mk(k,[2*k,3*k,k+2,6*k],cm);return{fig:fCg('','?'),q:Q+'Dacă AM = '+3*k+' cm, atunci GM este:',options:m.options,ans:m.ans,steps:['G este intersecția medianelor, deci centrul de greutate.','GM = 1/3 · AM','GM = '+3*k+' : 3 = '+k+' cm.']};}
+  if(v===2){const m=mk(2*k,[k,3*k,k+2,4*k],cm);return{fig:fCg('?',k),q:Q+'Dacă GM = '+k+' cm, atunci AG este:',options:m.options,ans:m.ans,steps:['G este centrul de greutate: bucata spre vârf este dublul celeilalte.','AG = 2 · GM','AG = 2 · '+k+' = '+2*k+' cm.']};}
+  const m=mk(3*k,[4*k,k,2*k+2,6*k],cm);return{fig:fCg(2*k,''),q:Q+'Dacă AG = '+2*k+' cm, atunci mediana AM este:',options:m.options,ans:m.ans,steps:['G este centrul de greutate, la două treimi de vârf.','AG = 2/3 · AM','AM = AG · 3 : 2 = '+3*k+' cm.']};}},
+{id:'bis',n:'Teorema bisectoarei',f:'BD / DC = AB / AC',
+ s:'Bisectoarea unui unghi al unui triunghi împarte latura opusă în segmente proporționale cu laturile care formează unghiul.',
+ w:'O bisectoare dusă până la latura opusă și lungimi de laturi sau de segmente de pe acea latură.',
+ c:'Fiecare segment merge cu latura de lângă el: BD cu AB, DC cu AC. Bisectoarea trece prin mijlocul laturii doar în triunghiul isoscel.',
+ fig:()=>fBis('AB','AC','BD','DC'),
+ gen(){let r=rnd([[2,3],[3,4],[1,2],[3,5],[2,5],[4,5]]);if(rnd([0,1]))r=[r[1],r[0]];let u,k;do{u=rnd([2,3,4]);k=rnd([1,2,3]);}while(k>=u||Math.abs(r[1]-r[0])*u>=(r[0]+r[1])*k);const c=r[0]*u,b=r[1]*u,bd=r[0]*k,dc=r[1]*k,bc=bd+dc,Q='În triunghiul ABC, AD este bisectoarea unghiului A, cu D pe BC. ';
+  if(rnd([0,1])){const m=mk(dc,[bd+b-c,bd*c/b,dc+2,dc+1],cm);return{fig:fBis(c,b,bd,'?'),q:Q+'Dacă AB = '+c+' cm, AC = '+b+' cm și BD = '+bd+' cm, atunci DC este:',options:m.options,ans:m.ans,steps:['AD este bisectoare și ajunge pe latura opusă, BC.','BD / DC = AB / AC',bd+' / DC = '+c+' / '+b+', deci DC = '+bd+' · '+b+' : '+c+' = '+dc+' cm.']};}
+  const m=mk(bd,[bc/2,dc,bd+2,bc*c/b],cm);return{fig:fBis(c,b,'?',''),q:Q+'Dacă AB = '+c+' cm, AC = '+b+' cm și BC = '+bc+' cm, atunci BD este:',options:m.options,ans:m.ans,steps:['AD este bisectoare și ajunge pe latura opusă, BC.','BD / DC = AB / AC, deci BD / BC = AB / (AB + AC)','BD = '+bc+' · '+c+' : '+(c+b)+' = '+bd+' cm. Verific: DC = '+dc+' cm și '+bd+' / '+dc+' = '+c+' / '+b+'.']};}},
+{id:'ext',n:'Unghiul exterior al triunghiului',f:'∢ACD = ∢A + ∢B',
+ s:'Unghiul exterior al unui triunghi are măsura egală cu suma măsurilor celor două unghiuri interioare neadiacente lui.',
+ w:'O latură prelungită sau un unghi din afara triunghiului. Merge mână în mână cu suma unghiurilor: ∢A + ∢B + ∢C = 180°.',
+ c:'Aduni cele două unghiuri care NU sunt lipite de unghiul exterior.',
+ fig:()=>fExt('A','B','A + B'),
+ gen(){let a,b;do{a=rnd([30,35,40,45,50,55,60,65,70,80]);b=rnd([30,35,40,45,50,55,60,65,70]);}while(a+b>150||a===b);const e=a+b;
+  if(rnd([0,1])){const m=mk(e,[180-e,180-a,180-b,e+10],dg);return{fig:fExt(dg(a),dg(b),'?'),q:'În triunghiul ABC, ∢A = '+a+'° și ∢B = '+b+'°. Punctul D este pe prelungirea laturii BC, dincolo de C. Măsura unghiului ACD este:',options:m.options,ans:m.ans,steps:['∢ACD este unghi exterior triunghiului, în vârful C.','∢ACD = ∢A + ∢B','∢ACD = '+a+'° + '+b+'° = '+e+'°.']};}
+  const m=mk(b,[180-e,180-a,b+10,e],dg);return{fig:fExt(dg(a),'?',dg(e)),q:'În triunghiul ABC, ∢A = '+a+'°. Punctul D este pe prelungirea laturii BC, dincolo de C, și ∢ACD = '+e+'°. Măsura unghiului B este:',options:m.options,ans:m.ans,steps:['∢ACD este unghi exterior triunghiului, în vârful C.','∢ACD = ∢A + ∢B','∢B = '+e+'° − '+a+'° = '+b+'°.']};}},
+{id:'ins',n:'Unghiul înscris în cerc',f:'∢ACB = arcul AB / 2',
+ s:'Unghiul înscris în cerc are măsura egală cu jumătate din măsura arcului cuprins între laturile lui. Unghiul la centru are măsura arcului.',
+ w:'Un unghi cu vârful pe cerc. Caz special: dacă AB este diametru, atunci ∢ACB = 90°.',
+ c:'Cu vârful în centru iei arcul întreg. Cu vârful pe cerc iei jumătate.',
+ fig:()=>g5().fig,
+ gen(){const it=g5();it.steps=['Văd un unghi cu vârful pe cerc, deci unghi înscris.','∢ACB = arcul AB / 2, iar ∢AOB = arcul AB',it.why];return it;}},
+{id:'t3p',n:'Teorema celor trei perpendiculare',f:'VO ⊥ (ABC), OM ⊥ BC ⇒ VM ⊥ BC',
+ s:'Dacă o dreaptă este perpendiculară pe un plan în O, iar din O duci perpendiculara OM pe o dreaptă din plan, atunci dreapta care unește orice punct V al primei drepte cu M este perpendiculară pe dreapta din plan.',
+ w:'O perpendiculară pe un plan și se cere distanța de la un punct din afara planului la o dreaptă din plan.',
+ c:'Distanța de la V la BC este VM. Nu este VO și nici VB. Apoi VM iese din Pitagora în triunghiul VOM.',
+ fig:()=>sc3p(3,4),
+ gen(){const t=rnd([[4,3,5],[8,6,10],[12,5,13],[15,8,17],[12,9,15],[3,4,5],[6,8,10]]),hh=t[0],d=t[1],vm=t[2],m=mk(vm,[hh,hh+d,vm+2,2*d],cm);
+  return{fig:sc3p(d,hh),q:'VABCD este o piramidă patrulateră regulată cu latura bazei de '+2*d+' cm și înălțimea VO = '+hh+' cm. Distanța de la V la dreapta BC este:',options:m.options,ans:m.ans,steps:['VO ⊥ (ABC). Duc OM ⊥ BC; M este mijlocul lui BC și OM = '+2*d+' : 2 = '+d+' cm.','VO ⊥ (ABC) și OM ⊥ BC ⇒ VM ⊥ BC, deci distanța este VM.','VM² = VO² + OM² = '+hh*hh+' + '+d*d+' = '+vm*vm+', deci VM = '+vm+' cm.']};}}
+];
+const GROUPS=[['Triunghiul dreptunghic',['pit','inalt','cat','u30','med']],['Paralele și asemănare',['thales','tfa','lm','cg','bis']],['Unghiuri și cerc',['ext','ins']],['Geometrie în spațiu',['t3p']]];
+const CARE=[
+{t:'În triunghiul ABC, ∢A = 90°, AB = 9 cm și BC = 15 cm. Vrei să afli AC.',a:'pit',w:'Triunghi dreptunghic cu două laturi cunoscute: Pitagora. Cauți o catetă, deci scazi.'},
+{t:'În dreptunghiul ABCD știi AB = 12 cm și BC = 5 cm. Vrei diagonala AC.',a:'pit',w:'Diagonala împarte dreptunghiul în două triunghiuri dreptunghice. AC este ipotenuză în triunghiul ABC.'},
+{t:'Un triunghi are laturile de 5 cm, 12 cm și 13 cm. Vrei să arăți că este dreptunghic.',a:'pit',w:'Reciproca teoremei lui Pitagora: 13² = 5² + 12², deci triunghiul este dreptunghic.'},
+{t:'În triunghiul ABC, ∢A = 90° și AD ⊥ BC. Știi BD = 4 cm și DC = 9 cm. Vrei să afli AD.',a:'inalt',w:'Înălțimea din unghiul drept și cele două bucăți ale ipotenuzei: teorema înălțimii.'},
+{t:'În triunghiul ABC, ∢A = 90° și AD ⊥ BC. Știi BD = 4 cm și BC = 16 cm. Vrei să afli AB.',a:'cat',w:'O catetă, proiecția ei și ipotenuza întreagă: teorema catetei.'},
+{t:'În triunghiul ABC, ∢A = 90°, ∢B = 30° și BC = 14 cm. Vrei să afli AC.',a:'u30',w:'Triunghi dreptunghic cu unghi de 30°: cateta opusă lui este jumătate din ipotenuză.'},
+{t:'Un triunghi dreptunghic are un unghi de 60° și ipotenuza de 10 cm. Vrei cateta cea mai scurtă.',a:'u30',w:'Dacă un unghi are 60°, celălalt are 30°. Cateta opusă unghiului de 30° este jumătate din ipotenuză.'},
+{t:'În triunghiul ABC, ∢A = 90°, M este mijlocul lui BC și BC = 18 cm. Vrei să afli AM.',a:'med',w:'Triunghi dreptunghic și mijlocul ipotenuzei: mediana este jumătate din ipotenuză.'},
+{t:'În triunghiul ABC, MN ∥ BC, cu M pe AB și N pe AC. Știi AM, MB și AN. Vrei să afli NC.',a:'thales',w:'Paralelă la o latură și doar segmente de pe cele două laturi tăiate: Thales.'},
+{t:'În triunghiul VAD, M este pe VA și N pe VD, cu VM / VA = VN / VD = 2/3. Vrei să arăți că MN ∥ AD.',a:'thales',x:['tfa'],w:'Rapoarte egale pe două laturi, se cere paralelism: reciproca teoremei lui Thales.'},
+{t:'În triunghiul ABC, MN ∥ BC, cu M pe AB și N pe AC. Știi AM, AB și BC. Vrei să afli MN.',a:'tfa',w:'Se cere chiar paralela MN: triunghiurile AMN și ABC sunt asemenea, deci folosești teorema fundamentală a asemănării.'},
+{t:'M și N sunt mijloacele laturilor AB și AC ale triunghiului ABC, iar BC = 20 cm. Vrei să afli MN.',a:'lm',w:'Două mijloace de laturi: linia mijlocie este jumătate din a treia latură.'},
+{t:'În patrulaterul ABCD, M este mijlocul lui AB și N este mijlocul lui AD. Știi BD = 14 cm și vrei MN.',a:'lm',w:'Duci diagonala BD. În triunghiul ABD, M și N sunt mijloace, deci MN este linie mijlocie.'},
+{t:'În triunghiul ABC, medianele AM și BN se intersectează în G, iar AM = 12 cm. Vrei să afli AG.',a:'cg',w:'Intersecția medianelor este centrul de greutate, la două treimi de vârf.'},
+{t:'În triunghiul ABC, AD este bisectoarea unghiului A, cu D pe BC. Știi AB = 6 cm, AC = 9 cm și BD = 4 cm. Vrei să afli DC.',a:'bis',w:'Bisectoare dusă până la latura opusă: segmentele BD și DC sunt proporționale cu laturile AB și AC.'},
+{t:'În triunghiul ABC, ∢A = 50° și ∢B = 60°. Latura BC este prelungită dincolo de C până în D. Vrei ∢ACD.',a:'ext',w:'Unghi format cu prelungirea unei laturi: unghi exterior, egal cu suma celor două unghiuri neadiacente.'},
+{t:'Punctele A, B și C sunt pe un cerc, iar arcul mic AB are 80°. C este pe arcul mare AB. Vrei ∢ACB.',a:'ins',w:'Unghi cu vârful pe cerc: jumătate din arcul cuprins între laturi.'},
+{t:'AB este diametru al unui cerc, iar C este un alt punct de pe cerc. Vrei să arăți că triunghiul ABC este dreptunghic.',a:'ins',w:'∢ACB este înscris și cuprinde un semicerc de 180°, deci are 90°.'},
+{t:'VO este perpendiculară pe planul (ABC), iar OM ⊥ BC, cu M pe BC. Vrei distanța de la V la dreapta BC.',a:'t3p',w:'Perpendiculară pe plan, apoi perpendiculară pe o dreaptă din plan: teorema celor trei perpendiculare arată că VM ⊥ BC.'},
+{t:'Dreapta PA este perpendiculară pe planul dreptunghiului ABCD. Vrei să arăți că PB ⊥ BC.',a:'t3p',w:'PA ⊥ (ABC) și AB ⊥ BC. Din teorema celor trei perpendiculare rezultă PB ⊥ BC.'}
+];
+const thS={mode:'lista',id:null,ex:null,picked:null,mix:false,care:null,last:null,cs:[0,0]};
+const thBy=id=>TH.find(t=>t.id===id),stk=id=>Math.min(3,(store.t[id]||{s:0}).s);
+const pips=id=>'<span class="pips" role="img" aria-label="'+stk(id)+' din 3 corecte la rând">'+[0,1,2].map(i=>'<i'+(i<stk(id)?' class="on"':'')+'></i>').join('')+'</span>';
+function thNewEx(){if(thS.mix){const mn=Math.min.apply(null,TH.map(t=>stk(t.id)));let pool=TH.filter(t=>stk(t.id)===mn);if(pool.length>1)pool=pool.filter(t=>t.id!==thS.id);thS.id=rnd(pool).id;}thS.ex=thBy(thS.id).gen();thS.picked=null;}
+function thNewCare(){const it=rnd(CARE.filter(c=>c!==thS.last));thS.last=it;const names=[it.a],oth=TH.map(t=>t.id).filter(x=>x!==it.a&&!(it.x||[]).includes(x));while(names.length<4)names.push(oth.splice(Math.floor(Math.random()*oth.length),1)[0]);for(let i=names.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)),tmp=names[i];names[i]=names[j];names[j]=tmp;}thS.care={it:it,names:names};thS.picked=null;}
+function optBtns(list,ans,one){const done=thS.picked!==null;return '<div class="opts'+(one?' one':'')+'">'+list.map((o,k)=>{let c='opt',tag='';if(done){if(k===ans){c+=' ok';tag=' · corect';}else if(k===thS.picked){c+=' no';tag=' · greșit';}}return '<button class="'+c+'" data-k="'+k+'"'+(done?' disabled':'')+'><b>'+'ABCD'[k]+'.</b> '+o+tag+'</button>';}).join('')+'</div>';}
+function drawTh(){const el=$('#thBox'),m=thS.mode,done=thS.picked!==null;
+ let h='<div class="chips"><button class="chip'+(m==='lista'||m==='card'||(m==='ex'&&!thS.mix)?' on':'')+'" data-go="lista">Teoremele</button><button class="chip'+(m==='ex'&&thS.mix?' on':'')+'" data-go="mix">Exersează amestecat</button><button class="chip'+(m==='care'?' on':'')+'" data-go="care">Ce teoremă aplic?</button></div>';
+ if(m==='lista'){const dn=TH.filter(t=>stk(t.id)>=3).length;
+  h+='<p class="note">Ai bifat <b>'+dn+' din '+TH.length+'</b> teoreme. O teoremă se bifează după 3 răspunsuri corecte la rând.</p>';
+  GROUPS.forEach(g=>{h+='<div class="card list"><span class="cap">'+g[0]+'</span>'+g[1].map(id=>{const t=thBy(id);return '<button class="throw" data-th="'+id+'"><span><b>'+t.n+'</b><small>'+t.f+'</small></span>'+pips(id)+'</button>';}).join('')+'</div>';});}
+ if(m==='card'){const t=thBy(thS.id);h+='<div class="card"><div class="qhead"><span class="cap">Teoremă</span>'+pips(t.id)+'</div><h3>'+t.n+'</h3>'+t.fig()+'<div class="formula">'+t.f+'</div><p>'+t.s+'</p><div class="tip"><b>O recunoști când</b>'+t.w+'</div><div class="tip trap"><b>Capcană</b>'+t.c+'</div><div class="row"><button class="btn primary" data-ex="1">Exersează teorema</button><button class="btn" data-go="lista">Toate teoremele</button></div></div>';}
+ if(m==='ex'){const t=thBy(thS.id),e=thS.ex,hide=thS.mix&&!done;
+  h+='<div class="card"><div class="qhead"><span class="cap">'+(hide?'Amestecat · ce teoremă se potrivește?':t.n)+'</span>'+(hide?'':pips(t.id))+'</div>'+e.fig+'<p class="q">'+e.q+'</p>'+optBtns(e.options,e.ans);
+  if(done)h+='<div class="why"><b>'+(thS.picked===e.ans?'Corect.':'Greșit.')+'</b> Așa aplici '+(thS.mix?t.n.charAt(0).toLowerCase()+t.n.slice(1):'teorema')+':<ol class="app"><li><b>Recunosc.</b> '+e.steps[0]+'</li><li><b>Scriu teorema.</b> '+e.steps[1]+'</li><li><b>Calculez.</b> '+e.steps[2]+'</li></ol></div><div class="row"><button class="btn primary" data-ex="1">Alt exercițiu</button><button class="btn" data-th="'+t.id+'">Recitește teorema</button></div>';
+  h+='</div>';}
+ if(m==='care'){const c=thS.care,ai=c.names.indexOf(c.it.a);
+  h+='<div class="card"><div class="qhead"><span class="cap">Alege teorema, fără calcule</span><span class="pts">'+thS.cs[0]+' din '+thS.cs[1]+'</span></div><p class="q">'+c.it.t+'</p>'+optBtns(c.names.map(id=>thBy(id).n),ai,true);
+  if(done)h+='<div class="why"><b>'+(thS.picked===ai?'Corect.':'Greșit.')+'</b> '+c.it.w+'</div><div class="row"><button class="btn primary" data-go="care">Altă situație</button><button class="btn" data-th="'+c.it.a+'">Vezi teorema</button></div>';
+  h+='</div>';}
+ el.innerHTML=h;const s3=$('.th3d',el);if(s3&&th3sc){const sc=th3sc;mount3D(s3,()=>sc,th3st);}}
+$('#thBox').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;let nav=true;
+ if(b.dataset.go){const g=b.dataset.go;if(g==='lista'){thS.mode='lista';thS.mix=false;}if(g==='mix'){thS.mode='ex';thS.mix=true;thNewEx();}if(g==='care'){thS.mode='care';thNewCare();}}
+ else if(b.dataset.ex){thS.mode='ex';thNewEx();}
+ else if(b.dataset.th){thS.mode='card';thS.mix=false;thS.id=b.dataset.th;thS.picked=null;}
+ else if(b.dataset.k!==undefined&&thS.picked===null){nav=false;const k=+b.dataset.k;thS.picked=k;
+  if(thS.mode==='ex'){const id=thS.id,s=store.t[id]||(store.t[id]={s:0,ok:0,n:0}),ok=k===thS.ex.ans;s.n++;if(ok){s.ok++;s.s++;}else s.s=0;save();}
+  else{thS.cs[1]++;if(k===thS.care.names.indexOf(thS.care.it.a))thS.cs[0]++;}}
+ else return;
+ drawTh();if(nav)try{$('#thBox').scrollIntoView({block:'start'});}catch(x){}});
+drawTh();
+
+/* ---------- progres si navigare ---------- */
+function drawProgress(){let h='';const dn=TH.filter(t=>(store.t[t.id]||{s:0}).s>=3).length;h+='<div><b>Teoreme bifate</b><span>'+dn+' din '+TH.length+'</span><i><u style="width:'+Math.round(100*dn/TH.length)+'%"></u></i></div>';
+ TYPES.forEach((n,i)=>{const s=store.g['t'+i];h+='<div><b>II.'+(i+1)+' · '+n+'</b><span>'+(s?s[0]+' din '+s[1]+' corecte':'neîncercat')+'</span><i><u style="width:'+(s?Math.round(100*s[0]/s[1]):0)+'%"></u></i></div>';});
+ PROBS.forEach(p=>{const r=store.p[p.id]||0;h+='<div><b>'+p.chip+'</b><span>'+r+' din 5 pași văzuți</span><i><u style="width:'+r*20+'%"></u></i></div>';});
+ $('#prog').innerHTML=h;}
+const VIEWS=['teoreme','grila','probleme','figuri','examen'];
+function route(){let h=location.hash.slice(1);if(h==='corpuri')h='figuri';if(!VIEWS.includes(h))h='teoreme';
+ $$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+h||(h==='figuri'&&v.id==='v-corpuri')));
+ $$('nav.tabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
+ if(h==='examen')drawProgress();window.scrollTo(0,0);}
+window.addEventListener('hashchange',route);
+document.documentElement.classList.add('js');route();
+})();
+</script>
+</body>
+</html>
