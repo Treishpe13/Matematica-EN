@@ -102,7 +102,7 @@ nav.tabs a.on::after{content:"";position:absolute;left:28%;right:28%;bottom:4px;
 </style>
 <section class="view" id="v-teoreme">
  <h2>Teoreme și proprietăți din programă</h2>
- <p class="lead">Pentru fiecare temă: figura, formula, semnalul după care o recunoști în test, un exemplu rezolvat și exerciții pe trei niveluri, cu numere noi de fiecare dată.</p>
+ <p class="lead">Pentru fiecare tema: explicatia pe intelesul tau, figura, formula, cuvintele importante si un exemplu pe care il descoperi pas cu pas. Apoi exersezi pe trei niveluri, cu numere noi.</p>
  <div id="thBox"></div>
 </section>
 
@@ -273,14 +273,14 @@ table.f td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabu
 </style>
 <section class="view" id="v-probleme">
  <h2>Probleme rezolvate pas cu pas</h2>
- <p class="lead">Încearcă întâi pe hârtie. Fiecare pas de mai jos valorează 1 punct în barem, deci și o rezolvare începută aduce puncte.</p>
+ <p class="lead">Incearca intai pe hartie. In explicatia ghidata afli de ce facem fiecare pas. Poti trece oricand la rezolvarea scurta, folosita pentru recapitulare.</p>
  <div id="probChips"></div>
  <div class="card" id="probCard"></div>
 </section>
 
 <section class="view" id="v-algebra">
  <h2>Algebră: teme și metode</h2>
- <p class="lead">Pentru fiecare temă: regula, semnalul după care o recunoști în test, capcana, un exemplu rezolvat și exerciții pe trei niveluri, cu numere noi de fiecare dată.</p>
+ <p class="lead">Pentru fiecare tema: explicatia pe intelesul tau, regula, cuvintele importante si un exemplu pe care il descoperi pas cu pas. Apoi exersezi pe trei niveluri, cu numere noi.</p>
  <div id="aBox"></div>
 </section>
 <section class="view" id="v-algebra-grila">
@@ -290,7 +290,7 @@ table.f td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabu
 </section>
 <section class="view" id="v-algebra-probleme">
  <h2>Probleme de algebră pas cu pas</h2>
- <p class="lead">Problemele 1, 2 și 3 de la Subiectul al III-lea: o problemă cu text, o expresie algebrică și o funcție. Fiecare pas valorează 1 punct în barem.</p>
+ <p class="lead">Problemele 1, 2 si 3 de la Subiectul al III-lea: o problema cu text, o expresie algebrica si o functie. Urmareste explicatia pas cu pas, apoi incearca singur o problema cu alte numere.</p>
  <div id="aprobChips"></div>
  <div class="card" id="aprobCard"></div>
 </section>
@@ -302,7 +302,7 @@ footer{padding:4px 16px 28px;font-size:12px;color:var(--muted)}
 footer a{color:var(--ink2)}
 </style>
 <footer>
- Structura și temele urmează modelul de subiect pentru Evaluarea Națională 2027, publicat de CNCE la 1 noiembrie 2026 pe <a href="https://subiecte.edu.ro">subiecte.edu.ro</a>. Temele urmează programa de examen. Exercițiile și problemele din bancă sunt generate, cu alte numere decât în subiectele oficiale. Problemele din model sunt redate cu rezolvarea împărțită după pașii din barem; la algebră, problema III.2 din model nu este inclusă, iar III.3 este reconstituită din barem. Versiunea 2.1.
+ Structura și temele urmează modelul de subiect pentru Evaluarea Națională 2027, publicat de CNCE la 1 noiembrie 2026 pe <a href="https://subiecte.edu.ro">subiecte.edu.ro</a>. Temele urmează programa de examen. Exercițiile și problemele din bancă sunt generate, cu alte numere decât în subiectele oficiale. Problemele din model sunt redate cu rezolvarea împărțită după pașii din barem; la algebră, problema III.2 din model nu este inclusă, iar III.3 este reconstituită din barem. Versiunea 2.2 · explicatii ghidate.
 </footer>
 
 
@@ -426,6 +426,44 @@ table.f td{overflow-wrap:anywhere}
 }
 </style>
 
+<style id="guided-learning-style">
+/* Lectura ghidata, in aceeasi tema vizuala. */
+.lesson-plain{font-size:1.04em;line-height:1.65}
+.learning-details{min-width:0;border:1px solid var(--rule);border-radius:10px;padding:10px 12px;background:#fff}
+.learning-details summary{cursor:pointer;font-weight:800;color:var(--ink)}
+.learning-details[open] summary{margin-bottom:10px}
+.learning-details p+p{margin-top:8px}
+.learning-terms{margin:8px 0 0;display:grid;grid-template-columns:minmax(90px,.35fr) minmax(0,1fr);gap:8px 14px;font-size:.95em}
+.learning-terms dt{font-weight:800}
+.learning-terms dd{margin:0;line-height:1.5}
+.learning-switch{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 6px}
+.learning-example{display:flex;flex-direction:column;gap:12px;background:#f2f5fb;border:1px solid var(--rule);border-radius:12px;padding:14px;min-width:0}
+.learning-example>h4{margin:0;font:600 19px/1.3 var(--disp)}
+.learning-example .fig{max-width:440px}
+.learning-list{list-style:none;padding:0;margin:6px 0;display:flex;flex-direction:column;gap:9px}
+.learning-list>li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;background:#f2f5fb;border:1px solid #e1e8f6;border-radius:10px;padding:11px 12px}
+.learning-example .learning-list>li{background:#fff}
+.learning-number{display:grid;place-items:center;min-height:26px;background:var(--ink);color:#fff;font-size:12px;font-weight:800;border-radius:8px}
+.learning-list h4{margin:1px 0 5px;font:800 13px/1.3 var(--font);color:var(--ink2)}
+.learning-list p{line-height:1.6;overflow-wrap:anywhere}
+.learning-list>li.learning-answer{background:#e6f2ea;border-color:#bbdcc8}
+.learning-answer .learning-number{background:var(--ok)}
+.learning-feedback{display:flex;flex-direction:column;gap:10px}
+.learning-final{margin-top:12px}
+.learning-hint{background:#fff3c4;border-left:4px solid #d5a500;border-radius:0 10px 10px 0;padding:12px}
+.learning-hint p{margin-top:6px;line-height:1.6}
+.learning-plan{line-height:1.6}
+.exam-help{grid-column:2;font-size:14px}
+@media(max-width:420px){
+ .learning-example{padding:10px}
+ .learning-terms{grid-template-columns:1fr;gap:3px}
+ .learning-terms dd{margin-bottom:9px}
+ .learning-list>li{padding:10px;gap:8px;grid-template-columns:24px minmax(0,1fr)}
+ .learning-list h4{font-size:12px}
+ .learning-switch>.chip{flex:1;padding:7px 9px;border-radius:10px}
+}
+
+</style>
 <script>
 (function(){'use strict';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -1591,6 +1629,1381 @@ const ABANK=[
    S(1,'Află t și scrie punctul.','t = '+k+', deci punctul este M('+k+', '+k+').')],fig:()=>fGraph(a,b,[[k,k,'M']])};}}
 ];
 
+/* Explicatii pentru invatare. Datele si raspunsurile exercitiilor raman neschimbate. */
+const GEO_LESSONS = {
+  pit: {
+    plain: "Intr-un triunghi cu un unghi drept, patratul laturii celei mai lungi este suma patratelor celorlalte doua laturi.",
+    use: "Ai un triunghi dreptunghic, cunosti doua laturi si o cauti pe a treia. Il poti gasi si intr-un dreptunghi sau intr-un corp geometric.",
+    remember: "Intai gaseste unghiul drept. Latura din fata lui este ipotenuza: pentru ea aduni patratele; pentru o cateta scazi.",
+    terms: [["Ipotenuza", "Latura din fata unghiului drept; este cea mai lunga."], ["Catete", "Cele doua laturi care formeaza unghiul drept."], ["Patratul unui numar", "Numarul inmultit cu el insusi: de exemplu, 5² = 25."]],
+    why: "In formula compari patratele lungimilor, nu lungimile direct. Dupa ce afli BC², de exemplu, mai trebuie sa extragi radacina patrata pentru a afla BC.",
+    check: "Latura din fata unghiului drept trebuie sa fie cea mai lunga. Pune lungimile obtinute inapoi in egalitatea lui Pitagora."
+  },
+  inalt: {
+    plain: "Intr-un triunghi dreptunghic, inaltimea din unghiul drept imparte ipotenuza in doua bucati. Patratul inaltimii este produsul lungimilor acestor bucati.",
+    use: "Apare perpendiculara AD pe ipotenuza BC si ai nevoie de AD, BD sau DC.",
+    remember: "Regula AD² = BD · DC foloseste bucatile BD si DC. Ea nu se aplica oricarei inaltimi din orice triunghi.",
+    terms: [["Inaltime", "Segmentul perpendicular dus dintr-un varf pe dreapta laturii opuse."], ["Piciorul inaltimii", "Punctul unde inaltimea intalneste dreapta laturii opuse: aici, D."]],
+    why: "Inaltimea formeaza doua triunghiuri mici cu aceleasi unghiuri. Laturile lor se potrivesc in acelasi raport, iar de aici rezulta AD² = BD · DC.",
+    check: "Inmulteste cele doua bucati ale ipotenuzei si compara rezultatul cu patratul inaltimii. Daca ai aflat AD², nu il confunda cu AD."
+  },
+  cat: {
+    plain: "Intr-un triunghi dreptunghic, fiecare cateta se leaga de bucata ipotenuzei aflata langa ea: AB² = BD · BC.",
+    use: "Cunosti o cateta, bucata ei de pe ipotenuza sau ipotenuza intreaga si vrei sa afli una dintre celelalte lungimi.",
+    remember: "Pentru AB folosesti BD, iar pentru AC folosesti DC. In ambele formule apare si ipotenuza intreaga BC.",
+    terms: [["Proiectia catetei AB pe BC", "Segmentul BD, obtinut cand cobori perpendiculara din A pe BC."], ["Ipotenuza", "Latura din fata unghiului drept: aici, BC."]],
+    why: "Triunghiul mic ABD si triunghiul mare ABC au aceleasi unghiuri. Comparand laturile care se potrivesc, obtii AB / BC = BD / AB; de aici, AB² = BD · BC.",
+    check: "Cateta trebuie sa fie mai mica decat ipotenuza. Verifica produsul dintre proiectia ei si ipotenuza intreaga."
+  },
+  u30: {
+    plain: "Intr-un triunghi dreptunghic, latura aflata in fata unghiului de 30° are jumatate din lungimea ipotenuzei.",
+    use: "Problema da un unghi de 30° sau de 60° si o lungime. Daca un unghi ascutit are 60°, celalalt are 30°.",
+    remember: "Cauta latura din fata unghiului de 30°. Ea este cateta scurta, nu latura de langa acel unghi.",
+    terms: [["Latura opusa unui unghi", "Latura care nu atinge varful acelui unghi."], ["Ipotenuza", "Latura din fata unghiului de 90°."]],
+    why: "Poti vedea acest triunghi ca pe jumatate dintr-un triunghi echilateral, taiat prin inaltime. Cateta scurta reprezinta jumatate dintr-o latura a triunghiului echilateral, iar ipotenuza reprezinta latura intreaga.",
+    check: "Dubland cateta opusa unghiului de 30°, trebuie sa obtii ipotenuza. Unghiurile ascutite trebuie sa aiba suma 90°."
+  },
+  med: {
+    plain: "Intr-un triunghi dreptunghic, mijlocul ipotenuzei este la aceeasi distanta de toate cele trei varfuri. De aceea AM = BM = CM = BC / 2.",
+    use: "Ai un unghi drept si mijlocul ipotenuzei. Poti afla o lungime sau poti recunoaste doua triunghiuri isoscele.",
+    remember: "Mediana trebuie sa plece din varful unghiului drept si sa ajunga la mijlocul ipotenuzei.",
+    terms: [["Mediana", "Segmentul care uneste un varf cu mijlocul laturii opuse."], ["Mijlocul unui segment", "Punctul care il imparte in doua segmente egale."]],
+    why: "M este centrul cercului care trece prin varfurile triunghiului dreptunghic. AM, BM si CM sunt raze ale aceluiasi cerc, deci sunt egale.",
+    check: "Daca ai aflat AM, verifica 2 · AM = BC. Nu aplica regula unei mediane duse spre o cateta."
+  },
+  thales: {
+    plain: "O dreapta paralela cu o latura a triunghiului taie celelalte doua laturi in bucati care pastreaza acelasi raport.",
+    use: "Ai MN paralela cu BC si cunosti lungimi de pe AB si AC. Poti folosi si regula invers: rapoarte egale, in configuratia potrivita, arata paralelismul.",
+    remember: "Pastreaza aceeasi ordine in cele doua rapoarte: bucata de langa A impartita la bucata ramasa, pe fiecare latura.",
+    terms: [["Raport", "Catul a doua numere; arata cum se compara marimile lor."], ["Reciproca", "Regula folosita in sens invers: pornesti de la rapoarte ca sa demonstrezi paralelismul."]],
+    why: "Paralela pastreaza unghiurile triunghiului mic. De aceea ambele laturi sunt impartite in aceeasi proportie: AM / MB = AN / NC.",
+    check: "Dupa ce afli lungimea lipsa, calculeaza ambele rapoarte. Trebuie sa fie egale; nu amesteca o latura intreaga cu o bucata fara sa schimbi si celalalt raport."
+  },
+  tfa: {
+    plain: "Daca MN este paralela cu BC, triunghiul AMN este o versiune mai mica a triunghiului ABC: toate laturile lui sunt micsorate in acelasi raport.",
+    use: "Stii o paralela la o latura si vrei lungimea ei, MN, sau lungimea laturii corespunzatoare, BC.",
+    remember: "Compara mic cu mare in toate fractiile: AM / AB, AN / AC si MN / BC. AB este AM + MB.",
+    terms: [["Triunghiuri asemenea", "Triunghiuri cu aceleasi unghiuri si laturi care se modifica in acelasi raport."], ["Laturi corespunzatoare", "Laturi aflate in aceeasi pozitie in cele doua triunghiuri: AM cu AB, AN cu AC, MN cu BC."]],
+    why: "Unghiul din A este comun, iar paralela da inca o pereche de unghiuri egale. Triunghiurile au aceeasi forma, deci fiecare latura mica reprezinta aceeasi parte din latura mare.",
+    check: "Cand M si N sunt in interiorul laturilor, raportul mic / mare este sub 1 si MN este mai mic decat BC. Verifica acelasi raport pe doua perechi de laturi."
+  },
+  lm: {
+    plain: "Segmentul care uneste mijloacele a doua laturi ale unui triunghi este paralel cu a treia latura si are jumatate din lungimea ei.",
+    use: "Problema spune de doua mijloace de laturi. Daca figura este un patrulater, o diagonala te poate ajuta sa gasesti triunghiul necesar.",
+    remember: "Ambele capete trebuie sa fie mijloace. MN se compara cu latura opusa lui, nu cu laturile pe care sunt M si N.",
+    terms: [["Linie mijlocie", "Segmentul care uneste mijloacele a doua laturi ale triunghiului."], ["Mijloc", "Punctul care imparte un segment in doua parti egale."]],
+    why: "Triunghiul mic are laturile de langa varful comun injumatatite. El este asemenea cu triunghiul mare, cu raportul 1/2, deci si a treia latura se injumatateste.",
+    check: "Dubland linia mijlocie trebuie sa obtii latura paralela cu ea. Daca unesti toate cele trei mijloace, si perimetrul nou este jumatate din cel initial."
+  },
+  cg: {
+    plain: "Cele trei mediane ale unui triunghi se intalnesc in G. Pe fiecare mediana, bucata dintre varf si G este de doua ori mai lunga decat bucata ramasa.",
+    use: "Apar mediane care se intersecteaza sau se spune ca G este centrul de greutate al triunghiului.",
+    remember: "Bucata lunga este langa varf: AG = 2 · GM. Mediana intreaga AM are trei parti egale, dintre care AG ocupa doua.",
+    terms: [["Mediana", "Segmentul de la un varf la mijlocul laturii opuse."], ["Centru de greutate", "Punctul comun al celor trei mediane; pe desen este G."]],
+    why: "G nu este mijlocul medianei. Impartirea este 2 la 1: AG ia doua parti, iar GM o parte, astfel incat AM are in total trei parti.",
+    check: "Verifica simultan AG + GM = AM si AG = 2 · GM. Astfel vezi daca ai folosit treimea sau cele doua treimi potrivite."
+  },
+  bis: {
+    plain: "Bisectoarea imparte un unghi in doua unghiuri egale. Cand ajunge pe latura opusa a triunghiului, o imparte in acelasi raport ca laturile de langa unghi.",
+    use: "AD este bisectoarea unghiului A si vrei BD sau DC, cunoscand AB, AC si o lungime de pe BC.",
+    remember: "Unghiuri egale nu inseamna automat segmente egale. BD = DC numai daca AB = AC.",
+    terms: [["Bisectoare", "Dreapta sau semidreapta care imparte un unghi in doua unghiuri egale."], ["Raport", "Catul lungimilor a doua segmente."]],
+    why: "Laturii AB ii corespunde bucata BD, iar laturii AC ii corespunde DC. De aceea BD / DC = AB / AC; latura mai lunga primeste si bucata mai lunga.",
+    check: "Verifica BD + DC = BC, daca BC este cunoscut, si egalitatea rapoartelor BD / DC si AB / AC."
+  },
+  ext: {
+    plain: "Daca prelungesti o latura a triunghiului, unghiul exterior obtinut este suma celorlalte doua unghiuri interioare, cele care nu sunt langa el.",
+    use: "O latura este prelungita dincolo de un varf si se cere unghiul exterior sau unul dintre unghiurile interioare.",
+    remember: "Nu aduni unghiul interior lipit de cel exterior. Cele doua unghiuri lipite au impreuna 180°.",
+    terms: [["Unghi exterior", "Unghiul dintre o latura a triunghiului si prelungirea laturii vecine."], ["Unghiuri adiacente", "Unghiuri alaturate, cu acelasi varf si o latura comuna, fara interior comun."]],
+    why: "Unghiul exterior si unghiul interior din acelasi varf au suma 180°. Si cele trei unghiuri ale triunghiului au suma 180°; eliminand unghiul comun, raman celelalte doua.",
+    check: "Unghiul exterior trebuie sa fie mai mare decat fiecare dintre cele doua unghiuri pe care le aduni. Cu unghiul interior vecin trebuie sa dea 180°."
+  },
+  ins: {
+    plain: "Un unghi cu varful pe cerc are jumatate din masura arcului dintre laturile sale, ales fara varful unghiului. Un unghi cu varful in centru are masura arcului sau.",
+    use: "Vezi puncte pe un cerc si se cere un unghi sau un arc. Daca laturile unghiului ajung la capetele unui diametru, unghiul are 90°.",
+    remember: "Intai uita-te unde este varful: pe cerc sau in centru. Pentru unghiul inscris, nu folosi arcul care trece prin varful lui.",
+    terms: [["Arc", "O portiune din cerc, intre doua puncte."], ["Unghi inscris", "Unghiul cu varful pe cerc si laturile trecand prin alte doua puncte ale cercului."], ["Unghi la centru", "Unghiul cu varful in centrul cercului."]],
+    why: "Pentru acelasi arc, unghiul de pe cerc este jumatate din unghiul de la centru. De aceea imparti la 2 cand cauti unghiul inscris si inmultesti cu 2 cand refaci arcul.",
+    check: "Dubland unghiul inscris trebuie sa obtii masura arcului folosit. Un semicerc are 180°, deci unghiul inscris care il cuprinde are 90°."
+  },
+  t3p: {
+    plain: "Pentru a cobori perpendiculara din V pe o dreapta BC aflata intr-un plan, poti lucra in doua etape: cobori VO pe plan, apoi OM perpendicular pe BC. Segmentul VM este atunci perpendicular pe BC.",
+    use: "Se cere distanta de la un punct din afara unui plan la o dreapta din acel plan. Mai intai trebuie sa arati care segment masoara distanta.",
+    remember: "Distanta ceruta este segmentul perpendicular pana la dreapta tinta. Daca tinta este BC, nu confunda VM cu inaltimea VO pana la plan.",
+    terms: [["Perpendiculara pe un plan", "Dreapta care face un unghi de 90° cu orice dreapta din plan."], ["Distanta de la punct la dreapta", "Lungimea segmentului perpendicular de la punct pana la dreapta."]],
+    why: "VO este perpendiculara pe plan, iar OM este perpendiculara pe BC in acel plan. Teorema leaga aceste doua informatii si arata ca VM ajunge tot la 90° pe BC. Apoi poti calcula VM in triunghiul dreptunghic VOM.",
+    check: "Identifica ambele perpendicularitati inainte de calcul. In triunghiul VOM, VM este ipotenuza, deci trebuie sa fie mai lung decat VO si OM."
+  },
+  sumt: {
+    plain: "Cele trei unghiuri ale unui triunghi au impreuna 180°. Cele patru unghiuri interioare ale unui patrulater convex au impreuna 360°.",
+    use: "Cunosti cateva unghiuri si il cauti pe cel ramas. Intr-un triunghi isoscel poti folosi si egalitatea unghiurilor de la baza.",
+    remember: "Intr-un triunghi dreptunghic, unghiul de 90° este deja folosit: pentru celelalte doua raman impreuna 90°.",
+    terms: [["Patrulater convex", "Patrulater ale carui unghiuri interioare sunt toate mai mici de 180°."], ["Unghiuri de la baza", "Unghiurile de la capetele bazei unui triunghi isoscel."]],
+    why: "Pentru a afla ce lipseste, scazi unghiurile cunoscute din suma totala. O diagonala imparte un patrulater convex in doua triunghiuri, ceea ce explica suma de 2 · 180°.",
+    check: "Aduna toate unghiurile la final. Trebuie sa obtii 180° pentru triunghi sau 360° pentru patrulater, iar fiecare unghi trebuie sa fie pozitiv."
+  },
+  iso: {
+    plain: "Un triunghi isoscel are doua laturi egale si unghiurile de la baza egale. Inaltimea dusa pe baza o imparte in doua jumatati. Un triunghi echilateral are toate cele trei laturi egale.",
+    use: "Ai un triunghi isoscel sau echilateral si vrei o inaltime, o arie ori un unghi.",
+    remember: "Inaltimea pe baza imparte baza la 2. Pentru un triunghi isoscel care nu este echilateral, nu presupune acelasi lucru despre inaltimile pe celelalte laturi.",
+    terms: [["Baza triunghiului isoscel", "Latura aflata intre capetele celor doua laturi egale."], ["Echilateral", "Triunghi cu toate laturile egale si toate unghiurile de 60°."], ["Inaltime", "Segmentul dus perpendicular dintr-un varf pe dreapta laturii opuse."]],
+    why: "Inaltimea pe baza desparte triunghiul isoscel in doua triunghiuri dreptunghice care se suprapun. Poti folosi jumatate din baza si o latura egala in Pitagora, apoi baza si inaltimea pentru arie.",
+    check: "Inaltimea trebuie sa fie mai mica decat latura egala, care este ipotenuza triunghiului mic. Pentru arie, inmulteste baza cu inaltimea si imparte la 2."
+  },
+  cong: {
+    plain: "Doua triunghiuri sunt congruente daca se pot suprapune perfect: au aceeasi forma si aceeasi marime. Nu trebuie sa verifici mereu toate laturile si toate unghiurile; exista grupuri de date suficiente.",
+    use: "Vrei sa demonstrezi ca doua segmente sau doua unghiuri sunt egale, gasindu-le in doua triunghiuri care se suprapun.",
+    remember: "La doua laturi si un unghi, conteaza unde este unghiul: pentru LUL trebuie sa fie intre cele doua laturi. Doar unghiurile egale nu garanteaza aceeasi marime.",
+    terms: [["LUL", "Doua laturi si unghiul dintre ele, respectiv egale."], ["ULU", "O latura si cele doua unghiuri de la capetele ei, respectiv egale."], ["LLL", "Trei perechi de laturi egale."], ["CC si IC", "La triunghiuri dreptunghice: catetele corespunzatoare sunt egale, respectiv ipotenuzele si cate o cateta corespunzatoare sunt egale."], ["CU si IU", "La triunghiuri dreptunghice: unghiuri ascutite corespunzatoare egale, impreuna cu o pereche de catete corespunzatoare egale, respectiv cu ipotenuzele egale."]],
+    why: "Datele dintr-un caz de congruenta fixeaza atat forma, cat si marimea triunghiului. Dupa ce stabilesti care varf corespunde fiecarui varf, si celelalte elemente corespunzatoare sunt egale.",
+    check: "Potriveste varfurile in aceeasi ordine si verifica pozitia unghiului. Pentru cazurile speciale, ambele triunghiuri trebuie sa fie dreptunghice."
+  },
+  rpit: {
+    plain: "Daca patratul laturii celei mai lungi este suma patratelor celorlalte doua, triunghiul are un unghi drept.",
+    use: "Stii toate cele trei laturi si vrei sa afli daca triunghiul este dreptunghic sau unde se afla unghiul drept.",
+    remember: "Unghiul drept este in fata laturii celei mai lungi. De exemplu, daca BC este cea mai lunga, verifici unghiul din A.",
+    terms: [["Reciproca teoremei lui Pitagora", "Pornesti de la egalitatea dintre patratele laturilor ca sa demonstrezi ca un unghi este drept."], ["Unghi opus unei laturi", "Unghiul al carui varf nu este pe acea latura."]],
+    why: "Pitagora porneste de la unghiul drept si da o egalitate. Reciproca merge invers: daca egalitatea este adevarata pentru laturile unui triunghi, unghiul opus laturii mari trebuie sa fie de 90°.",
+    check: "Calculeaza separat patratul laturii mari si suma celorlalte doua patrate. Compara valorile exacte, fara aproximari."
+  },
+  trig: {
+    plain: "Sinusul, cosinusul si tangenta compara cate doua laturi ale unui triunghi dreptunghic. Raportul corect depinde de unghiul la care te uiti.",
+    use: "Cunosti laturi si cauti un unghi, sau cunosti un unghi ascutit si o latura si cauti alta latura.",
+    remember: "Alege mai intai unghiul. Sinusul foloseste cateta opusa si ipotenuza; cosinusul, cateta alaturata si ipotenuza; tangenta, cateta opusa si cea alaturata.",
+    terms: [["Cateta opusa", "Cateta din fata unghiului ales."], ["Cateta alaturata", "Cateta care formeaza unghiul ales impreuna cu ipotenuza."], ["Ipotenuza", "Latura din fata unghiului drept."]],
+    why: "Triunghiurile dreptunghice cu acelasi unghi ascutit au aceeasi forma. Chiar daca le maresti, rapoartele laturilor raman aceleasi; de aceea unghiul poate fi legat de aceste rapoarte.",
+    check: "Pentru un unghi ascutit, sinusul si cosinusul sunt intre 0 si 1. Tangenta poate fi mai mare decat 1. O cateta calculata trebuie sa ramana mai scurta decat ipotenuza."
+  },
+  crit: {
+    plain: "Triunghiurile asemenea au aceeasi forma, dar pot avea marimi diferite. Daca toate lungimile sunt inmultite cu k, ariile se inmultesc cu k².",
+    use: "Ai unghiuri egale sau laturi in acelasi raport si vrei o lungime ori o arie in celalalt triunghi.",
+    remember: "Pentru lungimi folosesti raportul k. Pentru arii folosesti k². Nu schimba ordinea mic / mare intre fractii.",
+    terms: [["Raport de asemanare", "Numarul cu care inmultesti fiecare latura a unui triunghi pentru a obtine latura corespunzatoare din celalalt."], ["UU", "Doua perechi de unghiuri egale sunt suficiente pentru asemanarea triunghiurilor."], ["LUL si LLL pentru asemanare", "Doua perechi de laturi proportionale si unghiul dintre ele egal, respectiv toate cele trei perechi de laturi proportionale."]],
+    why: "La triunghiuri asemenea, toate laturile se schimba in acelasi raport. Cand calculezi o arie, atat baza, cat si inaltimea se inmultesc cu k, deci aria se inmulteste cu k · k = k².",
+    check: "Verifica ce se cere: lungime sau arie. Daca treci la triunghiul mai mare, atat lungimile, cat si aria trebuie sa creasca."
+  },
+  patr: {
+    plain: "Intr-un paralelogram, laturile opuse sunt egale si paralele, iar diagonalele se taie la jumatate. Dreptunghiul are diagonale egale. Rombul are diagonale perpendiculare. Patratul are ambele proprietati.",
+    use: "Ai un paralelogram, dreptunghi, romb sau patrat si vrei un unghi, o diagonala, o latura ori o arie.",
+    remember: "Foloseste numai proprietatile figurii date. Daca dreptunghiul nu este patrat, diagonalele nu sunt perpendiculare. Daca rombul nu este patrat, diagonalele nu sunt egale.",
+    terms: [["Diagonala", "Segmentul care uneste doua varfuri nealaturate."], ["Diagonalele se injumatatesc", "Punctul lor de intersectie este mijlocul fiecarei diagonale."], ["Unghiuri suplementare", "Doua unghiuri cu suma 180°."]],
+    why: "In romb, jumatatile diagonalelor formeaza triunghiuri dreptunghice; in dreptunghi, o diagonala formeaza un triunghi dreptunghic cu doua laturi. Pentru lungimi poti folosi Pitagora. Pentru unghiuri, folosesti faptul ca doua unghiuri vecine ale paralelogramului au suma 180°.",
+    check: "In romb, foloseste jumatatile diagonalelor pentru Pitagora. In paralelogram, doua unghiuri vecine trebuie sa aiba suma 180°. Daca se cere arie, rezultatul se scrie in unitati patrate."
+  },
+  lmt: {
+    plain: "In trapez, segmentul dintre mijloacele laturilor neparalele are lungimea egala cu media celor doua baze: le aduni si imparti la 2.",
+    use: "Se dau bazele, linia mijlocie sau inaltimea unui trapez si se cere o lungime ori aria.",
+    remember: "Linia mijlocie foloseste suma bazelor, nu diferenta lor. Pentru arie, o inmultesti cu inaltimea perpendiculara pe baze.",
+    terms: [["Bazele trapezului", "Cele doua laturi paralele."], ["Linie mijlocie", "Segmentul care uneste mijloacele celor doua laturi neparalele."], ["Inaltimea trapezului", "Distanta perpendiculara dintre dreptele bazelor."]],
+    why: "La jumatatea drumului dintre baze, lungimea segmentului paralel cu ele este media lungimilor lor. Aceeasi medie apare in formula ariei: aria = media bazelor · inaltimea.",
+    check: "Linia mijlocie trebuie sa fie intre lungimile celor doua baze. Pentru arie, verifica impartirea la 2 a sumei bazelor."
+  },
+  coarda: {
+    plain: "Perpendiculara din centrul cercului pe o coarda o imparte in doua segmente egale. Raza, jumatate din coarda si distanta pana la coarda formeaza un triunghi dreptunghic.",
+    use: "Cunosti raza si coarda, sau raza si distanta de la centru la coarda. Cauti lungimea care lipseste.",
+    remember: "In triunghiul mic folosesti jumatate din coarda, nu coarda intreaga. Raza este ipotenuza.",
+    terms: [["Coarda", "Segmentul care uneste doua puncte de pe cerc."], ["Distanta de la centru la coarda", "Lungimea perpendicularei din centru pe coarda."]],
+    why: "OA si OB sunt raze egale, deci triunghiul OAB este isoscel. Inaltimea OM pe baza AB este si mediana; astfel AM = MB si poti aplica Pitagora in OMB.",
+    check: "Coarda nu poate fi mai lunga decat diametrul. Daca ai calculat MB, dubleaza numai daca problema cere AB."
+  },
+  tan: {
+    plain: "O tangenta atinge cercul intr-un singur punct. Raza pana la acel punct este perpendiculara pe tangenta. Segmentele tangente duse din acelasi punct exterior au lungimi egale.",
+    use: "Apare o tangenta PT la un cerc cu centrul O. Triunghiul OTP este dreptunghic in T si poate fi rezolvat cu Pitagora.",
+    remember: "Unghiul drept este la T, punctul de atingere. Ipotenuza este OP, nu raza OT si nici tangenta PT.",
+    terms: [["Tangenta", "Dreapta care are un singur punct comun cu cercul."], ["Punct de tangenta", "Punctul unde dreapta atinge cercul: aici, T."]],
+    why: "Raza si tangenta formeaza un unghi de 90°, asa ca ai un triunghi dreptunghic chiar daca enuntul nu il numeste astfel. Daca sunt doua tangente din P, cele doua triunghiuri dreptunghice au ipotenuza OP comuna si raze egale.",
+    check: "OP trebuie sa fie mai lung decat raza si decat PT. Daca apar T si T', verifica PT = PT' si OT = OT'."
+  },
+  cerc: {
+    plain: "Lungimea cercului masoara conturul: 2πR. Aria discului masoara suprafata din interior: πR².",
+    use: "Se cere lungimea conturului, aria interiorului sau o parte din ele, cum ar fi un sfert de disc.",
+    remember: "R este raza. Daca se da diametrul, imparte-l la 2 inainte sa folosesti formula. Un sfert de disc are un sfert din aria discului.",
+    terms: [["Raza", "Distanta de la centru la un punct al cercului."], ["Diametru", "Segmentul care trece prin centru si uneste doua puncte ale cercului; are lungimea 2R."], ["π", "Numar aproximativ egal cu 3,14; il poti pastra in raspunsul exact."]],
+    why: "Conturul este o lungime si depinde de R. Aria este o suprafata si depinde de R²: daca dublezi raza, conturul se dubleaza, dar aria devine de patru ori mai mare.",
+    check: "Conturul se scrie in cm, aria in cm². O parte din disc trebuie sa aiba aria mai mica decat discul intreg."
+  },
+  poli: {
+    plain: "Un poligon regulat are toate laturile si toate unghiurile egale. Pentru triunghiul echilateral, patratul si hexagonul regulat inscrise intr-un cerc exista legaturi simple intre raza si latura.",
+    use: "Se da raza cercului si se cere latura poligonului, ori se cere diagonala patratului sau aria hexagonului.",
+    remember: "Latura este egala cu raza la hexagonul regulat inscris. La patrat si la triunghiul echilateral, nu sunt egale.",
+    terms: [["Inscris in cerc", "Toate varfurile figurii sunt pe cerc."], ["Hexagon regulat", "Poligon cu sase laturi egale si sase unghiuri egale."], ["Diagonala patratului", "Segmentul dintre doua varfuri opuse; desparte patratul in doua triunghiuri dreptunghice."]],
+    why: "Unind centrul cu varfurile hexagonului regulat, obtii sase triunghiuri echilaterale. La patrat, diagonala este diametrul cercului si poate fi calculata cu Pitagora.",
+    check: "Citeste daca lungimea data este raza sau latura. Diagonala patratului trebuie sa fie mai lunga decat latura; aria hexagonului este suma ariilor celor sase triunghiuri egale."
+  },
+  dpl: {
+    plain: "O dreapta perpendiculara pe un plan face unghiuri de 90° cu dreptele din acel plan. Distanta de la un punct la plan se masoara pe perpendiculara.",
+    use: "Un segment este perpendicular pe baza unui corp. Cauti o lungime, o distanta sau unghiul dintre o dreapta si baza.",
+    remember: "Pentru unghiul unei drepte cu planul, compara dreapta cu proiectia ei pe plan. Daca dreapta este perpendiculara pe plan, unghiul este 90° si proiectia este un punct.",
+    terms: [["Plan", "O suprafata perfect dreapta, imaginata fara margini; o fata a unui corp se afla intr-un plan."], ["Proiectie ortogonala", "Urma obtinuta coborand perpendiculare pe plan. Daca V se proiecteaza in A si B este in plan, segmentul VB se proiecteaza in AB."], ["Drepte concurente", "Drepte care se intersecteaza in acelasi punct."]],
+    why: "Daca VA este perpendiculara pe planul ABC, ea este perpendiculara si pe AB. Astfel VAB este dreptunghic, iar unghiul dintre VB si plan este unghiul dintre VB si AB, adica unghiul din B.",
+    check: "Gaseste proiectia corecta inainte sa alegi unghiul. In VAB, VB este ipotenuza, iar unghiul dreptei cu planul este intre 0° si 90°."
+  },
+  died: {
+    plain: "Pentru a masura unghiul dintre doua plane care se intalnesc, trasezi in fiecare cate o perpendiculara pe dreapta lor comuna, din acelasi punct. Compari apoi cele doua perpendiculare.",
+    use: "Se cere unghiul dintre o fata laterala a piramidei si baza sau dintre alte doua plane care se intersecteaza.",
+    remember: "Ambele segmente trebuie sa fie perpendiculare pe muchia comuna. Nu alege orice muchii care par sa formeze unghiul pe desen.",
+    terms: [["Muchie comuna", "Linia unde se intalnesc cele doua fete."], ["Apotema piramidei regulate", "Inaltimea unei fete laterale, de la varf la mijlocul unei laturi a bazei."], ["Apotema bazei regulate", "Segmentul perpendicular de la centrul bazei la una dintre laturile ei."]],
+    why: "La piramida patrulatera regulata, VM si OM sunt ambele perpendiculare pe BC in M. De aceea unghiul fetei cu baza se citeste ca unghiul VMO, in triunghiul dreptunghic VOM.",
+    check: "Unghiul cautat este la M, nu la V sau O. In triunghiul VOM, VM este ipotenuza; alege raportul dintre laturile pe care le cunosti."
+  },
+  vpr: {
+    plain: "Volumul unei prisme este aria bazei inmultita cu inaltimea. La o cutie dreptunghiulara, diagonala din interior se calculeaza folosind cele trei dimensiuni.",
+    use: "Ai un cub, un paralelipiped dreptunghic sau o prisma dreapta si cauti volum, arie ori diagonala.",
+    remember: "Identifica forma bazei inainte sa ii calculezi aria. Diagonala unei fete a cubului este diferita de diagonala care trece prin interiorul cubului.",
+    terms: [["Aria bazei", "Suprafata uneia dintre cele doua fete paralele si egale ale prismei."], ["Aria laterala", "Suma ariilor fetelor din jurul bazei."], ["Aria totala", "Aria laterala plus ariile celor doua baze."]],
+    why: "Poti imagina volumul ca multe straturi egale cu baza, asezate pe inaltime. Pentru diagonala cutiei folosesti Pitagora de doua ori: intai pe baza, apoi intre diagonala bazei si inaltime. La cub, aria totala aduna ariile a sase patrate egale.",
+    check: "Volumul se scrie in cm³, iar aria in cm². La cub, toate muchiile trebuie sa aiba aceeasi lungime; diagonala din interior este mai lunga decat diagonala unei fete."
+  },
+  vpi: {
+    plain: "Volumul unei piramide este aria bazei inmultita cu inaltimea, apoi impartita la 3. La o piramida regulata, apotema te ajuta sa calculezi ariile fetelor laterale.",
+    use: "Cunosti latura bazei, inaltimea sau apotema unei piramide regulate si cauti una dintre aceste marimi, o arie sau volumul.",
+    remember: "In volum folosesti inaltimea VO, perpendiculara pe baza. In aria laterala folosesti apotema VM, inclinata pe fata laterala.",
+    terms: [["Piramida regulata", "Piramida cu baza poligon regulat si cu varful deasupra centrului bazei."], ["Apotema piramidei", "Inaltimea unei fete laterale: segmentul de la varf la mijlocul unei laturi a bazei."], ["Perimetrul bazei", "Suma lungimilor laturilor bazei."]],
+    why: "VO si OM formeaza un unghi drept, deci poti afla VO sau VM cu Pitagora. Aria laterala aduna ariile triunghiurilor laterale: suma bazelor lor este perimetrul bazei, iar inaltimea fiecaruia este apotema.",
+    check: "Apotema VM trebuie sa fie mai lunga decat inaltimea VO. Pentru volum verifica impartirea la 3; pentru aria totala adauga baza o singura data."
+  },
+  vro: {
+    plain: "Cilindrul si conul au baze circulare. Cilindrul are volumul πR²h; conul cu aceeasi raza si aceeasi inaltime are o treime din acest volum.",
+    use: "Apar cilindri sau conuri circulare drepte si se cere un volum, o arie ori lungimea generatoarei.",
+    remember: "La con, generatoarea G este latura inclinata, iar h este inaltimea perpendiculara pe baza. Pentru volum folosesti h; pentru aria laterala folosesti G.",
+    terms: [["Generatoarea cilindrului drept", "Segmentul de pe suprafata laterala, paralel cu axa; are aceeasi lungime ca inaltimea."], ["Generatoarea conului drept", "Segmentul inclinat de la varf la un punct al cercului bazei."], ["Axa", "Dreapta care trece prin centrul bazei si prin centrul celeilalte baze sau prin varful conului."]],
+    why: "In con, raza, inaltimea si generatoarea formeaza un triunghi dreptunghic, cu G ipotenuza. Daca desfaci suprafata laterala a cilindrului drept, obtii un dreptunghi cu laturile 2πR si h.",
+    check: "La con, G trebuie sa fie mai mare decat R si h. In formula volumului conului nu uita impartirea la 3; la cilindru nu imparti la 3."
+  },
+  vtr: {
+    plain: "Un plan paralel cu baza taie dintr-o piramida sau dintr-un con un corp mai mic cu aceeasi forma. Daca lungimile se inmultesc cu k, ariile se inmultesc cu k², iar volumele cu k³.",
+    use: "Se taie un corp cu un plan paralel cu baza si se cere aria sectiunii, volumul partii de sus sau volumul trunchiului ramas.",
+    remember: "Raportul k se masoara de la varf pana la sectiune, impartit la inaltimea intreaga. Pentru volumul trunchiului scazi corpul mic din corpul mare.",
+    terms: [["Sectiune", "Figura obtinuta la taierea corpului cu un plan."], ["Trunchi", "Partea ramasa intre baza initiala si sectiunea paralela cu ea."], ["Corpuri asemenea", "Corpuri cu aceeasi forma, ale caror lungimi se modifica in acelasi raport."]],
+    why: "O arie foloseste doua dimensiuni, de aceea apare k². Un volum foloseste trei dimensiuni, de aceea apare k³. Pentru trunchiul de con, formula cu razele R si r calculeaza direct volumul ramas.",
+    check: "La o sectiune interioara, k este intre 0 si 1. Volumul partii mici plus volumul trunchiului trebuie sa refaca volumul initial; h din formula trunchiului este inaltimea trunchiului."
+  },
+  sfera: {
+    plain: "O sfera modeleaza suprafata unei mingi perfect rotunde. Aria suprafetei este 4πR², iar volumul interiorului este 4πR³ / 3.",
+    use: "Problema vorbeste despre o minge, o sfera sau o parte din ea si cere aria suprafetei ori volumul.",
+    remember: "Daca se da diametrul, raza este jumatate. Pentru arie folosesti R²; pentru volum folosesti R³ si imparti la 3.",
+    terms: [["Raza sferei", "Distanta de la centru la orice punct de pe suprafata."], ["Cerc mare", "Cercul obtinut printr-o sectiune care trece prin centrul sferei; are aceeasi raza ca sfera."]],
+    why: "Aria masoara suprafata si se modifica precum patratul razei; volumul masoara spatiul din interior si se modifica precum cubul razei. De aceea cele doua formule au puteri diferite ale lui R.",
+    check: "Aria se scrie in unitati patrate, volumul in unitati cubice. Verifica mai intai daca numarul din enunt reprezinta raza sau diametrul."
+  }
+};
+
+const GEO_EXERCISES = {
+  a1: {
+    why: "Jumatate din perimetrul dreptunghiului este suma a doua laturi vecine. Scazi latura cunoscuta ca sa afli cealalta, apoi diagonala este ipotenuza triunghiului format de ele.",
+    check: "Refa perimetrul cu laturile gasite. Diagonala trebuie sa fie mai lunga decat fiecare latura si sa verifice Pitagora."
+  },
+  a2: {
+    why: "Pentru arie iti lipseste inaltimea. In triunghiul isoscel, inaltimea pe baza o imparte in doua, asa ca obtii un triunghi dreptunghic cu o latura egala si jumatate din baza.",
+    check: "In Pitagora foloseste jumatate din BC, dar in formula ariei foloseste baza BC intreaga. La final imparte produsul baza · inaltime la 2."
+  },
+  a3: {
+    why: "Aceeasi arie se poate calcula cu cele doua catete sau cu ipotenuza si inaltimea AD. Intai afli ipotenuza prin Pitagora, apoi egalezi cele doua expresii ale ariei.",
+    check: "AB · AC trebuie sa fie egal cu BC · AD. AD trebuie sa fie mai mica decat fiecare dintre cele doua catete."
+  },
+  a4: {
+    why: "BD si DC formeaza impreuna ipotenuza BC. Cateta AB se leaga de bucata BD de langa ea, deci mai intai aduni bucatile, apoi folosesti AB² = BD · BC.",
+    check: "Foloseste BD, nu DC, pentru cateta AB. Lungimea AB trebuie sa fie mai mica decat BC; rezultatul produsului este AB², nu AB."
+  },
+  a5: {
+    why: "AC se afla in fata unghiului de 30°, deci este jumatate din ipotenuza. Afli astfel BC, apoi poti afla cealalta cateta, AB, scazand patratele in Pitagora.",
+    check: "AC trebuie sa fie cea mai scurta latura, iar BC cea mai lunga. Verifica AB² + AC² = BC²."
+  },
+  a6: {
+    why: "Mediana pe ipotenuza da AM = BM, deci unghiurile MAB si ABM sunt egale. Cum B, M si C sunt pe aceeasi dreapta, AMC este unghi exterior pentru triunghiul AMB.",
+    check: "Unghiurile AMB si AMC trebuie sa aiba suma 180°. Nu confunda unghiul din interiorul triunghiului AMB cu unghiul cerut, AMC."
+  },
+  a7: {
+    why: "Perimetrul lui AMN cere AM, AN si MN. Primele doua sunt date. Paralela MN cu BC arata ca triunghiul mic are toate laturile micsorate in raportul AM / AB, cu AB = AM + MB.",
+    check: "MN trebuie sa fie mai mic decat BC. Pentru perimetrul cerut aduna AM + AN + MN, fara MB si fara BC."
+  },
+  a8: {
+    why: "MN uneste doua mijloace, deci este jumatate din BC. BC nu este dat, dar este ipotenuza triunghiului dreptunghic ABC si se afla din cele doua catete.",
+    check: "Afla mai intai lungimea BC, nu doar BC². Apoi verifica 2 · MN = BC."
+  },
+  a9: {
+    why: "Sunt doua impartiri diferite: mediana AM este jumatate din ipotenuza BC, iar AG ocupa doua treimi din mediana AM. Le aplici in aceasta ordine.",
+    check: "La final AG trebuie sa fie BC / 3. Bucata GM trebuie sa fie jumatate din AG."
+  },
+  a10: {
+    why: "Unghiul ABC foloseste arcul AC care nu trece prin B. Cele doua arce date, avand numai B in comun, ocupa restul cercului; le scazi din 360°, apoi injumatatesti arcul ramas.",
+    check: "Arcul AB + arcul BC + de doua ori unghiul ABC trebuie sa dea 360°. Nu injumatati suma celor doua arce date."
+  },
+  a11: {
+    why: "OT este perpendicular pe PT, deci OTP este dreptunghic. OT este jumatate din OP, asa ca unghiul OPT are 30°. Cealalta tangenta da un unghi egal de cealalta parte a lui OP.",
+    check: "Se cere unghiul dintre cele doua tangente, nu dintre o tangenta si OP. Aduna cele doua unghiuri egale din P."
+  },
+  a12: {
+    why: "Razele OA si OB sunt egale. Perpendiculara OM pe coarda este si bisectoarea unghiului de 120°, deci unghiul BOM are 60°, iar OBM are 30°. Acum OM este cateta opusa lui 30°.",
+    check: "OM trebuie sa fie jumatate din raza OB. Nu confunda raza cu diametrul si nici distanta OM cu jumatatea coardei MB."
+  },
+  a13: {
+    why: "VA ajunge perpendicular pe plan in A, iar AB este perpendicular pe BC. Teorema celor trei perpendiculare arata ca VB este perpendicular pe BC, deci tocmai VB este distanta ceruta.",
+    check: "Mai intai justifica VB perpendicular pe BC. Apoi, in triunghiul VAB, VB este ipotenuza si trebuie sa fie mai lunga decat VA si AB."
+  },
+  a14: {
+    why: "Volumul cere inaltimea VO, dar problema da apotema VM. In triunghiul dreptunghic VOM cunosti VM si OM, care este jumatate din latura patratului de la baza.",
+    check: "VO trebuie sa fie mai mica decat VM. In volumul final foloseste latura bazei la patrat, inmulteste cu VO si imparte la 3."
+  },
+  a15: {
+    why: "Generatoarea este latura inclinata a conului, nu inaltimea lui. Raza si inaltimea sunt catete ale triunghiului care are generatoarea drept ipotenuza; afli h prin Pitagora inainte de volum.",
+    check: "h trebuie sa fie mai mica decat generatoarea G. Verifica h² + R² = G² si pastreaza impartirea la 3 in formula volumului."
+  },
+  a16: {
+    why: "O fata a cubului este un patrat. Diagonala fetei este muchia inmultita cu √2, deci imparti diagonala data la √2 ca sa afli muchia necesara pentru volum.",
+    check: "Foloseste diagonala unei fete, nu diagonala din interiorul cubului. Dupa ce afli muchia l, volumul este l³, in cm³."
+  },
+  a17: {
+    why: "Mijloacele dau un triunghi AMN cu laturile de doua ori mai mici. Aria lui este de patru ori mai mica, deoarece se injumatatesc atat baza, cat si inaltimea. Patrulaterul este ce ramane din ABC.",
+    check: "Aria mica trebuie sa fie un sfert din aria ABC, iar aria BCNM trei sferturi. Cele doua arii trebuie sa refaca aria triunghiului mare."
+  },
+  a18: {
+    why: "AB si AD sunt egale, iar unghiul dintre ele are 60°. Celelalte doua unghiuri ale lui ABD sunt tot de 60°, deci ABD este echilateral. Diagonala BD imparte rombul in doua astfel de triunghiuri.",
+    check: "Aria rombului trebuie sa fie de doua ori aria unui triunghi echilateral de aceeasi latura. Nu folosi latura rombului ca inaltime."
+  },
+  a19: {
+    why: "Coborand perpendicularele din capetele bazei mici, obtii un dreptunghi si doua triunghiuri dreptunghice egale. Diferenta bazelor se imparte intre cele doua capete, deci AE = (AB − CD) / 2.",
+    check: "Inaltimea trebuie sa fie mai mica decat latura inclinata. In formula ariei foloseste suma bazelor, chiar daca pentru AE ai folosit diferenta lor."
+  },
+  a20: {
+    why: "Unghiul fetei cu baza este unghiul dintre VM si OM. Daca el are 45°, triunghiul VOM, dreptunghic in O, are celelalte doua unghiuri egale; de aceea VO = OM.",
+    check: "Inaltimea VO trebuie sa fie jumatate din latura bazei. Pentru volum foloseste aceasta inaltime, nu apotema VM."
+  },
+  a21: {
+    why: "Un cerc mare trece prin centrul sferei si are aceeasi raza ca ea. Lungimea cercului iti permite sa afli R, apoi folosesti R in formula ariei sferei.",
+    check: "Mai intai verifica 2πR egal cu lungimea data. Aria sferei este 4πR², nu aria discului πR²."
+  },
+  c1: {
+    why: "Bucatile BD si DC sunt proiectiile catetelor pe ipotenuza. Afli mai intai BC cu Pitagora; apoi alegi cateta de langa bucata ceruta si ii imparti patratul la BC.",
+    check: "BD se calculeaza din AB, iar DC din AC. Daca le afli pe amandoua, BD + DC trebuie sa fie BC."
+  },
+  c2: {
+    why: "Perpendiculara CE lasa un dreptunghi AECD, deci AE = CD si EB este diferenta bazelor. Triunghiul CEB are un unghi drept si unul de 45°, deci catetele CE si EB sunt egale.",
+    check: "Aici inaltimea este diferenta bazelor intreaga, nu jumatatea ei: trapezul este dreptunghic, nu isoscel. Pentru arie foloseste apoi suma bazelor."
+  },
+  c3: {
+    why: "Diagonala AC este ipotenuza triunghiului dreptunghic ABC. Unghiul de 30° arata ca BC este jumatate din AC; dupa aceea afli AB cu Pitagora si inmultesti cele doua laturi pentru arie.",
+    check: "AB si BC trebuie sa fie mai mici decat AC, iar AB trebuie sa fie mai mare decat BC. Aria este AB · BC, fara impartire la 2, fiindca se cere dreptunghiul."
+  },
+  c4: {
+    why: "Bazele paralele dau unghiuri egale in triunghiurile AOB si COD, iar unghiurile din O sunt opuse la varf. De aceea AO / OC = AB / CD. Diagonala AC trebuie impartita in acest raport, nu automat in jumatati.",
+    check: "AO + OC trebuie sa fie AC. Cum AB este baza mai mare, AO trebuie sa fie mai mare decat OC."
+  },
+  c5: {
+    why: "MN paralela cu BC face triunghiul AMN asemenea cu ABC. Raportul dat pentru laturi se ridica la patrat ca sa afli partea din arie ocupata de AMN; BCNM este restul.",
+    check: "Nu aplica direct raportul lungimilor la arie. Aduna aria AMN si aria BCNM: trebuie sa obtii aria ABC."
+  },
+  c6: {
+    why: "BC este diametru, deci unghiul BAC, aflat pe cerc, are 90°. Afli BC cu Pitagora, il injumatatesti ca sa obtii raza, apoi calculezi aria discului.",
+    check: "Daca folosesti BC direct drept raza, aria iese de patru ori prea mare. Verifica R = BC / 2 inainte de formula πR²."
+  },
+  c7: {
+    why: "OP imparte patrulaterul in doua triunghiuri dreptunghice care au aceeasi arie. Afli tangenta PT prin Pitagora, calculezi aria lui OTP cu catetele OT si PT, apoi o dublezi.",
+    check: "Aria unui triunghi este OT · PT / 2, dar aria patrulaterului este OT · PT. OP este ipotenuza, nu una dintre catetele folosite in acest produs."
+  },
+  c8: {
+    why: "In planul VOM, ducem prin M o paralela la VO. BC este perpendiculara pe aceasta paralela si pe OM; cele doua drepte se intalnesc in M, deci BC este perpendiculara pe planul VOM. Din O coboram OP perpendiculara pe VM. Prin P, in fata VBC, ducem o paralela la BC: si ea este perpendiculara pe planul VOM, deci pe OP. Astfel OP este perpendiculara pe doua drepte din fata VBC care se intalnesc in P, adica pe VM si pe paralela la BC; deci OP este perpendiculara pe fata si masoara distanta ceruta.",
+    check: "Distanta este OP, nu VO sau OM. OP se afla din aria triunghiului VOM: VO · OM = VM · OP, si trebuie sa fie mai mica decat ambele catete VO si OM."
+  },
+  c9: {
+    why: "Unghiul fetei cu baza se vede in M, intre VM si OM. OM este jumatate din latura patratului. Cosinusul lui 60° leaga OM de apotema VM; apoi aduni ariile fetelor laterale si aria bazei.",
+    check: "VM trebuie sa fie 2 · OM deoarece cos 60° = 1/2. Aria totala include cele patru fete laterale si o singura baza."
+  },
+  c10: {
+    why: "Punctul C' se proiecteaza in C pe baza, iar A este deja in baza. Deci proiectia diagonalei AC' este AC si unghiul cautat este C'AC. Afli AC pentru a-l compara cu inaltimea CC'.",
+    check: "Unghiul drept al triunghiului ACC' este in C; unghiul cerut este in A. Daca AC = CC', cele doua unghiuri ascutite sunt egale si au impreuna 90°."
+  },
+  c11: {
+    why: "O taietura prin axa conului produce triunghiul din enunt. Baza lui este diametrul 2R, iar inaltimea lui este h, inaltimea conului. Fiind echilateral, poti afla h din jumatatea acestui triunghi.",
+    check: "Latura triunghiului dat este diametrul bazei, nu raza. In formula volumului foloseste R² si h, apoi imparte la 3."
+  },
+  c12: {
+    why: "Partea de sus este o piramida mai mica, de aceeasi forma cu cea initiala. Raportul inaltimilor, masurat de la varf, da raportul lungimilor; il ridici la cub pentru volume si scazi partea mica.",
+    check: "Verifica de unde este masurata distanta pana la sectiune: aici, de la varf. Volumul trunchiului plus volumul piramidei mici trebuie sa dea volumul initial."
+  },
+  c13: {
+    why: "Centrul hexagonului este intre cele doua laturi opuse. Distanta de la centru la fiecare dintre ele este inaltimea unui triunghi echilateral de latura data, deci pentru distanta intre laturi aduni doua inaltimi.",
+    check: "Nu confunda distanta dintre laturi cu distanta dintre doua varfuri opuse. Rezultatul cerut este de doua ori inaltimea triunghiului echilateral."
+  },
+  c14: {
+    why: "AB este in fata unghiului de 30°, deci AB = BC / 2. Mediana AM este tot BC / 2, iar BM este jumatatea lui BC. Astfel cele trei laturi ale lui ABM sunt egale.",
+    check: "Aduna AB, AM si BM, nu laturile triunghiului mare. Fiecare dintre cele trei segmente trebuie sa fie jumatate din BC."
+  },
+  g1: {
+    why: "La simetria fata de un punct, acel punct este mijlocul dintre punctul initial si imaginea lui. Numeri intervalele egale pana la centru, apoi tot atatea dincolo de centru.",
+    check: "Punctul initial si simetricul trebuie sa fie de o parte si de alta a centrului, la distante egale de el. Numara intervalele dintre puncte, nu punctele."
+  },
+  g2: {
+    why: "AB si CD sunt paralele, iar DA le taie, deci unghiul DAB, cu varful in A, este egal cu unghiul ADC dat. La A, unghiul cautat CAB este suma dintre DAB si unghiul drept CAD.",
+    check: "Conditia ca B si C sunt de o parte si de alta a lui DA arata ca unghiurile se aduna. CAB trebuie sa fie mai mare de 90° si mai mic de 180°."
+  },
+  g3: {
+    why: "Perimetrul contine baza BC si cele doua laturi egale AB si AC. Scazi baza, iar lungimea ramasa se imparte in doua parti egale.",
+    check: "Dubland latura gasita si adaugand BC trebuie sa refaci perimetrul din enunt. Nu imparti direct perimetrul la 3: triunghiul nu este declarat echilateral."
+  },
+  g4: {
+    why: "Aria paralelogramului cere baza AB si inaltimea perpendiculara pe ea. AD este inclinata, asa ca afli mai intai inaltimea cu sinusul unghiului dintre AD si AB.",
+    check: "Inaltimea nu poate depasi AD, iar aria nu poate depasi AB · AD. Rezultatul este o arie si se scrie in cm²."
+  },
+  g5: {
+    why: "Varful C este pe cerc, deci ACB este jumatate din arcul AB care nu il contine pe C. Varful O este in centru, deci AOB are masura acelui arc. Citeste care dintre aceste marimi se cere.",
+    check: "Pentru arcul mic din aceasta figura, unghiul AOB trebuie sa fie dublul unghiului ACB. Daca pornesti de la unghiul inscris, inmultesti cu 2, nu imparti."
+  },
+  g6: {
+    why: "Daca dreptele nu se intalnesc, cauta in cub o paralela la una dintre ele care sa o intalneasca pe cealalta. Paralela pastreaza unghiul; apoi folosesti patratele fetelor sau un triunghi cu laturi egale.",
+    check: "Unghiul dintre doua drepte se ia intre 0° si 90°. Nu il estima din desenul rotit: justifica paralelismul si foloseste proprietatile cubului."
+  },
+  gSeg: {
+    why: "Urmareste ordinea punctelor pe dreapta. Un segment intreg este suma bucatilor consecutive, iar un mijloc il imparte in doua parti egale.",
+    check: "Segmentul cautat, fiind o parte a segmentului mare, trebuie sa fie mai scurt decat acesta. Aduna la loc bucatile pentru a reface lungimea data."
+  },
+  gAng: {
+    why: "Identifica relatia din enunt: unghiurile suplementare au suma 180°, cele complementare au suma 90°, cele opuse la varf sunt egale, iar bisectoarea imparte un unghi in doua parti egale.",
+    check: "Refa exact relatia folosita: aduna la 180° sau 90°, verifica egalitatea unghiurilor opuse ori dubleaza unghiul obtinut prin bisectoare."
+  }
+};
+
+
+const ALG_LESSONS = {
+  qop: {
+    plain: 'Intr-un calcul cu mai multe semne, ordinea iti spune ce faci mai intai: parantezele, puterile, inmultirile si impartirile, apoi adunarile si scaderile. Inmultirile si impartirile se fac de la stanga la dreapta; la fel, adunarile si scaderile.',
+    use: 'Foloseste aceasta ordine ori de cate ori un calcul contine mai multe operatii. Incepe prin a vedea ce este grupat in paranteze.',
+    remember: 'Minusul din fata unei puteri cere atentie: (-3)^2 = 9, dar -3^2 = -(3^2) = -9. La 18 : 3 · 2, imparti mai intai la 3, apoi inmultesti cu 2.',
+    terms: [['Paranteze', 'Semne care grupeaza un calcul; rezolvi mai intai ce este inauntru.'], ['Putere', 'O scriere scurta pentru inmultirea repetata a aceluiasi numar.'], ['Acelasi rang', 'Inmultirea si impartirea sunt la acelasi nivel; la fel, adunarea si scaderea.']],
+    why: 'Ordinea este o conventie comuna: asa citim toti acelasi calcul la fel. Parantezele arata ca o parte trebuie tratata ca un grup. De exemplu, in 16 + 6 · 2, produsul 6 · 2 este unul dintre numerele pe care le aduni.',
+    check: 'Scrie cate o operatie pe rand si copiaza restul expresiei. La fiecare rand, verifica daca ai pastrat toate semnele si parantezele.'
+  },
+  qdiv: {
+    plain: 'Un divizor imparte un numar fara rest. Un multiplu se obtine inmultind acel numar cu un numar natural. Pentru doua numere naturale nenule, poti cauta cel mai mare divizor comun sau cel mai mic multiplu comun nenul.',
+    use: 'Apare cand grupezi obiecte fara rest, imparti in mod egal sau cauti o cantitate care se poate imparti exact in mai multe feluri.',
+    remember: 'Un divizor comun trebuie sa imparta ambele numere. Un multiplu comun trebuie sa se imparta la ambele. Daca impartirile dau acelasi rest r, scazi r din numarul cautat pentru a obtine un multiplu comun.',
+    terms: [['Divizor', 'Un numar la care poti imparti exact, fara rest.'], ['Multiplu', 'Rezultatul inmultirii unui numar cu un numar natural.'], ['c.m.m.d.c.', 'Cel mai mare dintre divizorii comuni.'], ['c.m.m.m.c.', 'Cel mai mic dintre multiplii comuni nenuli.']],
+    why: 'Cuvantul «comun» cere ca aceeasi conditie sa fie adevarata pentru ambele numere. Daca la impartire ramane r, numarul are forma «cateva grupe complete + r». Dupa ce scazi r, raman numai grupele complete.',
+    check: 'Fa cele doua impartiri. Pentru un divizor comun, ambele numere trebuie sa se imparta exact la raspuns; pentru un multiplu comun, raspunsul trebuie sa se imparta exact la ambele. Verifica apoi si cerinta «cel mai mare» sau «cel mai mic».'
+  },
+  qfr: {
+    plain: 'O fractie arata cate parti egale iei dintr-un intreg. De exemplu, 3/4 dintr-o suma inseamna sa o imparti in 4 parti egale si sa iei 3. Un procent este o fractie cu numitorul 100: 20% inseamna 20/100.',
+    use: 'Cand apare «o parte din», «cat la suta», o reducere de pret sau o scumpire.',
+    remember: 'Procentul se aplica numarului despre care se vorbeste in acel pas. Daca pretul se modifica de doua ori, a doua modificare se aplica pretului obtinut dupa prima.',
+    terms: [['Procent', 'O parte exprimata din 100 de parti egale.'], ['Numitor', 'Numarul de sub linia fractiei; arata in cate parti egale imparti.'], ['Numarator', 'Numarul de deasupra liniei; arata cate astfel de parti iei.']],
+    why: 'Ca sa afli 20% din 150, afli mai intai o sutime: 150 : 100. Apoi iei 20 de sutimi. De aceea calculezi 150 · 20 : 100. La o reducere, scazi aceasta parte din pretul initial.',
+    check: 'Dupa o reducere pozitiva mai mica de 100%, pretul trebuie sa scada si sa ramana pozitiv. Daca afli un procent, aplica-l inapoi la numarul initial si vezi daca obtii partea din enunt.'
+  },
+  qzec: {
+    plain: 'La un numar zecimal periodic, una sau mai multe cifre se repeta la nesfarsit. De exemplu, 0,(3) inseamna 0,3333..., iar 0,1(6) inseamna 0,1666.... Parantezele arata exact grupul care se repeta.',
+    use: 'Cand compari numere scrise cu perioada sau cand transformi un astfel de numar intr-o fractie.',
+    remember: '0,3 si 0,(3) sunt numere diferite: primul se opreste dupa cifra 3, iar al doilea continua. La o perioada mixta, cifrele dinaintea parantezei nu se repeta.',
+    terms: [['Perioada', 'Grupul de cifre care se repeta la nesfarsit.'], ['Perioada simpla', 'Repetarea incepe imediat dupa virgula.'], ['Perioada mixta', 'Inainte de grupul repetat exista si cifre care nu se repeta.']],
+    why: 'Daca x = 0,(3), atunci 10x = 3,(3). Scazi cele doua egalitati: partea 0,333... se anuleaza, deci 9x = 3 si x = 3/9. Acesta este motivul pentru care apare 9 la numitor; pentru doua cifre repetate apare 99.',
+    check: 'Imparte numaratorul fractiei gasite la numitor: trebuie sa reapara cifrele din enunt. Pentru comparare, poti folosi fractiile exacte, mai ales daca primele zecimale sunt foarte apropiate.'
+  },
+  qput: {
+    plain: 'Pentru un exponent natural pozitiv, o putere inseamna inmultirea repetata a aceluiasi numar. De exemplu, 2^4 = 2 · 2 · 2 · 2. Baza este 2, iar exponentul 4 spune cati factori egali cu 2 ai.',
+    use: 'Cand inmultesti sau imparti puteri cu aceeasi baza, ridici o putere la alta putere ori aduni puteri egale.',
+    remember: 'Aduni exponentii doar la inmultirea puterilor cu aceeasi baza. La adunare, 2^3 + 2^3 = 2 · 2^3. Pentru impartirea puterilor si pentru regula a^0 = 1, baza trebuie sa fie nenula.',
+    terms: [['Baza', 'Numarul pe care il inmultesti repetat.'], ['Exponent', 'Numarul scris sus, care indica puterea.'], ['Factor', 'Unul dintre numerele pe care le inmultesti.']],
+    why: 'In 2^3 · 2^4 ai 3 factori egali cu 2 si inca 4: in total 7, deci 2^7. In (2^3)^4 repeti de 4 ori un grup cu 3 factori, deci ai 3 · 4 = 12 factori egali cu 2.',
+    check: 'Pentru puteri mici, desfa inmultirea si calculeaza. Doua scrieri diferite pot da acelasi numar: de exemplu, 2^8 si 4^4 sunt ambele 256.'
+  },
+  qrad: {
+    plain: 'Pentru a ≥ 0, √a este numarul nenegativ al carui patrat este a. De exemplu, √25 = 5, fiindca 5^2 = 25. Pentru a simplifica un radical, cauti inauntru un factor care este patrat perfect.',
+    use: 'Cand simplifici radicali, aduni termeni cu acelasi radical sau elimini un radical de la numitor.',
+    remember: '√(a^2) = |a|, inclusiv cand a este negativ. De exemplu, √((-3)^2) = 3. Regula √a · √b = √(ab) se foloseste pentru a, b ≥ 0. La numitor, √n cere n > 0.',
+    terms: [['Radical', 'Semnul √; aici cere radacina patrata nenegativa.'], ['Patrat perfect', 'Un numar precum 4, 9 sau 25, obtinut ridicand un numar intreg la patrat.'], ['Rationalizare', 'Rescrierea unei fractii astfel incat numitorul sa nu mai contina radicalul respectiv.']],
+    why: 'Radicalul desface un patrat, iar rezultatul lui este nenegativ. In √(a^2 · b), cu b ≥ 0, factorul care iese este |a|. Pentru √50, scrii 50 = 25 · 2, deci √50 = 5√2.',
+    check: 'Pentru o singura radacina patrata, rezultatul trebuie sa fie nenegativ, iar patratul lui sa refaca numarul de sub radical. La o fractie rationalizata, inmulteste rezultatul cu numitorul initial: trebuie sa refaci numaratorul.'
+  },
+  qmod: {
+    plain: 'Modulul |x| este distanta de la x la 0 pe axa numerelor. De exemplu, |-5| = 5. Expresia |x-a| arata distanta dintre x si a. Un interval este o portiune a axei, impreuna cu capetele ei sau fara ele.',
+    use: 'Cand apar bare de modul, distante pe axa, intervale sau cerinta de a numara numerele intregi dintr-o anumita zona.',
+    remember: 'O distanta nu poate fi negativa. Pentru r > 0, |x-a| = r are doua solutii; pentru r = 0 are una, x = a; pentru r < 0 nu are solutii. Paranteza patrata include capatul intervalului, iar cea rotunda il exclude.',
+    terms: [['Modul', 'Distanta fata de 0; este mereu nenegativ.'], ['Interval', 'Multimea numerelor dintre doua limite.'], ['Capat inclus', 'Valoarea de la margine face parte din interval.']],
+    why: 'La distanta 3 de numarul 2 se afla doua numere: 2-3 = -1 si 2+3 = 5. De aceea o ecuatie cu modul si distanta pozitiva duce la doua cazuri. Pentru |x-a| ≤ r, cu r ≥ 0, iei toate punctele de la a-r pana la a+r, inclusiv capetele.',
+    check: 'Inlocuieste fiecare solutie in expresia cu modul. Cand numeri intregii, scrie primul si ultimul intreg admis: numarul lor este ultimul minus primul plus 1.'
+  },
+  qprop: {
+    plain: 'Doua marimi sunt direct proportionale daca raportul lor ramane constant. De exemplu, la acelasi pret pe kilogram, o cantitate dubla costa dublu. Sunt invers proportionale daca produsul lor ramane constant.',
+    use: 'La cantitate si cost, la aceeasi lucrare facuta de un numar diferit de muncitori sau la impartirea unei sume in parti proportionale.',
+    remember: 'Faptul ca doua marimi cresc impreuna nu este suficient: verifica raportul. Pentru proportionalitatea inversa, verifica produsul. Intr-o proportie, numitorii trebuie sa fie nenuli.',
+    terms: [['Raport', 'Rezultatul impartirii unei marimi la alta.'], ['Direct proportionale', 'Marimi care pastreaza acelasi raport.'], ['Invers proportionale', 'Marimi care pastreaza acelasi produs.']],
+    why: 'La cumparaturi, pretul unui kilogram explica de ce raportul cost/cantitate ramane acelasi. La o lucrare fixa, daca muncitorii lucreaza in acelasi ritm, produsul muncitori · zile masoara aceeasi cantitate totala de munca.',
+    check: 'Calculeaza raportul sau produsul pentru ambele situatii din enunt. Trebuie sa obtii aceeasi valoare. Verifica si sensul: mai multe produse identice costa mai mult; mai multi muncitori la acelasi ritm au nevoie de mai putine zile pentru aceeasi lucrare.'
+  },
+  qmed: {
+    plain: 'Media aritmetica imparte suma in parti egale: aduni numerele si imparti la cate sunt. La media ponderata, fiecare numar conteaza de cate ori arata ponderea lui. Media geometrica a doua numere pozitive este radicalul produsului lor.',
+    use: 'La note, temperaturi sau alte valori pentru care se cere o medie. Citeste ce fel de medie este cerut inainte sa calculezi.',
+    remember: 'La media ponderata imparti la suma ponderilor. La media geometrica inmultesti cele doua numere pozitive si apoi extragi radicalul. Mediana este o alta notiune: ea cauta mijlocul unui sir ordonat.',
+    terms: [['Medie aritmetica', 'Valoarea pe care ar avea-o fiecare numar daca suma s-ar repartiza egal.'], ['Pondere', 'De cate ori conteaza o valoare in media ponderata.'], ['Medie geometrica', 'Numarul pozitiv al carui patrat este produsul celor doua numere pozitive.']],
+    why: 'Daca ai 6, 8 si 10, suma este 24; impartita egal in 3 parti, da 8. O pondere 3 inseamna ca acea valoare apare de trei ori in acest calcul. La media geometrica, cauti m astfel incat m^2 sa fie produsul celor doua numere.',
+    check: 'Media aritmetica si media ponderata cu ponderi pozitive trebuie sa fie intre cea mai mica si cea mai mare valoare. La fel, media geometrica a doua numere pozitive este intre ele. Daca toate valorile sunt egale, media este chiar acea valoare.'
+  },
+  qprob: {
+    plain: 'Probabilitatea arata ce parte dintre rezultatele posibile indeplineste cerinta. Cand toate rezultatele au aceeasi sansa, imparti numarul cazurilor favorabile la numarul tuturor cazurilor posibile.',
+    use: 'La extragerea unei bile, aruncarea unui zar sau alegerea la intamplare a unui numar dintr-o multime.',
+    remember: 'La numitor pui toate cazurile posibile, inclusiv cele favorabile. Formula prin numarare se aplica atunci cand rezultatele pe care le numeri au aceeasi sansa.',
+    terms: [['Caz posibil', 'Un rezultat care se poate obtine.'], ['Caz favorabil', 'Un rezultat care respecta cerinta.'], ['Eveniment', 'Conditia despre care intrebi daca se produce, de exemplu «iese un numar par».']],
+    why: 'Pe un zar obisnuit ai 6 rezultate la fel de posibile. Pentru «numar par», rezultatele bune sunt 2, 4 si 6: 3 din 6. Probabilitatea este 3/6 = 1/2.',
+    check: 'Raspunsul trebuie sa fie intre 0 si 1. Daca nu exista niciun caz favorabil, probabilitatea este 0; daca toate cazurile sunt favorabile, este 1. Verifica sa nu fi numarat acelasi rezultat de doua ori.'
+  },
+  qstat: {
+    plain: 'Un tabel sau un grafic arata date pe care le citesti si le compari. Mediana cauta centrul sirului ordonat, modul cauta valoarea cu cele mai multe aparitii, iar amplitudinea este diferenta dintre cea mai mare si cea mai mica valoare.',
+    use: 'Cand citesti o diagrama, verifici o afirmatie despre date sau cauti mediana, modul ori amplitudinea unui sir.',
+    remember: 'Pentru mediana ordonezi mai intai numerele. La un numar impar de valori iei valoarea centrala; la un numar par iei media celor doua valori centrale. La o diagrama, verifica unitatea si pasul axei verticale.',
+    terms: [['Mediana', 'Valoarea centrala a sirului ordonat sau media celor doua valori centrale.'], ['Modul', 'O valoare cu cele mai multe aparitii; daca mai multe valori sunt la egalitate, nu ai un singur mod.'], ['Amplitudine', 'Valoarea maxima minus valoarea minima.']],
+    why: 'Mediana depinde de pozitia numerelor dupa ordonare. Pentru 1, 3, 7, 9, mijlocul cade intre 3 si 7, deci mediana este (3+7)/2 = 5. Modul raspunde unei alte intrebari: ce valoare apare cel mai des?',
+    check: 'Mediana trebuie sa fie intre valoarea minima si cea maxima. Pentru mod, numara aparitiile fiecarei valori. Amplitudinea nu poate fi negativa. La o afirmatie despre o diagrama, scrie intai valorile citite, apoi fa comparatia.'
+  },
+  qfcp: {
+    plain: 'Formulele de calcul prescurtat sunt scurtaturi pentru inmultirea parantezelor. Ele dau acelasi rezultat ca inmultirea fiecarui termen din prima paranteza cu fiecare termen din a doua.',
+    use: 'Cand vezi o paranteza la patrat sau un produs de forma (a-b)(a+b). Te ajuta si la simplificarea unor expresii cu radicali.',
+    remember: 'La (a+b)^2 apare si 2ab. La (a-b)^2, termenul din mijloc este -2ab, dar ultimul termen ramane +b^2. In (a-b)(a+b), termenii din mijloc se anuleaza.',
+    terms: [['Termen', 'O parte a unei sume sau diferente, de exemplu a ori b din a+b.'], ['Produs', 'Rezultatul unei inmultiri.'], ['Identitate', 'O egalitate adevarata pentru toate valorile admise ale literelor.']],
+    why: '(a+b)^2 inseamna (a+b)(a+b). Inmultind, obtii a^2, ab, inca un ab si b^2. Cei doi termeni ab dau 2ab. Asa apare termenul pe care este usor sa-l uiti.',
+    check: 'Desfa parantezele prin inmultire obisnuita si compara termenii. Poti verifica si cu valori mici, precum a=2 si b=1, dar o verificare numerica singura nu demonstreaza o identitate.'
+  },
+  qdesc: {
+    plain: 'A descompune in factori inseamna sa rescrii o suma sau o diferenta ca inmultire. De exemplu, 3x+6 = 3(x+2). Valoarea expresiei ramane aceeasi.',
+    use: 'Cand trebuie sa simplifici o fractie algebrica, sa rezolvi o ecuatie scriind un produs egal cu 0 sau sa recunosti o formula de calcul prescurtat.',
+    remember: 'Dupa ce scoti un factor comun, fiecare termen din paranteza este impartit la acel factor. Formula diferentei de patrate se aplica la a^2-b^2; nu schimba semnul unei sume pentru a o folosi.',
+    terms: [['Factor', 'Una dintre expresiile care se inmultesc.'], ['Factor comun', 'O parte care se poate scoate din fiecare termen.'], ['Descompunere', 'Scrierea unei expresii ca produs de factori.']],
+    why: 'Este inmultirea parantezelor citita invers: din 3(x+2) obtii 3x+6, deci poti reveni si de la 3x+6 la 3(x+2). Forma de produs face vizibile elementele pe care le poti simplifica sau care pot fi egale cu 0.',
+    check: 'Inmulteste factorii obtinuti. Trebuie sa refaci exact expresia initiala, cu aceiasi termeni si aceleasi semne.'
+  },
+  qfa: {
+    plain: 'O fractie algebrica este o fractie in care apar litere. Lucrezi cu ea ca la fractiile obisnuite, dar verifici mai intai ce valori ar face numitorul egal cu 0: acele valori sunt interzise.',
+    use: 'Cand simplifici rapoarte cu x, aduni sau scazi astfel de fractii ori calculezi valoarea unei expresii E(x).',
+    remember: 'Se simplifica factori care inmultesc intregul numarator si intregul numitor. Din (x+2)/(x+5) nu poti taia x. Valorile interzise din expresia initiala raman interzise si dupa simplificare.',
+    terms: [['Numitor comun', 'Un numitor la care poti rescrie toate fractiile pe care le aduni sau le scazi.'], ['Factor', 'O expresie care se inmulteste cu alta.'], ['Valoare interzisa', 'O valoare care ar provoca o impartire la 0 in expresia initiala.']],
+    why: 'La adunare si scadere, numitorul comun face ca bucatile sa aiba aceeasi marime. Inmultesti numaratorul si numitorul cu acelasi factor nenul, deci valoarea fractiei nu se schimba. La simplificare, imparti numaratorul si numitorul la acelasi factor nenul.',
+    check: 'Reciteste toti numitorii din expresia initiala si verifica restrictiile. Alege apoi o valoare admisa pentru x: forma initiala si forma simplificata trebuie sa dea acelasi rezultat. Pentru justificarea completa, verifica si descompunerile folosite.'
+  },
+  qec1: {
+    plain: 'O ecuatie cere valorile necunoscutei pentru care cele doua parti ale egalitatii dau acelasi numar. La o ecuatie de gradul I, x apare la puterea 1 si coeficientul lui, dupa simplificare, este nenul.',
+    use: 'Cand trebuie sa afli x dintr-o egalitate precum 3x+2=14 sau cand un enunt se transforma intr-o astfel de egalitate.',
+    remember: 'Poti aduna sau scadea acelasi numar in ambele parti. Poti imparti ambele parti la acelasi numar nenul. Daca termenii cu x se anuleaza, verifica egalitatea ramasa inainte sa incerci sa imparti.',
+    terms: [['Necunoscuta', 'Numarul pe care vrei sa-l afli, de obicei notat x.'], ['Membru', 'Una dintre cele doua parti ale egalitatii.'], ['Solutie', 'O valoare care face egalitatea adevarata.']],
+    why: 'Gandeste egalitatea ca pe o balanta. Din 3x+2=14 scazi 2 din ambele parti si obtii 3x=12. Apoi imparti ambele parti la 3: x=4. Semnul se schimba la «mutare» fiindca, de fapt, ai facut aceeasi scadere sau adunare in ambele parti.',
+    check: 'Inlocuieste x in ecuatia initiala, nu doar in ultimul rand al rezolvarii. Calculeaza separat cele doua parti: trebuie sa fie egale.'
+  },
+  qec2: {
+    plain: 'Intr-o ecuatie de gradul al II-lea, cea mai mare putere a lui x este 2. Forma obisnuita este ax^2+bx+c=0, cu a diferit de 0. Poti rezolva prin descompunere in factori sau prin formula cu Δ.',
+    use: 'Cand apare x^2, de exemplu intr-o problema cu aria unui dreptunghi sau cu produsul a doua numere.',
+    remember: 'x^2=9 are doua solutii: 3 si -3. In formula cu Δ, numitorul este intregul 2a. Daca Δ<0, nu exista solutii reale; daca Δ=0, exista o singura solutie reala.',
+    terms: [['Coeficient', 'Numarul care inmulteste o putere a lui x.'], ['Discriminant', 'Numarul Δ=b^2-4ac, care arata cate solutii reale are ecuatia.'], ['Radacina a ecuatiei', 'Un alt nume pentru o solutie.']],
+    why: 'Daca scrii un produs egal cu 0, cel putin unul dintre factori trebuie sa fie 0. Formula cu Δ ajunge tot la o ecuatie cu un patrat: y^2=d are doua solutii reale pentru d>0, una pentru d=0 si niciuna pentru d<0.',
+    check: 'Inlocuieste fiecare solutie in ecuatia initiala: rezultatul trebuie sa fie 0. Daca ai folosit factori, inmulteste-i pentru a verifica expresia. Intr-o problema cu lungimi, pastrezi numai valorile care au sens in enunt.'
+  },
+  qsis: {
+    plain: 'Un sistem cere o pereche de numere, de exemplu x si y, care respecta in acelasi timp toate ecuatiile. Fiecare ecuatie este o conditie despre aceleasi doua numere.',
+    use: 'Cand ai doua necunoscute si mai multe informatii despre ele: adulti si copii, doua preturi, doua numere cu suma si diferenta cunoscute.',
+    remember: 'Dupa ce afli x, mai trebuie sa afli si y. Perechea gasita trebuie sa verifice ambele ecuatii initiale. Doua ecuatii nu garanteaza automat o singura solutie: uneori conditiile se repeta sau se contrazic.',
+    terms: [['Sistem', 'Mai multe ecuatii care trebuie sa fie adevarate impreuna.'], ['Substitutie', 'Inlocuiesti o necunoscuta cu o expresie egala cu ea.'], ['Reducere', 'Aduni sau scazi ecuatii pentru a elimina o necunoscuta.']],
+    why: 'Daca stii ca y=10-x, poti inlocui y cu 10-x in cealalta ecuatie: reprezinta acelasi numar. La reducere, termenii +y si -y se anuleaza cand aduni. Pastrezi apoi una dintre ecuatii pentru a afla necunoscuta ramasa.',
+    check: 'Inlocuieste intreaga pereche (x,y) in fiecare ecuatie. In probleme cu persoane sau obiecte, verifica si ca rezultatele sunt numere intregi nenegative.'
+  },
+  qinec: {
+    plain: 'O inecuatie cere toate numerele care fac adevarata o comparatie: mai mic, mai mare, cel mult sau cel putin. De obicei, raspunsul este o zona de pe axa numerelor, nu un singur numar.',
+    use: 'Cand apar semnele <, >, ≤ sau ≥, ori cand se cere cel mai mare sau cel mai mic intreg care respecta o conditie.',
+    remember: 'Cand inmultesti sau imparti ambele parti cu un numar negativ, inversezi sensul comparatiei. La < si >, limita nu este inclusa; la ≤ si ≥, este inclusa. La infinit folosesti mereu paranteza rotunda.',
+    terms: [['Inecuatie', 'O comparatie in care apare o necunoscuta.'], ['Multimea solutiilor', 'Toate valorile care respecta comparatia.'], ['Limita inclusa', 'Valoarea de la margine este si ea o solutie.']],
+    why: 'Adunarea aceluiasi numar muta ambele valori la fel pe axa si pastreaza ordinea. Inmultirea cu un numar negativ inverseaza ordinea: din 2<5 obtii -2>-5 dupa inmultirea cu -1.',
+    check: 'Alege un numar din intervalul gasit si verifica-l in inecuatia initiala. Verifica separat limita si un numar din afara intervalului. Daca se cer numere naturale, citeste daca 0 este admis.'
+  },
+  qpb: {
+    plain: 'Intr-o problema cu text, alegi ce reprezinta necunoscuta si transformi informatiile in egalitati. Apoi rezolvi si traduci rezultatul inapoi in povestea problemei.',
+    use: 'La varste, bani, bilete, cantitati sau doua numere legate printr-o suma, o diferenta ori un raport.',
+    remember: '«Cu 3 mai mare» inseamna x+3, iar «de 3 ori mai mare» inseamna 3x. Scrie langa x ce reprezinta si in ce unitate il masori. La final, raspunde exact la intrebarea ceruta.',
+    terms: [['Necunoscuta', 'Cantitatea pe care o notezi cu o litera pentru a o afla.'], ['Conditie', 'O informatie din text care trebuie respectata.'], ['Model matematic', 'Ecuatia sau sistemul care reda relatiile din problema.']],
+    why: 'Ecuatia pastreaza relatia din poveste. Daca x este numarul adultilor si sunt 20 de persoane in total, numarul copiilor este 20-x. Preturile biletelor iti dau apoi o a doua conditie despre aceleasi persoane.',
+    check: 'Reia enuntul cu numerele gasite si verifica fiecare informatie. Un numar de persoane trebuie sa fie intreg si nenegativ; o lungime sau un pret trebuie sa aiba sens. Scrie si unitatea raspunsului.'
+  },
+  qf1: {
+    plain: 'O functie este o regula care primeste un numar x si ii asociaza un rezultat f(x). Pentru f(x)=ax+b, inmultesti numarul primit cu a si apoi aduni b. Un punct (x,y) este pe grafic daca y=f(x).',
+    use: 'Cand calculezi f(2), verifici daca un punct este pe grafic sau afli un coeficient dintr-un punct cunoscut.',
+    remember: 'In perechea (x,y), prima coordonata este intrarea x, iar a doua este rezultatul y. f(2) inseamna rezultatul pentru x=2. Daca inlocuiesti cu un numar negativ, pune-l in paranteze.',
+    terms: [['Abscisa', 'Prima coordonata a unui punct: x.'], ['Ordonata', 'A doua coordonata a unui punct: y.'], ['Grafic', 'Multimea punctelor (x,f(x)) care respecta regula functiei.']],
+    why: 'Pentru f(x)=2x-4, regula transforma 3 in 2·3-4=2. De aceea punctul (3,2) apartine graficului. Daca un coeficient este necunoscut, coordonatele unui punct de pe grafic dau o ecuatie pentru acel coeficient.',
+    check: 'Aplica regula folosind prima coordonata si compara rezultatul cu a doua. Cand ai aflat un coeficient, inlocuieste-l inapoi si verifica punctul sau valorile date in enunt.'
+  },
+  qf2: {
+    plain: 'Pe axa Ox, fiecare punct are y=0. Pe axa Oy, fiecare punct are x=0. Ca sa gasesti unde graficul unei functii taie o axa, folosesti conditia corespunzatoare.',
+    use: 'Cand cauti intersectiile cu axele, aria triunghiului format de grafic cu axele sau punctul comun al doua grafice.',
+    remember: 'Graficul lui f(x)=ax+b formeaza cu axele un triunghi cu arie pozitiva numai daca a≠0 si b≠0. Lungimile sunt pozitive: pentru distanta fata de origine folosesti modulul coordonatei.',
+    terms: [['Intersectie', 'Un punct care apartine ambelor figuri despre care vorbesti.'], ['Origine', 'Punctul O(0,0), unde se intalnesc axele.'], ['Axe perpendiculare', 'Axele Ox si Oy formeaza un unghi de 90 de grade.']],
+    why: 'La intersectia cu Ox, rezultatul functiei trebuie sa fie 0, deci rezolvi f(x)=0. La intersectia cu Oy, intrarea este 0, deci calculezi f(0). Axele sunt perpendiculare, asa ca triunghiul format cu ele este dreptunghic, iar aria se calculeaza din cele doua catete.',
+    check: 'Punctele gasite trebuie sa respecte si functia, si conditia axei. Daca doua grafice se intersecteaza in (x,y), ambele functii trebuie sa dea acelasi y pentru acel x. La arie, verifica sa folosesti lungimi pozitive.'
+  }
+};
+
+const ALG_EXERCISES = {
+  d1: {
+    why: 'Cele doua schimbari de pret se fac pe rand. Dupa scumpire ai un pret nou; reducerea se calculeaza din acel pret. De aceea pastrezi rezultatul primului pas si il folosesti la al doilea.',
+    check: 'Pretul dupa prima schimbare trebuie sa fie mai mare decat cel initial, iar pretul final trebuie sa fie mai mic decat pretul de dupa scumpire. Refa separat cele doua procente; nu le aduna sau scade direct ca si cum ar avea aceeasi baza.'
+  },
+  d2: {
+    why: 'Media veche iti spune cum s-ar imparti suma numerelor in parti egale. Inmultind media cu numarul valorilor, refaci suma. Adaugi noul numar si imparti la noul numar de valori.',
+    check: 'Noua medie trebuie sa fie intre media veche si numarul adaugat. Inmulteste media noua cu noul numar de valori: trebuie sa obtii suma veche plus numarul adaugat.'
+  },
+  d3: {
+    why: 'Dupa fiecare cheltuiala pastrezi o fractie din banii pe care ii aveai in acel moment. Daca cheltuiesti 1/a, pastrezi (a-1)/a. A doua fractie se aplica restului, deci cele doua fractii pastrate se inmultesc.',
+    check: 'Suma initiala trebuie sa fie mai mare decat restul final. Porneste cu raspunsul gasit, calculeaza cheltuiala din prima zi, apoi pe cea din a doua zi: trebuie sa ramai cu suma din enunt.'
+  },
+  d4: {
+    why: 'Numarul total de vizitatori si banii incasati sunt doua conditii despre aceiasi adulti si copii. Daca notezi adultii cu x, copiii sunt totalul minus x. Inlocuind, ramane o ecuatie cu o singura necunoscuta.',
+    check: 'Adulti + copii trebuie sa dea numarul total de vizitatori. Inmulteste apoi fiecare numar de persoane cu pretul biletului sau: suma trebuie sa fie incasarea din enunt. La final, raspunde cu numarul copiilor.'
+  },
+  d5: {
+    why: 'Patratul sumei contine trei parti: a^2, b^2 si 2ab. Cunosti suma a+b si produsul ab, deci poti calcula (a+b)^2 si apoi poti scoate partea 2ab pentru a ramane cu a^2+b^2.',
+    check: 'O suma de patrate nu poate fi negativa. Aduna 2ab la rezultatul gasit: trebuie sa refaci (a+b)^2. Verifica sa fi scazut de doua ori produsul, nu o singura data.'
+  },
+  d6: {
+    why: 'In produsul (a-b)(a+b), termenii ab si -ab se anuleaza. Ramane exact a^2-b^2. Ai deja suma si diferenta din enunt, asa ca le poti inmulti direct.',
+    check: 'Pentru o verificare completa, cele doua numere sunt (suma+diferenta)/2 si (suma-diferenta)/2. Calculeaza patratele lor si scade-le: trebuie sa obtii acelasi rezultat.'
+  },
+  d7: {
+    why: 'O ecuatie de forma x^2-Sx+P=0 poate fi scrisa (x-p)(x-q)=0 atunci cand p+q=S si p·q=P. Daca stii una dintre solutii, suma lor o determina pe cealalta.',
+    check: 'Verifica si produsul celor doua solutii: trebuie sa dea termenul liber al ecuatiei. Apoi inlocuieste solutia noua in ecuatia initiala; rezultatul trebuie sa fie 0.'
+  },
+  d8: {
+    why: 'Cele doua valori ale functiei dau doua ecuatii. Coeficientul b este acelasi in ambele, asa ca dispare cand le scazi. Diferenta rezultatelor este a inmultit cu diferenta valorilor lui x.',
+    check: 'Dupa ce afli a, calculeaza b dintr-una dintre ecuatii. Foloseste apoi ambele valori in cealalta ecuatie: trebuie sa refaci si al doilea rezultat dat.'
+  },
+  d9: {
+    why: 'Cele doua puncte sunt pe axe perpendiculare, deci impreuna cu originea formeaza un triunghi dreptunghic. Coordonatele iti dau lungimile catetelor. Segmentul dintre puncte este ipotenuza, pe care o afli cu Pitagora.',
+    check: 'Foloseste modulul coordonatelor pentru lungimi. Distanta dintre cele doua puncte trebuie sa fie mai mare decat fiecare cateta si mai mica decat suma catetelor.'
+  },
+  d10: {
+    why: function(e) {
+      return e.q.includes('sau')
+        ? 'Cuvantul «sau» accepta numerele divizibile cu 2, cu 3 sau cu amandoua. Daca aduni cele doua liste, multiplii lui 6 apar de doua ori. Ii scazi o data, ca fiecare numar sa fie numarat o singura data.'
+        : 'Un numar care se imparte exact si la 2, si la 3 este multiplu de 6. Numeri numai acesti multipli, apoi imparti la numarul tuturor alegerilor posibile.';
+    },
+    check: function(e) {
+      return e.q.includes('sau')
+        ? 'In lista favorabila trebuie sa apara 2, 3 si 6, dar fiecare o singura data; 5 nu trebuie sa apara. Probabilitatea trebuie sa fie intre 0 si 1.'
+        : '6 este favorabil, dar 2 si 3 luate separat nu indeplinesc ambele conditii. Probabilitatea trebuie sa fie intre 0 si 1.';
+    }
+  },
+  d11: {
+    why: 'Modulul |x-a| masoara distanta de la x la a. Cerinta spune cat de departe ai voie sa mergi in stanga si in dreapta lui a. Astfel obtii un interval in care poti numara intregii.',
+    check: 'Capetele a-r si a+r sunt incluse pentru ≤ si excluse pentru <. Scrie primul si ultimul intreg permis, apoi calculeaza ultimul minus primul plus 1.'
+  },
+  d12: {
+    why: 'Primele doua paranteze au aceiasi termeni, o data cu minus si o data cu plus. Produsul lor este o diferenta de patrate, iar patratul unui radical √a, cu a≥0, este a. Astfel radicalii din acest calcul dispar.',
+    check: 'Pentru numerele din exercitiu, rezultatul trebuie sa fie intreg. Verifica separat produsul celor doua paranteze si patratul ultimului radical, apoi aduna rezultatele.'
+  },
+  e1: {
+    why: 'Cele doua fractii trebuie rescrise cu acelasi numitor pentru a le scadea. Numitorul comun este produsul (x-a)(x+a)=x^2-a^2. Dupa scadere apar factori comuni cu fractia de dupa paranteza, pe care ii poti simplifica pentru valorile admise ale lui x.',
+    check: 'In aceste exercitii poti verifica la x=4, care este admis. Expresia initiala si formula aleasa trebuie sa dea acelasi numar. Valorile interzise ale lui x raman interzise si dupa simplificare.'
+  },
+  e2: {
+    why: 'Produsul dintre diferenta si suma se transforma intr-o diferenta de patrate. La cealalta paranteza folosesti patratul unei diferente: apare un termen cu radical si minus, care se anuleaza cu termenul pozitiv de la final.',
+    check: 'Pentru aceasta expresie, termenii cu radical trebuie sa se anuleze, iar rezultatul final sa fie intreg. Verifica in special semnul termenului din mijloc cand ridici diferenta la patrat.'
+  },
+  e3: {
+    why: 'Distanta de la un punct la o dreapta se masoara pe perpendiculara. In triunghiul format de grafic cu axele, segmentul cautat este o inaltime. Calculezi aceeasi arie fie cu cele doua catete, fie cu baza de pe grafic si aceasta inaltime.',
+    check: 'Distanta cautata trebuie sa fie mai mica decat OA si OB: aceste segmente sunt alte drumuri de la origine pana la dreapta. Inmulteste inaltimea gasita cu ipotenuza si imparte la 2; trebuie sa refaci aria triunghiului.'
+  },
+  e4: {
+    why: 'Triunghiul are doua varfuri pe Ox si al treilea in punctul comun al graficelor. Afli aceste trei puncte. Baza este distanta dintre intersectiile cu Ox, iar inaltimea este distanta punctului comun fata de Ox.',
+    check: 'Cele doua intersectii cu Ox trebuie sa fie la distante egale de origine. Foloseste distanta intre ele pentru baza, iar aria trebuie sa fie pozitiva. Verifica punctul comun in ambele functii.'
+  },
+  e5: {
+    why: 'La fiecare impartire, restul este cu 1 mai mic decat impartitorul. Daca adaugi 1 la numar, completezi ultimul grup si obtii un numar care se imparte exact in ambele feluri. Cauti deci un multiplu comun, apoi scazi 1.',
+    check: 'Numarul gasit trebuie sa fie in intervalul cerut. Imparte-l separat la fiecare impartitor si verifica resturile, nu doar faptul ca numarul plus 1 este multiplu comun.'
+  },
+  e6: {
+    why: 'Perimetrul unui dreptunghi iti da de doua ori suma lungimii si latimii, iar aria iti da produsul lor. Cele doua dimensiuni sunt solutiile unei ecuatii in care cunosti suma si produsul solutiilor.',
+    check: 'Dimensiunile trebuie sa fie pozitive. De doua ori suma lor trebuie sa refaca perimetrul, iar produsul lor trebuie sa refaca aria. Lungimea este dimensiunea mai mare.'
+  },
+  e7: {
+    why: 'Media geometrica este radicalul produsului. Numerele date au forma «numar + radical» si «acelasi numar - acelasi radical». Produsul lor este o diferenta de patrate, asa ca radicalii se elimina inainte de ultimul calcul.',
+    check: 'Verifica mai intai ca ambele numere sunt pozitive. Media geometrica trebuie sa fie intre ele, iar patratul ei trebuie sa fie egal cu produsul lor.'
+  },
+  e8: {
+    why: 'In punctul comun, ambele functii dau acelasi rezultat pentru acelasi x. Egalezi expresiile pentru a afla x, apoi calculezi y cu una dintre functii. Abia dupa ce ai ambele coordonate le aduni.',
+    check: 'Calculeaza y si cu cealalta functie: trebuie sa obtii acelasi numar. La final se cere x+y; pastreaza semnul fiecarei coordonate cand faci suma.'
+  }
+};
+
+
+const PROBLEM_GUIDES = {
+  p4: {
+    plan: "Gasim mai intai locul lui G cu ajutorul medianelor. Apoi construim un triunghi dreptunghic in care GN este latura necunoscuta.",
+    steps: [
+      {
+        hint: "In triunghiul ACD, unde ajung segmentele pornite din A si din C: intr-un varf sau la mijlocul laturii opuse?",
+        why: "O mediana uneste un varf cu mijlocul laturii opuse. M este mijlocul lui CD, iar P este mijlocul lui AD, deci AM si CP sunt mediane in acelasi triunghi ACD. Cele trei mediane se intalnesc in centrul de greutate, asa ca G este acest centru."
+      },
+      {
+        hint: "Daca si mediana din D trece prin G, unde trebuie sa cautam mijlocul laturii AC?",
+        why: "Notam cu O mijlocul lui AC, astfel ca a treia mediana este DO. Toate medianele trec prin G, deci G se afla pe DO. Diagonalele dreptunghiului se injumatatesc, asa ca O este si mijlocul lui BD: dreapta DO este chiar dreapta BD."
+      },
+      {
+        hint: "Dupa ce coboram GQ perpendiculara pe BC, ce doua unghiuri egale putem gasi in triunghiurile BGQ si BDC?",
+        why: "GQ si DC sunt amandoua perpendiculare pe BC, deci sunt paralele. Triunghiurile BGQ si BDC au acelasi unghi la B, deoarece BG este pe BD si BQ este pe BC. Au si cate un unghi drept, la Q si la C, deci sunt asemenea prin criteriul unghi-unghi (UU)."
+      },
+      {
+        hint: "O este la jumatatea lui BD: cat reprezinta DG din BD si cat mai ramane pana la B?",
+        why: "Centrul de greutate este la doua treimi din mediana, masurate de la varful D: cum DO = BD/2, avem DG = BD/3 si BG = BD - DG = 2BD/3. In triunghiurile asemenea, GQ corespunde lui DC si BQ lui BC, asa ca inmultim aceste lungimi cu 2/3. N este la jumatatea lui BC, iar Q este mai departe de B, deci NQ = BQ - BN."
+      },
+      {
+        hint: "In triunghiul NGQ, ce latura se afla in fata unghiului drept si ce doua laturi cunoastem deja?",
+        why: "GQ este perpendiculara pe BC, iar NQ este pe BC, deci unghiul de la Q este drept. GN este ipotenuza, asa ca patratul ei este suma patratelor lui GQ si NQ. La final luam radacina pozitiva, deoarece cautam o lungime."
+      }
+    ]
+  },
+  p5: {
+    plan: "Folosim triunghiul dreptunghic ADM pentru unghi. Din unghi gasim inaltimea, apoi aria ne permite sa aflam baza mare si segmentul BM.",
+    steps: [
+      {
+        hint: "In triunghiul ADM, care este ipotenuza si care dintre laturile cunoscute este langa unghiul de la A?",
+        why: "Unghiul de la D este drept, deci latura din fata lui, AM, este ipotenuza. Fata de unghiul DAM, AD este cateta alaturata. Raportul cateta alaturata / ipotenuza este cosinusul unghiului."
+      },
+      {
+        hint: "Care dintre unghiurile speciale are cosinusul 1/2? Razele AM si AB au aceeasi directie?",
+        why: "Unghiul DAM este ascutit si are cosinusul 1/2, deci masoara 60°. M se afla pe segmentul AB, astfel ca razele AM si AB coincid. De aceea unghiurile DAM si DAB sunt acelasi unghi."
+      },
+      {
+        hint: "Daca aria cere distanta dintre baze, ce segment perpendicular pe AB putem cobori din D?",
+        why: "DN este inaltimea trapezului, fiind perpendiculara dintre cele doua baze paralele. In triunghiul AND, DN este cateta opusa unghiului de 60°, iar AD este ipotenuza. De aceea folosim sinusul: DN se obtine inmultind AD cu sin 60°."
+      },
+      {
+        hint: "In formula ariei trapezului, ce lungime este singura necunoscuta dupa ce am aflat inaltimea?",
+        why: "Aria trapezului este media celor doua baze inmultita cu inaltimea. Dupa inlocuire, inmultim ambii membri cu 2 si impartim la 3√3. Obtinem suma celor doua baze, apoi scadem CD pentru a afla AB."
+      },
+      {
+        hint: "Daca de la A la B trecem prin M, ce segment ramane dupa ce scoatem AM din AB?",
+        why: "M este intre A si B, deci AB este format din AM si MB. Cunoastem AB si AM, astfel ca scadem partea AM din intregul AB. Rezultatul este BM."
+      }
+    ]
+  },
+  p6: {
+    plan: "Incepem cu rombul din baza pentru a afla OD. Apoi comparam impartirea muchiilor, demonstram ca planele sunt paralele si masuram distanta pe inaltimea VO.",
+    steps: [
+      {
+        hint: "Daca doua laturi ale unui triunghi sunt egale si unghiul dintre ele este de 60°, cat au celelalte doua unghiuri?",
+        why: "Intr-un romb toate laturile sunt egale, deci AD = DC. Triunghiul ADC este isoscel, iar celelalte doua unghiuri sunt egale si impart cele 120° ramase. Fiecare are 60°, deci triunghiul este echilateral si AC are aceeasi lungime ca AD."
+      },
+      {
+        hint: "O este mijlocul lui AC: ce rol are DO in triunghiul echilateral ADC?",
+        why: "Diagonalele rombului se injumatatesc, deci O este mijlocul lui AC. DO este mediana triunghiului echilateral, iar intr-un astfel de triunghi mediana este si inaltime. Folosim formula inaltimii: latura inmultita cu √3/2."
+      },
+      {
+        hint: "Dupa ce aflam VD, ce parte a lui VD ramane de la V pana la N? Este aceeasi parte ca VM din VA?",
+        why: "VO este perpendiculara pe baza, deci si pe OD: putem afla VD prin Pitagora in triunghiul VOD. N este pe VD, asa ca VN = VD - DN. Raporturile VN/VD si VM/VA se masoara din acelasi varf V; fiind egale, reciproca teoremei lui Thales da MN paralela cu AD."
+      },
+      {
+        hint: "VP este cat doua segmente PO: in cate parti egale se imparte VO si ce raport putem compara cu VM/VA?",
+        why: "VO = VP + PO contine trei parti egale, deci VP/VO = 2/3, la fel ca VM/VA; in triunghiul VAO obtinem MP paralela cu AO. MN si MP se intalnesc in M, iar AD si AO se intalnesc in A: spunem ca fiecare pereche este formata din drepte concurente. Cele doua plane distincte contin astfel doua drepte concurente paralele doua cate doua, deci planele sunt paralele."
+      },
+      {
+        hint: "Pe dreapta perpendiculara VO, unde se afla planul de sus si unde se afla baza? Ce segment este intre ele?",
+        why: "Distanta dintre doua plane paralele se masoara pe o dreapta perpendiculara pe ele. Pe dreapta VO, punctul P este in planul (MNP), iar O este in baza, deci masuram PO. VO contine trei parti egale, iar PO este una dintre ele."
+      }
+    ]
+  },
+  b1: {
+    plan: "Aflam ipotenuza BC, apoi segmentele AD si BD. La final, distanta ceruta devine inaltimea unui triunghi dreptunghic mai mic.",
+    steps: [
+      {
+        hint: "Unghiul A este drept: care latura se afla in fata lui si care sunt cele doua catete?",
+        why: "BC este in fata unghiului drept, deci este ipotenuza. AB si AC sunt catetele cunoscute. Teorema lui Pitagora leaga aceste trei laturi: patratul ipotenuzei este suma patratelor catetelor."
+      },
+      {
+        hint: "Dupa ce adunam patratele catetelor, am obtinut BC sau BC la patrat?",
+        why: "Adunarea ne da BC², nu direct lungimea BC. Ca sa aflam lungimea, extragem radacina patrata din suma obtinuta. Alegem valoarea pozitiva, fiind vorba despre un segment."
+      },
+      {
+        hint: "Putem scrie aria aceluiasi triunghi o data cu cele doua catete si o data cu baza BC si inaltimea AD?",
+        why: "AB si AC sunt perpendiculare, deci aria este AB · AC / 2. Cu baza BC, aceeasi arie este BC · AD / 2. Egalam cele doua expresii si impartim la BC, obtinand AD = AB · AC / BC."
+      },
+      {
+        hint: "Daca proiectam capetele lui AB pe BC prin perpendiculare, unde ajung A si B?",
+        why: "Proiectia unui segment pe o dreapta se obtine coborand perpendiculare din capetele lui. A ajunge in D, iar B ramane B, deci BD este proiectia catetei AB pe ipotenuza BC. Teorema catetei spune AB² = BC · BD; impartim la BC pentru a afla BD."
+      },
+      {
+        hint: "Ce segment din D cade perpendicular pe AB si in ce triunghi este el o inaltime?",
+        why: "Distanta de la D la AB este lungimea perpendicularei DE, nu lungimea unui segment inclinat. Triunghiul ADB este dreptunghic in D, deoarece AD este perpendiculara pe BC, iar BD este pe BC. Scriem aria lui cu catetele AD si BD, apoi cu ipotenuza AB si inaltimea DE, pentru a afla DE."
+      }
+    ]
+  },
+  b2: {
+    plan: "Aflam diagonala AC. Apoi calculam cele doua laturi perpendiculare ale triunghiului BEC si le folosim pentru aria lui.",
+    steps: [
+      {
+        hint: "Ce unghi drept al dreptunghiului apare in triunghiul ABC si ce latura este in fata lui?",
+        why: "Laturile AB si BC ale dreptunghiului sunt perpendiculare, deci triunghiul ABC este dreptunghic in B. Diagonala AC este ipotenuza acestui triunghi. Putem aplica teorema lui Pitagora."
+      },
+      {
+        hint: "Ce operatie ne duce de la valoarea lui AC² la lungimea diagonalei AC?",
+        why: "Mai intai ridicam la patrat lungimile AB si BC si adunam rezultatele. Suma este AC². Extragem radacina patrata pozitiva pentru a afla AC."
+      },
+      {
+        hint: "Aria triunghiului ABC se schimba daca alegem AC ca baza in loc de AB?",
+        why: "Aria ramane aceeasi, indiferent ce baza alegem. Cu cele doua catete obtinem AB · BC / 2, iar cu baza AC si inaltimea BE obtinem AC · BE / 2. Egalam aceste expresii pentru a afla BE."
+      },
+      {
+        hint: "Pe ipotenuza AC, unde ajung capetele catetei BC atunci cand coboram perpendiculare?",
+        why: "Proiectia se obtine coborand perpendiculare din capetele segmentului pe dreapta aleasa. B se proiecteaza in E, iar C este deja pe AC, deci EC este proiectia catetei BC. Teorema catetei da BC² = AC · EC, de unde aflam EC prin impartire la AC."
+      },
+      {
+        hint: "BE este perpendiculara pe AC: ce unghi formeaza atunci cu segmentul EC?",
+        why: "EC este pe AC, deci BE si EC sunt perpendiculare. Ele sunt catetele triunghiului BEC si pot fi folosite ca baza si inaltime. Aria este jumatate din produsul lor."
+      }
+    ]
+  },
+  b3: {
+    plan: "Coboram doua inaltimi ca sa obtinem un dreptunghi si doua triunghiuri dreptunghice egale. Din ele aflam inaltimea, aria si diagonala trapezului.",
+    steps: [
+      {
+        hint: "Daca din baza mare scoatem partea aflata sub baza mica, ce ramane pe cele doua margini?",
+        why: "EFCD este un dreptunghi, deci EF = CD si DE = CF. Triunghiurile dreptunghice AED si BFC au ipotenuze egale si cate o cateta egala, de aceea AE = FB. Din AB scoatem EF, iar ce ramane se imparte in aceste doua segmente egale."
+      },
+      {
+        hint: "In triunghiul AED cunoastem ipotenuza AD si cateta AE: ce patrat trebuie scazut pentru a afla DE²?",
+        why: "DE este perpendiculara pe AB, deci triunghiul AED este dreptunghic in E. Pitagora spune AD² = AE² + DE². Scadem AE² din AD² si extragem radacina patrata pozitiva pentru inaltimea DE."
+      },
+      {
+        hint: "Acum stim ambele baze si distanta dintre ele: ce trei lungimi intra in formula ariei trapezului?",
+        why: "AB si CD sunt bazele paralele, iar DE este inaltimea dintre ele. Facem media lungimilor bazelor, adica le adunam si impartim la 2. Inmultim rezultatul cu DE pentru a obtine aria."
+      },
+      {
+        hint: "Pe baza AB, ce segment trebuie scos ca sa ramana distanta de la A pana la F?",
+        why: "F se afla intre A si B, deci AB = AF + FB. Lungimea FB este deja cunoscuta din impartirea diferentei bazelor. O scadem din AB pentru a obtine AF."
+      },
+      {
+        hint: "In triunghiul AFC, cunoastem AF; ce inaltime cunoscuta are aceeasi lungime ca CF?",
+        why: "CF si DE sunt distante intre aceleasi baze paralele, deci sunt egale. Triunghiul AFC este dreptunghic in F, iar diagonala AC este ipotenuza lui. Aplicam Pitagora cu AF si CF pentru a afla AC."
+      }
+    ]
+  },
+  b4: {
+    plan: "Construim inaltimea DE si folosim unghiul de 60° pentru a o calcula. Apoi aflam aria si construim calculul diagonalei BD in triunghiul DEB.",
+    steps: [
+      {
+        hint: "Din D, ce segment masoara distanta pana la AB si unde se afla el fata de unghiul de 60°?",
+        why: "Distanta de la un punct la o dreapta se masoara pe perpendiculara, deci alegem DE perpendiculara pe AB. In triunghiul AED, DE este cateta opusa unghiului de 60°, iar AD este ipotenuza. Raportul dintre ele este sinusul unghiului."
+      },
+      {
+        hint: "Daca sin 60° = DE/AD, cu ce lungime inmultim sinusul ca sa ramana DE?",
+        why: "Inmultim ambele parti ale egalitatii cu AD, obtinand DE = AD · sin 60°. Folosim valoarea exacta sin 60° = √3/2. Pastram radicalul in rezultat, fara sa il rotunjim."
+      },
+      {
+        hint: "Care latura poate fi baza paralelogramului daca DE este inaltimea calculata?",
+        why: "DE este perpendiculara pe AB, deci este inaltimea corespunzatoare bazei AB. Aria unui paralelogram este baza inmultita cu inaltimea. Inmultim AB cu DE, nu cu latura inclinata AD."
+      },
+      {
+        hint: "In triunghiul AED, AE este langa unghiul de 60°: ce raport trigonometric o leaga de AD?",
+        why: "Cosinusul este cateta alaturata impartita la ipotenuza, deci cos 60° = AE/AD. Afla AE inmultind AD cu cos 60°. Cum E este intre A si B, partea ramasa este EB = AB - AE."
+      },
+      {
+        hint: "In triunghiul DEB, care sunt cele doua catete cunoscute si care este ipotenuza?",
+        why: "DE este perpendiculara pe AB, deci si pe EB: triunghiul DEB este dreptunghic in E. BD este ipotenuza, astfel ca BD² = DE² + EB². Extragem radacina patrata si scoatem de sub radical factorul care este patrat perfect."
+      }
+    ]
+  },
+  b5: {
+    plan: "Raza si tangenta formeaza un unghi drept, asa ca aflam PT prin Pitagora. Pentru distanta pana la OP scriem aria aceluiasi triunghi in doua moduri.",
+    steps: [
+      {
+        hint: "Ce unghi formeaza tangenta cu raza dusa la punctul in care atinge cercul?",
+        why: "Tangenta atinge cercul in T, iar raza spre acel punct este OT. Raza este perpendiculara pe tangenta in punctul de atingere. Astfel, triunghiul OTP are un unghi drept la T."
+      },
+      {
+        hint: "Care este latura din fata unghiului drept T si cum aflam cealalta cateta daca stim raza OT?",
+        why: "OP este ipotenuza, iar OT si PT sunt catetele. Din OP² = OT² + PT² scadem OT² pentru a afla PT². Lungimea PT este radacina patrata pozitiva a rezultatului."
+      },
+      {
+        hint: "Cum trebuie trasat segmentul din T pana la OP ca sa masoare distanta cea mai scurta?",
+        why: "Segmentul trebuie sa fie perpendicular pe OP. Notam cu H punctul in care perpendiculara din T intalneste OP. TH este distanta ceruta si, in acelasi timp, inaltimea din unghiul drept a triunghiului OTP."
+      },
+      {
+        hint: "Ce doua laturi cunoscute ale triunghiului OTP sunt perpendiculare si pot fi baza si inaltime?",
+        why: "OT si PT sunt catetele, deci sunt perpendiculare. Putem folosi una ca baza si cealalta ca inaltime. Aria triunghiului este OT · PT / 2."
+      },
+      {
+        hint: "Daca alegem acum OP drept baza, ce inaltime folosim pentru aceeasi arie?",
+        why: "Cu baza OP, inaltimea este TH, deci aria este si OP · TH / 2. Egalam cele doua expresii ale ariei si inmultim cu 2. Impartim apoi la OP pentru a afla TH."
+      }
+    ]
+  },
+  b6: {
+    plan: "Paralela MN formeaza un triunghi mai mic, asemenea cu ABC. Folosim acelasi raport pentru laturi, patratul lui pentru arii, apoi scadem partea de sus.",
+    steps: [
+      {
+        hint: "Ce unghi au in comun triunghiurile AMN si ABC si ce alte unghiuri sunt egale datorita paralelei MN?",
+        why: "Cele doua triunghiuri au acelasi unghi la A. Paralela MN la BC da egalitatea unghiurilor de la M si B, respectiv de la N si C. Triunghiurile sunt astfel asemenea: au aceeasi forma, dar marimi diferite."
+      },
+      {
+        hint: "AM se compara cu AB; cu ce latura a triunghiului mare trebuie comparata MN?",
+        why: "Corespondenta varfurilor este A cu A, M cu B si N cu C. De aceea AM corespunde lui AB, iar MN lui BC. Raporturile acestor laturi sunt egale; inmultim AM/AB cu BC pentru a afla MN."
+      },
+      {
+        hint: "Ce parte din lungimea AB reprezinta AM?",
+        why: "Raportul de asemanare arata cat reprezinta o latura a triunghiului mic din latura corespunzatoare a celui mare. Il aflam impartind AM la AB si simplificand fractia. Acest raport se aplica tuturor laturilor corespunzatoare."
+      },
+      {
+        hint: "Daca atat baza, cat si inaltimea se inmultesc cu acelasi raport, de cate ori apare raportul in formula ariei?",
+        why: "Notam raportul laturilor cu r: baza si inaltimea triunghiului mic sunt fiecare de r ori cele ale triunghiului mare. In formula ariei inmultim baza cu inaltimea, deci raportul apare de doua ori. Raportul ariilor este r · r = r²."
+      },
+      {
+        hint: "Ce figura ramane daca scoatem triunghiul AMN din triunghiul ABC?",
+        why: "Triunghiul mare este format din triunghiul AMN si patrulaterul BCNM. Pentru aria patrulaterului scadem aria triunghiului mic din aria celui mare. Daca triunghiul mic reprezinta fractia r² din aria totala, partea ramasa reprezinta 1 - r²."
+      }
+    ]
+  },
+  b10: {
+    plan: "Aflam AM in triunghiul dreptunghic ABM. Apoi calculam aria triunghiului AMD cu o baza usoara si o folosim pentru a afla distanta pana la AM.",
+    steps: [
+      {
+        hint: "M este la mijlocul lui BC: cat reprezinta BM din latura patratului si ce unghi formeaza cu AB?",
+        why: "Mijlocul imparte un segment in doua parti egale, deci BM = BC/2. AB este perpendiculara pe BC, asa ca este perpendiculara si pe BM. Triunghiul ABM este dreptunghic in B."
+      },
+      {
+        hint: "In triunghiul ABM, ce latura este in fata unghiului drept si ce patrate trebuie adunate?",
+        why: "AM este ipotenuza, deci AM² = AB² + BM². Dupa adunare extragem radacina patrata pozitiva. Scoatem de sub radical factorul care este patrat perfect pentru a obtine forma exacta."
+      },
+      {
+        hint: "M este pe latura BC, paralela cu AD: ce latura a patratului masoara distanta dintre aceste doua drepte?",
+        why: "Toate punctele de pe BC sunt la aceeasi distanta de AD, pentru ca dreptele sunt paralele. AB este perpendiculara pe ambele, deci aceasta distanta este chiar AB. Alegem AD ca baza a triunghiului AMD si folosim AB drept inaltime."
+      },
+      {
+        hint: "Daca schimbam baza triunghiului AMD din AD in AM, ce perpendiculara trebuie dusa din varful opus D?",
+        why: "Coboram DH perpendiculara pe AM, cu H pe aceasta dreapta. DH este inaltimea corespunzatoare bazei AM si este exact distanta ceruta. Aria aceluiasi triunghi se poate scrie acum AM · DH / 2."
+      },
+      {
+        hint: "Aria este deja cunoscuta: cu ce inmultim si apoi la ce impartim pentru a izola DH?",
+        why: "Din Aria = AM · DH / 2 obtinem DH = 2 · Aria / AM. Inlocuim aria si lungimea AM deja calculate. Pentru a scoate radicalul din numitor, inmultim numaratorul si numitorul cu acelasi radical."
+      }
+    ]
+  },
+  b12: {
+    plan: "Diagonalele rombului ne dau un triunghi dreptunghic pentru latura. Calculam apoi aria din diagonale si o impartim la latura pentru a afla inaltimea.",
+    steps: [
+      {
+        hint: "Cum impart diagonalele rombului una pe cealalta si ce unghi formeaza in O?",
+        why: "Diagonalele unui romb se injumatatesc si sunt perpendiculare. De aceea AO este jumatate din AC, iar BO este jumatate din BD. Triunghiul AOB este dreptunghic in O."
+      },
+      {
+        hint: "Latura AB este cateta sau ipotenuza in triunghiul AOB?",
+        why: "AB este in fata unghiului drept O, deci este ipotenuza. Adunam AO² si BO² pentru a obtine AB². Extragem radacina patrata pozitiva pentru lungimea laturii."
+      },
+      {
+        hint: "Ce patru triunghiuri dreptunghice obtinem cand desenam ambele diagonale ale rombului?",
+        why: "Diagonalele impart rombul in patru triunghiuri dreptunghice cu catetele AC/2 si BD/2. Calculam aria unuia si o inmultim cu 4. Obtinem formula Aria = AC · BD / 2."
+      },
+      {
+        hint: "AB si CD sunt paralele: ce inaltime apare daca luam AB drept baza a rombului?",
+        why: "Distanta dintre doua drepte paralele se masoara pe o perpendiculara intre ele. Pentru AB si CD, aceasta distanta este inaltimea rombului corespunzatoare bazei AB. Aceeasi arie se scrie deci AB · h."
+      },
+      {
+        hint: "Daca stim produsul AB · h si stim AB, cum aflam factorul h?",
+        why: "Aria calculata din diagonale este egala cu AB · h. Impartim aria la lungimea AB pentru a afla h. Rezultatul este distanta dintre dreptele AB si CD."
+      }
+    ]
+  },
+  b7: {
+    plan: "Recunoastem un triunghi echilateral format din diagonale de fete. Pentru distanta pana la plan alegem o sectiune in care putem construi si calcula perpendiculara BH.",
+    steps: [
+      {
+        hint: "Pe ce fete ale cubului se afla AB', B'C si AC? Sunt aceste fete patrate de aceeasi marime?",
+        why: "Fiecare dintre segmentele AB', B'C si AC este diagonala unei fete patrate a cubului. Toate fetele au aceeasi latura, deci toate aceste diagonale au aceeasi lungime. Triunghiul AB'C are astfel trei laturi egale si este echilateral."
+      },
+      {
+        hint: "In formula ariei triunghiului echilateral, folosim muchia cubului sau lungimea diagonalei unei fete?",
+        why: "Latura triunghiului AB'C este diagonala fetei, nu muchia cubului. Folosim aceasta lungime in formula Aria = latura² · √3 / 4. La ridicarea la patrat, factorul √2 devine 2."
+      },
+      {
+        hint: "O este mijlocul lui AC: ce drepte din baza si din triunghiul echilateral sunt perpendiculare pe AC?",
+        why: "BO si B'O se intalnesc in O si sunt perpendiculare pe AC: BO prin diagonalele patratului, B'O ca inaltime a triunghiului echilateral. AC este astfel perpendiculara pe planul (BB'O), in care alegem BH perpendiculara pe B'O. In planul (AB'C), paralela la AC dusa prin H si dreapta B'O se intalnesc in H; BH este perpendiculara pe ambele, deci pe acest plan."
+      },
+      {
+        hint: "In triunghiul B'BO, ce rol au muchia BB', jumatatea diagonalei BO si inaltimea B'O a triunghiului echilateral?",
+        why: "BB' este perpendiculara pe baza, iar BO este in baza, deci triunghiul B'BO este dreptunghic in B. O este centrul patratului, asa ca BO este jumatate din diagonala BD. In triunghiul echilateral AB'C, B'O este inaltimea, obtinuta inmultind latura cu √3/2."
+      },
+      {
+        hint: "Putem scrie aria triunghiului B'BO cu cele doua catete si apoi cu ipotenuza B'O si inaltimea BH?",
+        why: "Aria triunghiului B'BO este BB' · BO / 2, dar si B'O · BH / 2. Egalam expresiile si impartim la B'O pentru a afla BH. Pentru ca BH este perpendiculara pe planul (AB'C), lungimea ei este distanta ceruta."
+      }
+    ]
+  },
+  b8: {
+    plan: "Lucram in triunghiul VOM pentru a afla VM, inaltimea fetei laterale numita apotema. Demonstram apoi ca perpendiculara din O pe VM este si perpendiculara pe fata piramidei, deci ea masoara distanta cautata.",
+    steps: [
+      {
+        hint: "O este centrul patratului, iar M este mijlocul laturii BC: cat este OM si ce unghi formeaza cu VO?",
+        why: "Apotema este inaltimea unei fete laterale: aici segmentul VM, dus din V la mijlocul M al lui BC. O este centrul bazei patrate, deci OM este jumatate din latura bazei. VO este perpendiculara pe baza, deci si pe OM; triunghiul VOM este dreptunghic in O."
+      },
+      {
+        hint: "VM este in fata unghiului drept O: ce doua patrate trebuie adunate pentru a o afla?",
+        why: "VO si OM sunt catetele triunghiului VOM, iar VM este ipotenuza. Aplicam Pitagora: VM² = VO² + OM². Extragem radacina patrata pozitiva si obtinem lungimea apotemei."
+      },
+      {
+        hint: "In planul VOM, ce doua drepte care trec prin M formeaza fiecare un unghi drept cu BC?",
+        why: "OM este perpendiculara pe BC, fiind segmentul din centrul patratului la mijlocul unei laturi. Prin M ducem in (VOM) o paralela la VO; ea este perpendiculara pe baza, deci si pe BC. Aceste doua drepte se intalnesc in M, adica sunt concurente, iar BC este perpendiculara pe ambele, deci pe planul (VOM)."
+      },
+      {
+        hint: "Dupa ce alegem OP perpendiculara pe VM, ce alta directie din fata VBC este perpendiculara pe OP?",
+        why: "Alegem P pe VM astfel incat OP sa formeze un unghi drept cu VM. OP ramane in (VOM), deci este perpendiculara si pe paralela la BC dusa prin P in fata (VBC). Aceasta paralela si VM se intalnesc in P, asa ca OP este perpendiculara pe fata; lungimea lui OP este distanta ceruta."
+      },
+      {
+        hint: "In triunghiul VOM, care sunt catetele si care este inaltimea dusa pe ipotenuza?",
+        why: "VO si OM sunt catetele, iar OP este inaltimea dusa pe ipotenuza VM. Aria se scrie atat VO · OM / 2, cat si VM · OP / 2. Egalam expresiile si impartim la VM pentru a afla OP."
+      }
+    ]
+  },
+  b9: {
+    plan: "Aflam diagonala bazei si o comparam cu inaltimea prismei. Triunghiul A'AC ne da apoi atat unghiul cu baza, cat si distanta de la A la A'C.",
+    steps: [
+      {
+        hint: "Ce doua laturi egale ale patratului formeaza triunghiul dreptunghic cu diagonala AC?",
+        why: "AB si BC sunt laturi consecutive ale patratului, deci sunt egale si perpendiculare. Ele sunt catetele triunghiului ABC. Diagonala AC este ipotenuza."
+      },
+      {
+        hint: "Daca cele doua catete au aceeasi lungime, de cate ori apare patratul acestei lungimi in AC²?",
+        why: "Pitagora da AC² = AB² + BC². Cum AB = BC, suma este de doua ori patratul laturii. Extragem radacina: diagonala patratului este latura inmultita cu √2."
+      },
+      {
+        hint: "Daca coboram perpendiculara din A' pe baza, in ce punct ajungem? Dar punctul C trebuie deplasat?",
+        why: "Proiectia unui punct pe un plan este piciorul perpendicularei coborate din punct pe plan. A' se proiecteaza in A, iar C este deja in plan, deci proiectia lui A'C este AC. Unghiul unei drepte cu un plan se masoara intre dreapta si proiectia ei: aici unghiul A'CA."
+      },
+      {
+        hint: "Daca AA' si AC sunt egale si perpendiculare, cum se impart cele 90° ramase intre celelalte doua unghiuri?",
+        why: "Triunghiul A'AC este dreptunghic in A si are catetele egale. Celelalte doua unghiuri sunt egale, iar suma lor este 90°. Fiecare masoara 45°, inclusiv unghiul dintre A'C si baza."
+      },
+      {
+        hint: "In triunghiul dreptunghic isoscel A'AC, unde ajunge inaltimea din A pe ipotenuza A'C?",
+        why: "Perpendiculara din A pe A'C da distanta ceruta. In acest triunghi, inaltimea este si mediana; mediana dusa din unghiul drept are lungimea egala cu jumatatea ipotenuzei. Calculam mai intai A'C si apoi luam jumatate din lungimea ei."
+      }
+    ]
+  },
+  ap1: {
+    plan: "Verificam numarul propus prin restul impartirii. Pentru numarul necunoscut, adaugam un pix ca sa transformam ambele conditii in impartiri fara rest.",
+    steps: [
+      {
+        hint: "Cate grupuri complete de 5 poti face din 26 si cate pixuri raman dupa aceea?",
+        why: "La o impartire cu rest, totalul este impartitorul inmultit cu catul, plus restul. Cautam cel mai mare multiplu de 5 care nu depaseste 26. Diferenta pana la 26 este restul."
+      },
+      {
+        hint: "Restul pe care l-am obtinut este acelasi cu restul cerut in enunt?",
+        why: "Un numar posibil trebuie sa respecte ambele conditii din enunt. Pentru 26, prima conditie nu este respectata. O singura conditie incalcata este suficienta ca sa respingem acest numar."
+      },
+      {
+        hint: "Daca fiecare copil primeste acelasi numar de pixuri, cum adunam pixurile impartite si cele ramase?",
+        why: "Notam totalul necunoscut cu x. La prima impartire, 5 copii primesc cate a pixuri si mai raman 4; la a doua, 6 copii primesc cate b si mai raman 5. Cele doua expresii reprezinta acelasi total x."
+      },
+      {
+        hint: "Cate pixuri lipsesc pentru ca resturile 4 si 5 sa completeze inca un grup de 5, respectiv de 6?",
+        why: "Lipseste un singur pix in ambele cazuri. De aceea x + 1 se imparte fara rest si la 5, si la 6: este un multiplu comun. Cum cel mai mic multiplu comun este 30, x + 1 trebuie sa fie multiplu de 30."
+      },
+      {
+        hint: "Daca x este intre limitele din enunt, intre ce limite este x + 1 si ce multiplu de 30 gasim acolo?",
+        why: "Adaugam 1 ambelor limite pentru a cauta valoarea lui x + 1, nu direct pe x. In acel interval exista un singur multiplu de 30. Dupa ce il gasim, scadem pixul adaugat si obtinem numarul initial."
+      }
+    ]
+  },
+  ap3: {
+    plan: "Calculam valorile functiei cerute si punctele de pe axe. Apoi folosim faptul ca C este pe aceeasi dreapta pentru a afla inaltimea triunghiului AOC.",
+    steps: [
+      {
+        hint: "In scrierea f(0), ce numar trebuie pus in locul fiecarui x din formula functiei?",
+        why: "f(0) inseamna valoarea functiei atunci cand x este 0. Inlocuim x cu 0 in expresia 2 - x. Apoi efectuam scaderea."
+      },
+      {
+        hint: "Ce obtinem daca punem acum 2 in locul lui x si adunam cu valoarea gasita anterior?",
+        why: "Calculam separat f(2), inlocuind x cu 2. Abia dupa ce avem ambele valori, le adunam. Suma ceruta este f(0) + f(2), nu f(0 + 2)."
+      },
+      {
+        hint: "Ce coordonata este 0 pe axa Ox si ce coordonata este 0 pe axa Oy?",
+        why: "Pe Ox, coordonata y este 0, deci rezolvam f(x) = 0 pentru a afla A. Pe Oy, coordonata x este 0, deci folosim f(0) pentru a afla B. Scriem fiecare punct in ordinea (x, y)."
+      },
+      {
+        hint: "Daca C este pe grafic, valoarea functiei in prima lui coordonata trebuie sa fie egala cu care coordonata?",
+        why: "Puncte coliniare inseamna puncte aflate pe aceeasi dreapta. A si B sunt pe grafic, deci si C este pe el: a doua coordonata trebuie sa fie f calculata in prima, adica f(2a) = 3 - a. Rezolvam ecuatia pentru a, apoi inlocuim valoarea lui a in ambele coordonate ale lui C."
+      },
+      {
+        hint: "Cele doua triunghiuri au aceeasi baza OA: ce putem compara ca sa stim raportul ariilor?",
+        why: "Cand baza este aceeasi, raportul ariilor este raportul inaltimilor. OA se afla pe Ox, deci inaltimile sunt distantele lui B si C pana la Ox, adica valorile absolute ale coordonatelor lor y. Inaltimea din C este dubla fata de cea din B, astfel ca si aria AOC este dubla."
+      }
+    ]
+  },
+  ab1: {
+    plan: "Verificam mai intai numarul propus printr-o impartire. Apoi adaugam un obiect, cautam un multiplu comun in intervalul potrivit si revenim la numarul initial.",
+    steps: [
+      {
+        hint: "Daca imparti numarul propus dupa a doua regula din enunt, cate obiecte raman?",
+        why: "La o impartire cu rest, totalul este impartitorul inmultit cu catul, plus restul. Facem cat mai multe grupe complete, fara sa depasim numarul propus. Obiectele ramase dau restul pe care trebuie sa il verificam."
+      },
+      {
+        hint: "Restul obtinut se potriveste cu restul cerut de a doua regula?",
+        why: "Numarul propus trebuie sa respecte ambele reguli, nu doar una dintre ele. Restul calculat este diferit de cel cerut, deci acest numar nu poate fi raspunsul. Nu mai este nevoie de o alta contradictie pentru a-l respinge."
+      },
+      {
+        hint: "Cum scrii totalul daca aduni obiectele din toate grupele complete si obiectele ramase?",
+        why: "Notam cu x numarul necunoscut de obiecte. Pentru fiecare regula scriem total = numar de grupe · obiecte in fiecare grupa + rest. Cele doua impartiri dau doua expresii ale aceluiasi x."
+      },
+      {
+        hint: "Fiecare rest este cu 1 mai mic decat impartitorul: ce se intampla daca adaugam un obiect?",
+        why: "Obiectul adaugat completeaza inca o grupa, la oricare dintre cele doua impartiri. Astfel, x + 1 se imparte fara rest la ambii impartitori si este un multiplu comun al lor. Il cautam printre multiplii celui mai mic multiplu comun."
+      },
+      {
+        hint: "Cautam x + 1: cum se schimba limitele intervalului pentru x si ce facem dupa ce gasim multiplul?",
+        why: "Adaugam 1 limitelor din enunt si cautam multiplul comun intre noile limite. In intervalul acestei probleme exista un singur astfel de multiplu. El este x + 1, deci scadem 1 pentru a afla x."
+      }
+    ]
+  },
+  ab2: {
+    plan: "Verificam ipoteza ca cele doua grupuri sunt egale. Apoi folosim numarul total de persoane si suma incasata pentru a afla cati adulti au fost.",
+    steps: [
+      {
+        hint: "Daca adultii si copiii ar fi la fel de multi, ce parte din numarul total ar reprezenta fiecare grup?",
+        why: "Doua grupuri egale impart totalul in doua jumatati. Inmultim numarul presupus de adulti cu pretul biletului lor si facem la fel pentru copii. Adunam cele doua sume pentru a vedea incasarea care ar rezulta."
+      },
+      {
+        hint: "Suma obtinuta din aceasta presupunere este aceeasi cu suma incasata in realitate?",
+        why: "Daca presupunerea ar fi adevarata, ar trebui sa obtinem exact suma din enunt. Cele doua sume sunt diferite. Prin urmare, numarul adultilor nu poate fi egal cu numarul copiilor."
+      },
+      {
+        hint: "Ce numaram in prima conditie, persoane sau bani, si ce numaram in a doua?",
+        why: "Notam cu x numarul adultilor si cu y numarul copiilor. Ecuatia x + y descrie numarul total de persoane. A doua ecuatie inmulteste fiecare numar de persoane cu pretul biletului potrivit si aduna incasarile."
+      },
+      {
+        hint: "Daca din numarul total de persoane scadem adultii x, ce categorie de persoane ramane?",
+        why: "Raman copiii, deci y este totalul persoanelor minus x. Inlocuim aceasta expresie in ecuatia banilor, ca sa avem o singura necunoscuta. Desfacem paranteza si adunam termenii cu x, iar numerele cunoscute le trecem in celalalt membru."
+      },
+      {
+        hint: "Daca un numar cunoscut inmultit cu x este egal cu o suma cunoscuta, prin ce operatie aflam x?",
+        why: "Impartim ambii membri la numarul care il inmulteste pe x. Apoi aflam copiii scazand adultii din total. Verificam atat numarul persoanelor, cat si suma obtinuta din cele doua tipuri de bilete."
+      }
+    ]
+  },
+  ab3: {
+    plan: "Urmarim separat ce ramane dupa fiecare zi. Scriem apoi partea ramasa ca fractie din suma initiala si folosim suma finala cunoscuta.",
+    steps: [
+      {
+        hint: "In a doua zi, fractia cheltuita se aplica sumei de la inceput sau banilor ramasi dupa prima zi?",
+        why: "Pornim de la suma propusa si scadem cheltuiala primei zile. Pentru a doua zi folosim banii ramasi atunci, nu suma initiala. Scadem si a doua cheltuiala ca sa aflam restul care ar rezulta din presupunere."
+      },
+      {
+        hint: "Banii care ar ramane din suma propusa sunt egali cu restul anuntat in problema?",
+        why: "O suma initiala corecta trebuie sa conduca la restul exact din enunt. Calculul facut pentru suma propusa da alt rest. De aceea respingem acea valoare initiala."
+      },
+      {
+        hint: "Daca dintr-un intreg cheltuim fractia indicata pentru prima zi, ce fractie pastram?",
+        why: "Notam suma initiala cu x. Din intregul x scadem fractia cheltuita in prima zi. Pentru fractia ramasa, scriem intregul cu acelasi numitor si scadem numaratorii."
+      },
+      {
+        hint: "In a doua zi pastram o parte din ce ramasese deja: cum calculam o fractie dintr-o alta fractie?",
+        why: "Mai intai aflam fractia pastrata in a doua zi: 1 minus fractia cheltuita. Aceasta se aplica doar restului de dupa prima zi. O fractie dintr-o fractie se calculeaza inmultind fractiile, deci inmultim cele doua parti pastrate."
+      },
+      {
+        hint: "Stim ce fractie din x a ramas si stim cati lei inseamna ea: cum refacem intregul x?",
+        why: "Egalam fractia din x cu suma ramasa, data in enunt. Pentru a afla x, impartim suma ramasa la acea fractie. Impartirea la o fractie inseamna inmultirea cu inversa ei."
+      }
+    ]
+  },
+  ab8: {
+    plan: "Calculam mai intai scumpirea si noul pret. Reducerea se aplica acestui pret nou, iar la final comparam pretul obtinut cu cel initial.",
+    steps: [
+      {
+        hint: "La prima modificare, din ce pret trebuie calculat procentul de scumpire?",
+        why: "Procentul se aplica pretului initial. Pentru un procent dintr-un numar, inmultim numarul cu procentul si impartim la 100. Rezultatul este valoarea scumpirii in lei, nu pretul final."
+      },
+      {
+        hint: "O scumpire se adauga la pret sau se scade din el?",
+        why: "Scumpirea reprezinta bani in plus fata de pretul initial. Adunam valoarea calculata la pretul de la inceput. Obtinem pretul la care se va aplica ulterior reducerea."
+      },
+      {
+        hint: "Cand magazinul anunta reducerea, care este pretul afisat in acel moment?",
+        why: "Reducerea se calculeaza din pretul deja marit. Chiar daca procentul este acelasi ca la scumpire, el se aplica acum unui numar mai mare. De aceea valoarea reducerii in lei este mai mare decat valoarea scumpirii."
+      },
+      {
+        hint: "Ce suma trebuie scazuta din pretul marit pentru a obtine pretul platit la final?",
+        why: "Din pretul dupa scumpire scadem reducerea calculata din acel pret. Nu scadem reducerea din pretul initial. Rezultatul este pretul dupa ambele modificari."
+      },
+      {
+        hint: "Care dintre pretul initial si cel final este mai mare si cum masuram diferenta dintre ele?",
+        why: "Comparam pretul final cu pretul de la inceput. Pretul final este mai mic deoarece reducerea in lei a depasit scumpirea in lei. Diferenta ceruta se obtine scazand pretul final din pretul initial."
+      }
+    ]
+  },
+  ab4: {
+    plan: "Desfacem cele doua patrate si simplificam expresia E(x). In ecuatia de la b), folosim forma simpla si recunoastem un patrat egal cu zero.",
+    steps: [
+      {
+        hint: "La patratul unei sume sau diferente, care este termenul din mijloc pe care nu trebuie sa il omitem?",
+        why: "Folosim patratul primului termen, plus sau minus dublul produsului, apoi patratul celui de-al doilea termen. Primul termen este 2x, deci patratul lui este 4x². Termenul din mijloc are semnul plus pentru suma si minus pentru diferenta."
+      },
+      {
+        hint: "Cand scadem a doua paranteza intreaga, ce se intampla cu fiecare semn din ea?",
+        why: "Minusul din fata celei de-a doua paranteze schimba semnul fiecarui termen din ea. Termenii cu x² se anuleaza, iar termenii fara x se anuleaza si ei. Termenii ramasi cu x se aduna."
+      },
+      {
+        hint: "Putem inlocui E(x) in ecuatie cu forma simpla gasita la a)? Cum obtinem apoi zero intr-un membru?",
+        why: "Forma simplificata a lui E(x) are aceeasi valoare pentru orice x, deci o putem substitui in ecuatie. Scadem termenul cu x din ambii membri. Astfel obtinem o expresie de gradul al doilea egala cu zero."
+      },
+      {
+        hint: "Numarul de la final este un patrat perfect: dublul radacinii lui apare in coeficientul lui x?",
+        why: "Numarul de la final este patratul unui numar pozitiv. Dublul acelui numar apare langa x, cu semnul minus. Acestea sunt cele trei componente ale formulei (x - numar)²."
+      },
+      {
+        hint: "Ce valoare poate avea un numar daca patratul lui este zero?",
+        why: "Singurul numar al carui patrat este zero este chiar zero. Deci expresia din paranteza trebuie sa fie zero. Rezolvam ecuatia simpla ramasa si obtinem x."
+      }
+    ]
+  },
+  ab5: {
+    plan: "Aducem fractiile la acelasi numitor si simplificam diferenta. Apoi inmultim cu factorul din afara parantezei si verificam ce ramane pentru un numar natural.",
+    steps: [
+      {
+        hint: "Ce factor ii lipseste fiecarui numitor ca sa obtinem acelasi numitor la ambele fractii?",
+        why: "Inmultirea numaratorului si numitorului cu acelasi factor nenul se numeste amplificare si nu schimba valoarea fractiei. Folosim ca factor numitorul celeilalte fractii, astfel ca numitorul comun este produsul sumei cu diferenta, adica o diferenta de patrate. La numarator obtinem diferenta patratelor celor doua paranteze."
+      },
+      {
+        hint: "Dupa desfacerea patratelor, ce termeni se anuleaza cand scadem intreaga a doua expresie?",
+        why: "Desfacem fiecare patrat cu formula de calcul prescurtat. Minusul dinaintea celui de-al doilea patrat schimba toate semnele dupa desfacere. Termenii cu x² si termenii constanti se anuleaza, iar termenii cu x se aduna."
+      },
+      {
+        hint: "Care parte din E(x) este exact diferenta de fractii simplificata la a)?",
+        why: "Paranteza din E(x) este expresia pe care tocmai am calculat-o la a). O inlocuim cu forma obtinuta si pastram factorul cu care se inmulteste. Cele doua forme au aceeasi valoare pentru toate valorile permise ale lui x."
+      },
+      {
+        hint: "Ce factori apar atat la numarator, cat si la numitor in produsul obtinut?",
+        why: "Simplificam factori care se inmultesc, nu termeni dintr-o suma sau diferenta. Restrictiile pentru x garanteaza ca factorul cu x² de la numitor nu este zero. Dupa simplificarea lui si a factorului numeric comun ramane x."
+      },
+      {
+        hint: "Daca E(x) este chiar x, ce obtinem cand punem un numar natural n in locul lui x?",
+        why: "Inlocuim x cu n in forma simplificata si obtinem E(n) = n. Daca n este natural, rezultatul este deci natural. Pastram exceptia din enunt, fiindca expresia initiala nu este definita la valoarea interzisa."
+      }
+    ]
+  },
+  ab6: {
+    plan: "Calculam separat valorile functiei cerute. Pentru arie, aflam unde dreapta taie axele si folosim distantele de la origine la cele doua puncte.",
+    steps: [
+      {
+        hint: "Ce numar trebuie pus in locul lui x pentru prima valoare a functiei ceruta la a)?",
+        why: "Numarul din paranteza lui f arata valoarea pe care o punem in locul lui x. Daca este negativ, il pastram intre paranteze la inmultire. Efectuam mai intai inmultirea, apoi adunarea sau scaderea din formula."
+      },
+      {
+        hint: "Dupa calculul celei de-a doua valori, adunam argumentele functiei sau rezultatele obtinute?",
+        why: "Inlocuim x cu al doilea numar si calculam separat valoarea functiei. Adunam apoi cele doua rezultate. Daca unul este negativ, adunarea lui inseamna scaderea valorii sale absolute."
+      },
+      {
+        hint: "Orice punct de pe Ox are a doua coordonata 0: ce egalitate trebuie sa verifice f(x)?",
+        why: "Pe axa Ox avem y = 0, iar pe grafic avem y = f(x). De aceea rezolvam f(x) = 0 pentru a afla prima coordonata a lui A. A doua coordonata a lui A este 0."
+      },
+      {
+        hint: "Orice punct de pe Oy are prima coordonata 0: ce valoare a functiei ne da a doua coordonata?",
+        why: "Pe axa Oy, x este 0. Inlocuim x cu 0 in functie si obtinem f(0). Punctul de intersectie este B(0, f(0))."
+      },
+      {
+        hint: "Coordonatele lui A sau B pot fi negative, dar distantele OA si OB pot fi negative?",
+        why: "Axele sunt perpendiculare, deci triunghiul AOB este dreptunghic in O. Lungimile OA si OB sunt valorile absolute ale coordonatelor nenule ale lui A si B. Aria este OA · OB / 2, folosind aceste lungimi pozitive."
+      }
+    ]
+  },
+  ab7: {
+    plan: "Verificam daca punctul P respecta regula functiei. Pentru punctul cu coordonate egale, folosim aceeasi necunoscuta pentru ambele coordonate si rezolvam ecuatia rezultata.",
+    steps: [
+      {
+        hint: "Care este prima coordonata a lui P si ce valoare obtinem daca o punem in locul lui x?",
+        why: "Prima coordonata a unui punct se numeste abscisa si este valoarea lui x. O inlocuim in formula functiei. Rezultatul ne spune ce a doua coordonata ar trebui sa aiba punctul pe grafic."
+      },
+      {
+        hint: "Rezultatul functiei este egal cu a doua coordonata scrisa in punctul P?",
+        why: "A doua coordonata se numeste ordonata si este valoarea lui y. Un punct apartine graficului exact atunci cand y = f(x). Comparatia confirma ca P respecta aceasta regula."
+      },
+      {
+        hint: "Daca cele doua coordonate sunt egale, putem folosi aceeasi litera pentru amandoua?",
+        why: "Notam valoarea comuna cu t, deci punctul cautat are forma M(t, t). Pentru a fi pe grafic, a doua coordonata trebuie sa fie functia calculata in prima. Obtinem conditia f(t) = t."
+      },
+      {
+        hint: "Dupa ce punem t in locul lui x, cum adunam toti termenii cu t intr-un singur membru?",
+        why: "Inlocuim f(t) cu expresia functiei in care am pus t in locul lui x. Scadem t din ambii membri si mutam termenul numeric in celalalt membru. Ramane o ecuatie cu un singur termen necunoscut."
+      },
+      {
+        hint: "Dupa ce aflam t, de cate ori trebuie scris acest numar in coordonatele lui M?",
+        why: "Impartim la coeficientul lui t pentru a afla valoarea comuna. Punctul cerut are ambele coordonate egale cu aceasta valoare. Il scriem M(t, t), cu numarul obtinut in ambele pozitii."
+      }
+    ]
+  }
+};
+
+
+/* Explicatii pe intelesul elevului; calculele originale raman sursa rezultatelor. */
+const LESSON_GUIDES=Object.assign({},GEO_LESSONS,ALG_LESSONS);
+const EXERCISE_GUIDES=Object.assign({},GEO_EXERCISES,ALG_EXERCISES);
+const GUIDE_TOPICS={};
+[TH,ATH,L2,L3,AL2,AL3].forEach(list=>list.forEach(t=>{
+ GUIDE_TOPICS[t.id]=t.tags?t.tags[0]:t.id;
+ const original=t.gen;t.gen=function(){const item=original.call(this);item.guideId=t.id;return item;};
+}));
+const DIRECT_GUIDES=new Map([[g1,'g1'],[g2,'g2'],[g3,'g3'],[g4,'g4'],[g5,'g5'],[g6,'g6'],[gSeg,'gSeg'],[gAng,'gAng']]);
+SLOTS.forEach(slot=>slot.forEach((make,i)=>{const id=DIRECT_GUIDES.get(make);if(id)slot[i]=function(){const item=make();item.guideId=id;return item;};}));
+const safeText=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const dateTimeRo=value=>{const d=new Date(value),two=n=>String(n).padStart(2,'0');return two(d.getDate())+'.'+two(d.getMonth()+1)+'.'+d.getFullYear()+' '+two(d.getHours())+':'+two(d.getMinutes())+':'+two(d.getSeconds());};
+const guideValue=(value,item)=>typeof value==='function'?value(item):value||'';
+const guideFor=item=>Object.assign({},LESSON_GUIDES[GUIDE_TOPICS[item.guideId]||item.guideId]||{},EXERCISE_GUIDES[item.guideId]||{});
+function smallLearningSteps(text){
+ return String(text||'').replace(/;\s+/g,';\n').replace(/([.!?])\s+(?=[A-Za-z0-9ĂÂÎȘȚăâîșțΔ∢])/g,'$1\n')
+  .replace(/,\s*(deci|iar|apoi|de unde)\s+/g,(_,word)=>'.\n'+word.charAt(0).toUpperCase()+word.slice(1)+' ')
+  .split('\n').map(s=>s.trim()).filter(Boolean);
+}
+function guideTermsHtml(guide){
+ if(!guide||!guide.terms||!guide.terms.length)return '';
+ return '<details class="learning-details"><summary>Ce inseamna cuvintele folosite?</summary><dl class="learning-terms">'+guide.terms.map(pair=>'<dt>'+safeText(pair[0])+'</dt><dd>'+safeText(pair[1])+'</dd>').join('')+'</dl></details>';
+}
+function exerciseLearningSteps(item){
+ const guide=guideFor(item),old=item.steps||[],out=[];
+ const add=(heading,text,plain)=>smallLearningSteps(text).forEach((line,i)=>out.push({heading:i?'Continuam':heading,text:plain?safeText(line):line}));
+ add('Inteleg ce am de facut',old[0]||'Citesc datele si identific exact marimea ceruta in enunt.',false);
+ add('De ce aleg aceasta metoda',guideValue(guide.why,item),true);
+ if(old[1])add('Scriu regula',old[1],false);
+ add('Inlocuiesc datele si calculez',old[2]||item.why||'',false);
+ add('Verific rezultatul',guideValue(guide.check,item),true);
+ out.push({heading:'Raspunsul',text:'<strong>'+item.options[item.ans]+'</strong>',answer:true});
+ return out;
+}
+function exerciseLearningHtml(item,limit){
+ const all=exerciseLearningSteps(item),n=limit===undefined?all.length:Math.max(0,Math.min(limit,all.length));
+ return '<ol class="learning-list">'+all.slice(0,n).map((part,i)=>'<li'+(part.answer?' class="learning-answer"':'')+'><span class="learning-number" aria-hidden="true">'+(i+1)+'</span><div><h4>'+part.heading+'</h4><p>'+part.text+'</p></div></li>').join('')+'</ol>';
+}
+function shortExerciseHtml(item){
+ const steps=item.steps||[item.why||''];
+ return '<ol class="app">'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol><p class="learning-final"><b>Raspuns:</b> '+item.options[item.ans]+'.</p>';
+}
+function exerciseFeedbackHtml(item,picked){
+ const correct=picked===item.ans,guide=guideFor(item);
+ return '<div class="learning-feedback"><p><b>'+(correct?'Corect.':'Raspunsul ales nu este corect.')+'</b>'+(correct?'':' Ai ales '+item.options[picked]+'.')+'</p>'+
+ (!correct&&guide.remember?'<p>'+safeText(guide.remember)+'</p>':'')+exerciseLearningHtml(item)+guideTermsHtml(guide)+
+ '<details class="learning-details"><summary>Rezolvarea scurta</summary>'+shortExerciseHtml(item)+'</details></div>';
+}
+function problemLearningSteps(problem){
+ const guide=PROBLEM_GUIDES[problem.key],out=[];
+ problem.steps.forEach((step,point)=>{
+  const support=guide&&guide.steps[point];
+  if(support)smallLearningSteps(support.why).forEach(text=>out.push({point:point,part:step.part,heading:'Inteleg de ce',text:safeText(text)}));
+  smallLearningSteps(step.text).forEach(text=>out.push({point:point,part:step.part,heading:'Aplic in problema',text:text}));
+ });
+ return out;
+}
+function completedProblemPoints(flat,visible){
+ let completed=0;
+ for(let point=0;point<5;point++){
+  const last=flat.reduce((answer,step,i)=>step.point===point?i:answer,-1);
+  if(last>=0&&last<visible)completed++;else break;
+ }
+ return completed;
+}
+function problemPointHelp(problem,point){
+ const guide=PROBLEM_GUIDES[problem.key];
+ if(!guide||!guide.steps[point])return '';
+ return '<details class="learning-details exam-help"><summary>De ce facem acest pas?</summary>'+smallLearningSteps(guide.steps[point].why).map(line=>'<p>'+safeText(line)+'</p>').join('')+'</details>';
+}
+
+
 /* ================= INTERFATA COMUNA (geometrie + algebra) ================= */
 const DAY=864e5,due=id=>{const s=store.t[id];return !!(s&&s.s>=3&&s.d&&Date.now()-s.d>4*DAY);};
 const thBy=id=>TH.find(t=>t.id===id)||ATH.find(t=>t.id===id),stk=id=>due(id)?2:Math.min(3,(store.t[id]||{s:0}).s);
@@ -1615,7 +3028,7 @@ function fitStudyLayout(el,kind){
  grid.append(art,content);el.appendChild(grid);
 }
 
-function topicUI(C){const st={mode:'lista',id:null,lvl:1,ex:null,picked:null,mix:false,care:null,last:null,cs:[0,0],demo:null,tpl:null,card:null},box=$(C.box),by=id=>C.TH.find(t=>t.id===id);
+function topicUI(C){const st={mode:'lista',id:null,lvl:1,ex:null,picked:null,mix:false,care:null,last:null,cs:[0,0],demo:null,demoShown:1,demoMode:'guided',tpl:null,card:null},box=$(C.box),by=id=>C.TH.find(t=>t.id===id);
  store[C.xk]=store[C.xk]||{l2:[0,0],l3:[0,0]};
  const L2by=id=>C.L2.filter(x=>x.tags.includes(id)),L3by=id=>C.L3.filter(x=>x.tags.includes(id));
  function newEx(){const lv=st.lvl;
@@ -1630,26 +3043,37 @@ function topicUI(C){const st={mode:'lista',id:null,lvl:1,ex:null,picked:null,mix
   if(m==='lista'){const dn=C.TH.filter(t=>stk(t.id)>=3).length,dd=C.TH.filter(t=>due(t.id)).length,x=store[C.xk];
    h+='<p class="note">Ai bifat <b>'+dn+' din '+C.TH.length+'</b> teme. O temă se bifează după 3 răspunsuri corecte la rând și trebuie reconfirmată după 4 zile.'+(dd?' <b>De recapitulat acum: '+dd+'.</b>':'')+'<br>Nivel 2: '+x.l2[0]+' din '+x.l2[1]+' corecte · Nivel 3: '+x.l3[0]+' din '+x.l3[1]+' corecte.</p>';
    C.G.forEach(g=>{h+='<div class="card list"><span class="cap">'+g[0]+'</span>'+g[1].map(id=>{const t=by(id);return '<button class="throw" data-th="'+id+'"><span><b>'+t.n+(due(id)?' <em class="due">de recapitulat</em>':'')+'</b><small>'+t.f+'</small></span>'+pips(id)+'</button>';}).join('')+'</div>';});}
-  if(m==='card'){const t=by(st.id),f=st.card,d=st.demo,n2=L2by(t.id).length,n3=L3by(t.id).length;item=f;
-   h+='<div class="card"><div class="qhead"><span class="cap">Temă</span>'+pips(t.id)+'</div><h3>'+t.n+'</h3>'+(f.fig||f)+'<div class="formula">'+t.f+'</div><p>'+t.s+'</p><div class="tip"><b>O recunoști când</b>'+t.w+'</div><div class="tip trap"><b>Capcană</b>'+t.c+'</div><div class="why"><b>Exemplu rezolvat.</b> '+d.q+' <b>Răspuns: '+d.options[d.ans]+'.</b>'+stepsHtml(d.steps,C.lab)+'</div><div class="row"><button class="btn" data-demo="1">Alt exemplu</button></div><span class="cap">Exersează</span><div class="row"><button class="btn primary" data-ex="1">Nivel 1 · direct</button>'+(n2?'<button class="btn" data-ex="2">Nivel 2 · doi pași</button>':'')+(n3?'<button class="btn" data-ex="3">Nivel 3 · tip examen</button>':'')+'</div><div class="row"><button class="btn" data-go="lista">Toate temele</button></div></div>';}
+  if(m==='card'){
+   const t=by(st.id),f=st.card,d=st.demo,guide=LESSON_GUIDES[t.id],n2=L2by(t.id).length,n3=L3by(t.id).length,learning=exerciseLearningSteps(d);item=f;
+   h+='<div class="card"><div class="qhead"><span class="cap">Tema explicata</span>'+pips(t.id)+'</div><h3>'+t.n+'</h3>'+(f.fig||f)+'<p class="lesson-plain">'+safeText(guide?guide.plain:t.s)+'</p><div class="formula">'+t.f+'</div><div class="tip"><b>Cand folosesc aceasta idee?</b>'+safeText(guide?guide.use:t.w)+'</div><div class="tip trap"><b>La ce sa fiu atent?</b>'+safeText(guide?guide.remember:t.c)+'</div>'+guideTermsHtml(guide)+'<details class="learning-details"><summary>Enuntul matematic</summary><p>'+t.s+'</p><p>'+t.c+'</p></details>';
+   h+='<div class="learning-example"><h4>Un exemplu explicat</h4><p class="q">'+d.q+'</p>'+(d.fig?'<details class="learning-details"><summary>Vezi figura acestui exemplu</summary>'+d.fig+'</details>':'')+'<div class="learning-switch" role="group" aria-label="Felul explicatiei exemplului"><button class="chip'+(st.demoMode==='guided'?' on':'')+'" data-demo-mode="guided" aria-pressed="'+(st.demoMode==='guided')+'">Pas cu pas</button><button class="chip'+(st.demoMode==='short'?' on':'')+'" data-demo-mode="short" aria-pressed="'+(st.demoMode==='short')+'">Rezolvare scurta</button></div>';
+   if(st.demoMode==='guided'){
+    h+=exerciseLearningHtml(d,st.demoShown)+'<p class="note">Pasul '+Math.min(st.demoShown,learning.length)+' din '+learning.length+'. Incearca sa continui pe hartie inainte de pasul urmator.</p>';
+    if(st.demoShown<learning.length)h+='<div class="row"><button class="btn primary" data-demo-next="1">Explica pasul urmator</button><button class="btn" data-demo-all="1">Vezi toata explicatia</button></div>';
+   }else h+=shortExerciseHtml(d);
+   h+='<div class="row"><button class="btn" data-demo="1">Alt exemplu</button></div></div><span class="cap">Acum incearca singur</span><div class="row"><button class="btn primary" data-ex="1">Nivel 1 · direct</button>'+(n2?'<button class="btn" data-ex="2">Nivel 2 · doi pasi</button>':'')+(n3?'<button class="btn" data-ex="3">Nivel 3 · tip examen</button>':'')+'</div><div class="row"><button class="btn" data-go="lista">Toate temele</button></div></div>';
+  }
   if(m==='ex'){const t=by(st.id),e=st.ex,hide=st.mix&&!done;item=e;
    if(st.mix)h+='<div class="chips">'+[1,2,3].map(l=>'<button class="chip'+(l===st.lvl?' on':'')+'" data-lv="'+l+'">Nivel '+l+'</button>').join('')+'</div>';
    h+='<div class="card"><div class="qhead"><span class="cap">'+(hide?'Amestecat':t.n)+' · nivel '+st.lvl+'</span>'+(hide||st.lvl>1&&st.mix?'':pips(t.id))+'</div>'+e.fig+'<p class="q">'+e.q+'</p>'+optBtns(e.options,e.ans,false,st.picked);
-   if(done){h+='<div class="why"><b>'+(st.picked===e.ans?'Corect.':'Greșit.')+'</b> Așa se rezolvă:'+stepsHtml(e.steps,C.lab)+'</div>';
+   if(done){h+=exerciseFeedbackHtml(e,st.picked);
     if(st.tpl)h+='<span class="cap">Teme folosite</span><div class="row">'+st.tpl.tags.map(id=>'<button class="chip" data-th="'+id+'">'+by(id).n+'</button>').join('')+'</div>';
     h+='<div class="row"><button class="btn primary" data-ex="'+st.lvl+'">Alt exercițiu</button>'+(st.tpl?'':'<button class="btn" data-th="'+t.id+'">Recitește tema</button>')+'</div>';}
    h+='</div>';}
   if(m==='care'){const c=st.care,ai=c.names.indexOf(c.it.a);
    h+='<div class="card"><div class="qhead"><span class="cap">'+C.careCap+'</span><span class="pts">'+st.cs[0]+' din '+st.cs[1]+'</span></div><p class="q">'+c.it.t+'</p>'+optBtns(c.names.map(id=>by(id).n),ai,true,st.picked);
-   if(done)h+='<div class="why"><b>'+(st.picked===ai?'Corect.':'Greșit.')+'</b> '+c.it.w+'</div><div class="row"><button class="btn primary" data-go="care">Altă situație</button><button class="btn" data-th="'+c.it.a+'">Vezi tema</button></div>';
+   if(done){const guide=LESSON_GUIDES[c.it.a];h+='<div class="why"><b>'+(st.picked===ai?'Corect.':'Mai verifica ideea.')+'</b><p>'+c.it.w+'</p>'+(guide?'<p>'+safeText(guide.plain)+'</p>':'')+'</div>'+guideTermsHtml(guide)+'<div class="row"><button class="btn primary" data-go="care">Alta situatie</button><button class="btn" data-th="'+c.it.a+'">Vezi tema explicata</button></div>';}
    h+='</div>';}
-  box.innerHTML=h;box.dataset.mode=m;fitStudyLayout($('.card:not(.list)',box),m==='card'?'lesson':'exercise');mount3(box,item);}
+  box.innerHTML=h;box.dataset.mode=m;fitStudyLayout($('.card:not(.list)',box),m==='card'?'lesson':'exercise');mount3(box,item);if(m==='card'){const example=$('.learning-example',box);if(example)mountItem(example,st.demo);}}
  box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;let nav=true;const d=b.dataset;
   if(d.go){if(d.go==='lista'){st.mode='lista';st.mix=false;}if(d.go==='mix'){st.mode='ex';st.mix=true;newEx();}if(d.go==='care'){st.mode='care';newCare();}}
   else if(d.lv){st.lvl=+d.lv;newEx();}
-  else if(d.demo){st.demo=by(st.id).gen();nav=false;}
+  else if(d.demoNext){st.demoShown=Math.min(st.demoShown+1,exerciseLearningSteps(st.demo).length);nav=false;}
+  else if(d.demoAll){st.demoShown=exerciseLearningSteps(st.demo).length;nav=false;}
+  else if(d.demoMode){st.demoMode=d.demoMode==='short'?'short':'guided';nav=false;}
+  else if(d.demo){st.demo=by(st.id).gen();st.demoShown=1;nav=false;}
   else if(d.ex){st.lvl=+d.ex;st.mode='ex';newEx();}
-  else if(d.th){const t=by(d.th);st.mode='card';st.mix=false;st.id=d.th;st.lvl=1;st.picked=null;st.tpl=null;st.card=t.fig();st.demo=t.gen();}
+  else if(d.th){const t=by(d.th);st.mode='card';st.mix=false;st.id=d.th;st.lvl=1;st.picked=null;st.tpl=null;st.card=t.fig();st.demo=t.gen();st.demoShown=1;st.demoMode='guided';}
   else if(d.k!==undefined&&st.picked===null){nav=false;const k=+d.k;st.picked=k;
    if(st.mode==='ex'){const ok=k===st.ex.ans,lv=st.lvl;if(lv>1){const x=store[C.xk]['l'+lv];x[1]++;if(ok)x[0]++;}
     if(lv===1||!st.mix){const id=st.id,s=store.t[id]||(store.t[id]={s:0,ok:0,n:0});if(due(id))s.s=2;s.n++;if(ok){s.ok++;s.s++;if(s.s>=3)s.d=Date.now();}else s.s=0;}save();}
@@ -1665,7 +3089,7 @@ function quizUI(C){const el=$(C.box);let q=null;
    el.innerHTML='<span class="cap">Rezultatul setului</span><h3>Ai obținut '+okn*5+' din 30 de puncte</h3><ul class="res">'+q.res.map((r,i)=>'<li><span>'+C.sub+'.'+(i+1)+' · '+C.types[i]+'</span><span class="'+(r?'y':'n')+'">'+(r?'corect · 5p':'greșit · 0p')+'</span></li>').join('')+'</ul>'+(bad.length?'<p class="note">De reluat: '+bad.join(', ').toLowerCase()+'. Caută temele în lista de teme.</p>':'<p class="note">Toate corecte. Treci la problemele de la Subiectul al III-lea sau la simulare.</p>')+'<div class="row"><button class="btn primary" data-q="new">Set nou de 6 itemi</button></div>';return;}
   const it=q.items[q.i],done=q.picked!==null;
   let h='<div class="qhead"><span class="cap">Itemul '+(q.i+1)+' din 6 · '+C.types[it.t]+'</span><span class="pts">5p</span></div><div class="qdots">'+[0,1,2,3,4,5].map(k=>'<i class="'+(k<q.res.length?(q.res[k]?'ok':'no'):k===q.i?'cur':'')+'"></i>').join('')+'</div>'+it.fig+'<p class="q">'+it.q+'</p>'+optBtns(it.options,it.ans,false,q.picked);
-  if(done)h+='<div class="why"><b>'+(q.picked===it.ans?'Corect, 5 puncte.':'Greșit, 0 puncte. La grilă nu există punctaj parțial.')+'</b> '+it.why+'</div><div class="row"><button class="btn primary" data-q="next">'+(q.i<5?'Următorul item':'Vezi rezultatul')+'</button></div>';
+  if(done)h+='<p class="note">'+(q.picked===it.ans?'Ai obtinut 5 puncte.':'Ai obtinut 0 puncte la acest item. Urmareste explicatia si incearca din nou intr-un set nou.')+'</p>'+exerciseFeedbackHtml(it,q.picked)+'<div class="row"><button class="btn primary" data-q="next">'+(q.i<5?'Urmatorul item':'Vezi rezultatul')+'</button></div>';
   el.innerHTML=h;fitStudyLayout(el,'quiz');mountItem(el,it);}
  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.q==='new'){fresh();return;}
@@ -1678,26 +3102,52 @@ const KN={ar:'Aritmetică',ex:'Calcul algebric',fn:'Funcții'};
 function mkProbOf(fixed,bank,kind,i){if(kind==='m'){const p=fixed[i];return{key:p.id,kind:kind,i:i,title:p.title+' · din modelul 2027',st:p.st,parts:p.parts,steps:p.steps,figAt:s=>p.is3d?F3:p.fig(s),scAt:p.is3d?p.scene:null};}
  const t=bank[i],o=t.make();return{key:t.id,kind:kind,i:i,title:(t.k?KN[t.k]:t.sp?'Geometrie în spațiu':'Geometrie plană')+' · '+t.chip,st:o.st,parts:o.parts,steps:o.steps,figAt:()=>o.sc?F3:o.fig(),scAt:o.sc?()=>o.sc:null};}
 const mountProb=(el,p,r)=>{if(p.scAt){const s=$('.th3d',el);if(s)mount3D(s,()=>p.scAt(r),p.st3||(p.st3={yaw:-.6,pitch:.5}));}};
-function probUI(C){const chips=$(C.chips),card=$(C.card);let cur=null,pS={r:0,h:false};
- function open(kind,i){cur=mkProbOf(C.fixed,C.bank,kind,i);pS={r:0,h:false};draw();}
- function draw(){const p=cur;
-  chips.innerHTML='<span class="cap">Din modelul 2027</span><div class="chips">'+C.fixed.map((q,i)=>'<button class="chip'+(p.kind==='m'&&p.i===i?' on':'')+'" data-m="'+i+'">'+q.chip+'</button>').join('')+'</div><span class="cap">Banca de probleme · numere noi la fiecare deschidere</span><div class="chips">'+C.bank.map((q,i)=>'<button class="chip'+(p.kind==='b'&&p.i===i?' on':'')+'" data-b="'+i+'">'+q.chip+((store.p[q.id]||0)>=5?' · făcută':'')+'</button>').join('')+'</div>';
-  let h='<span class="cap">'+p.title+'</span><p>'+p.st+'</p>'+p.figAt(pS.r);
-  p.parts.forEach((t,k)=>{h+='<p class="part">'+t+'</p><ul class="steps">';
-   p.steps.forEach((s,i)=>{if(s.part!==k)return;if(i<pS.r)h+='<li><span class="pt">1p</span><span>'+s.text+'</span></li>';else if(i===pS.r&&pS.h)h+='<li class="hint"><span class="pt q">?</span><span>'+s.hint+'</span></li>';});h+='</ul>';});
-  h+='<p class="note">Puncte din barem parcurse: <b>'+pS.r+' din 5</b></p><div class="row">';
-  if(pS.r<5)h+='<button class="btn" data-p="hint"'+(pS.h?' disabled':'')+'>Dă-mi un indiciu</button><button class="btn primary" data-p="step">Arată pasul următor</button>';
-  h+=(pS.r>0?'<button class="btn" data-p="reset">De la capăt</button>':'')+(p.kind==='b'?'<button class="btn" data-p="new">Aceeași problemă, alte numere</button>':'')+'</div>';
-  card.innerHTML=h;fitStudyLayout(card,'problem');mountProb(card,p,pS.r);}
+function probUI(C){
+ const chips=$(C.chips),card=$(C.card);let cur=null,flat=[],pS={r:0,h:false,visible:0,mode:'guided'};
+ function open(kind,i){const mode=pS.mode;cur=mkProbOf(C.fixed,C.bank,kind,i);flat=problemLearningSteps(cur);pS={r:0,h:false,visible:0,mode:mode};draw();}
+ function remember(){pS.r=completedProblemPoints(flat,pS.visible);store.p[cur.key]=Math.max(store.p[cur.key]||0,pS.r);save();}
+ function draw(){
+  const p=cur,guide=PROBLEM_GUIDES[p.key],current=flat[pS.visible],phase=pS.visible?flat[pS.visible-1].point+1:0;
+  chips.innerHTML='<span class="cap">Din modelul 2027</span><div class="chips">'+C.fixed.map((q,i)=>'<button class="chip'+(p.kind==='m'&&p.i===i?' on':'')+'" data-m="'+i+'">'+q.chip+'</button>').join('')+'</div><span class="cap">Banca de probleme · numere noi la fiecare deschidere</span><div class="chips">'+C.bank.map((q,i)=>'<button class="chip'+(p.kind==='b'&&p.i===i?' on':'')+'" data-b="'+i+'">'+q.chip+((store.p[q.id]||0)>=5?' · facuta':'')+'</button>').join('')+'</div>';
+  let h='<span class="cap">'+p.title+'</span><p>'+p.st+'</p>'+p.figAt(phase);
+  h+='<div class="learning-switch" role="group" aria-label="Felul explicatiei"><button class="chip'+(pS.mode==='guided'?' on':'')+'" data-p-mode="guided" aria-pressed="'+(pS.mode==='guided')+'">Explicatie pas cu pas</button><button class="chip'+(pS.mode==='short'?' on':'')+'" data-p-mode="short" aria-pressed="'+(pS.mode==='short')+'">Rezolvare scurta</button></div>';
+  if(pS.mode==='guided'&&guide)h+='<div class="tip learning-plan"><b>Cum abordam problema</b>'+safeText(guide.plan)+'</div>';
+  p.parts.forEach((part,partIndex)=>{
+   h+='<p class="part">'+part+'</p>';
+   if(pS.mode==='guided'){
+    h+='<ol class="learning-list">';
+    flat.forEach((step,index)=>{if(step.part===partIndex&&index<pS.visible)h+='<li><span class="learning-number" aria-hidden="true">'+(index+1)+'</span><div><h4>'+step.heading+'</h4><p>'+step.text+'</p></div></li>';});
+    h+='</ol>';
+   }else{
+    h+='<ul class="steps">';
+    p.steps.forEach((step,index)=>{if(step.part===partIndex&&index<pS.r)h+='<li><span class="pt">1p</span><span>'+step.text+'</span></li>';});
+    h+='</ul>';
+   }
+   if(pS.h&&current&&current.part===partIndex){const support=guide&&guide.steps[current.point];h+='<div class="learning-hint"><b>Gandeste-te la aceasta intrebare:</b><p>'+safeText(support?support.hint:p.steps[current.point].hint)+'</p></div>';}
+  });
+  h+='<p class="note">'+(pS.mode==='guided'?'Pasi explicati: <b>'+pS.visible+' din '+flat.length+'</b>. ':'')+'Etape ale rezolvarii parcurse: <b>'+pS.r+' din 5</b>.</p><div class="row">';
+  if(pS.visible<flat.length)h+='<button class="btn" data-p="hint"'+(pS.h?' disabled':'')+'>Da-mi un indiciu</button><button class="btn primary" data-p="step">Arata pasul urmator</button><button class="btn" data-p="all">Vezi toata rezolvarea</button>';
+  h+=(pS.visible>0?'<button class="btn" data-p="reset">De la capat</button>':'')+(p.kind==='b'?'<button class="btn" data-p="new">Aceeasi problema, alte numere</button>':'')+'</div>';
+  card.innerHTML=h;fitStudyLayout(card,'problem');mountProb(card,p,phase);
+ }
  chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m!==undefined)open('m',+b.dataset.m);else if(b.dataset.b!==undefined)open('b',+b.dataset.b);try{card.scrollIntoView({block:'start'});}catch(x){}});
- card.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.p;
+ card.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const a=b.dataset.p;
+  if(b.dataset.pMode){pS.mode=b.dataset.pMode==='short'?'short':'guided';draw();return;}
   if(a==='hint')pS.h=true;
-  else if(a==='step'){pS.r++;pS.h=false;store.p[cur.key]=Math.max(store.p[cur.key]||0,pS.r);save();}
-  else if(a==='reset'){pS.r=0;pS.h=false;}
+  else if(a==='step'){
+   if(pS.mode==='guided')pS.visible=Math.min(flat.length,pS.visible+1);
+   else if(pS.visible<flat.length){const point=flat[pS.visible].point;while(pS.visible<flat.length&&flat[pS.visible].point===point)pS.visible++;}
+   pS.h=false;remember();
+  }else if(a==='all'){pS.visible=flat.length;pS.h=false;remember();}
+  else if(a==='reset'){pS.r=0;pS.h=false;pS.visible=0;}
   else if(a==='new'){open('b',cur.i);return;}
   else return;
-  draw();});
- open('m',0);}
+  draw();
+ });
+ open('m',0);
+}
+
 
 topicUI({box:'#thBox',TH:TH,L2:L2,L3:L3,CARE:CARE,G:GROUPS,xk:'x',lab:'Scriu teorema',careCap:'Alege teorema, fără calcule',careChip:'Ce teoremă aplic?'});
 topicUI({box:'#aBox',TH:ATH,L2:AL2,L3:AL3,CARE:ACARE,G:AGROUPS,xk:'xa',lab:'Scriu regula',careCap:'Alege metoda, fără calcule',careChip:'Ce metodă aplic?'});
@@ -1720,11 +3170,11 @@ function simTick(){if(!sim.on||sim.stage==='r'){clearInterval(sim.timer);return;
 function simFinish(){clearInterval(sim.timer);sim.stage='r';sim.used=Math.round((Date.now()-sim.t0)/1000);sim.g=sim.items.reduce((a,it,i)=>a+(sim.ans[i]===it.ans?5:0),0);sim.p=sim.chk.reduce((a,c)=>a+c.filter(Boolean).length,0);store.s.push({d:Date.now(),g:sim.g,p:sim.p,m:sim.mode,max:sim.max});if(store.s.length>10)store.s.shift();save();drawSim();}
 function drawSim(){const el=$('#simBox');let h='',item=null,pr=null;
  if(!sim.on){h='<span class="cap">Simulare cronometrată</span><h3>Verifică-te ca la examen</h3><p>La grilă nu vezi răspunsul pe loc. La problemele cu rezolvare lucrezi pe hârtie, apoi îți bifezi singur pașii din barem.</p><div class="row"><button class="btn primary" data-s="tot">Test complet · 2 ore · 90p</button><button class="btn" data-s="geo">Geometrie · 60 min · 45p</button><button class="btn" data-s="alg">Algebră · 60 min · 45p</button></div>';
-  if(store.s.length)h+='<span class="cap">Ultimele simulări</span><ul class="res">'+store.s.slice(-5).reverse().map(r=>'<li><span>'+new Date(r.d).toLocaleDateString('ro-RO')+' · '+SIMM[r.m||'geo'].n+'</span><span class="y">'+(r.g+r.p)+' din '+(r.max||45)+' puncte</span></li>').join('')+'</ul>';}
+  if(store.s.length)h+='<span class="cap">Ultimele simulări</span><ul class="res">'+store.s.slice(-5).reverse().map(r=>'<li><span>'+dateTimeRo(r.d)+' · '+SIMM[r.m||'geo'].n+'</span><span class="y">'+(r.g+r.p)+' din '+(r.max||45)+' puncte</span></li>').join('')+'</ul>';}
  else if(sim.stage==='g'){const it=sim.items[sim.i];item=it;h='<div class="qhead"><span class="cap">Simulare · Subiectul '+(it.sub==='I'?'I':'al II-lea')+' · itemul '+(sim.i+1)+' din '+sim.items.length+'</span><span class="pts" id="simT">'+tfmt(simLeft())+'</span></div>'+it.fig+'<p class="q">'+it.q+'</p>'+optBtns(it.options,-1,false,null)+'<div class="row"><button class="btn" data-s="stop">Oprește simularea</button></div>';}
  else if(sim.stage==='p'){pr=sim.probs[sim.pi];const c=sim.chk[sim.pi];h='<div class="qhead"><span class="cap">Simulare · Subiectul al III-lea · problema '+(sim.pi+1)+' din '+sim.probs.length+'</span><span class="pts" id="simT">'+tfmt(simLeft())+'</span></div><p>'+pr.st+'</p>'+pr.figAt(0)+pr.parts.map(t=>'<p class="part">'+t+'</p>').join('');
   if(!sim.shown)h+='<p class="note">Rezolvă pe hârtie, complet, ca la examen. Când ai terminat, compară cu baremul.</p><div class="row"><button class="btn primary" data-s="show">Am terminat, arată baremul</button><button class="btn" data-s="stop">Oprește simularea</button></div>';
-  else h+='<span class="cap">Barem · bifează pașii pe care i-ai scris corect</span><ul class="steps">'+pr.steps.map((s,i)=>'<li><input type="checkbox" id="sc'+i+'" data-c="'+i+'"'+(c[i]?' checked':'')+'><label for="sc'+i+'">'+s.text+' <b>(1p)</b></label></li>').join('')+'</ul><div class="row"><button class="btn primary" data-s="next">'+(sim.pi<sim.probs.length-1?'Problema următoare':'Vezi rezultatul')+'</button></div>';}
+  else h+='<span class="cap">Barem · bifează pașii pe care i-ai scris corect</span><ul class="steps">'+pr.steps.map((s,i)=>'<li><input type="checkbox" id="sc'+i+'" data-c="'+i+'"'+(c[i]?' checked':'')+'><label for="sc'+i+'">'+s.text+' <b>(1p)</b></label>'+problemPointHelp(pr,i)+'</li>').join('')+'</ul><div class="row"><button class="btn primary" data-s="next">'+(sim.pi<sim.probs.length-1?'Problema următoare':'Vezi rezultatul')+'</button></div>';}
  else{const tot=sim.g+sim.p;h='<span class="cap">Rezultatul simulării · '+SIMM[sim.mode].n+'</span><h3>'+tot+' din '+sim.max+' de puncte</h3><p>Grilă: <b>'+sim.g+' din '+sim.items.length*5+'</b>. Subiectul al III-lea, autoevaluat: <b>'+sim.p+' din '+sim.probs.length*5+'</b>. Timp folosit: '+tfmt(sim.used)+'.'+(sim.mode==='tot'?' Cu cele 10 puncte din oficiu, nota estimată este <b>'+fmt((tot+10)/10)+'</b>.':'')+'</p><ul class="res">'+sim.items.map((it,i)=>{const ok=sim.ans[i]===it.ans;return '<li><span>'+it.lab+(ok?'':'<small>Corect: '+it.options[it.ans]+'. '+it.why+'</small>')+'</span><span class="'+(ok?'y':'n')+'">'+(ok?'5p':'0p')+'</span></li>';}).join('')+sim.probs.map((p,i)=>'<li><span>III · '+p.title+'</span><span class="y">'+sim.chk[i].filter(Boolean).length+'p din 5</span></li>').join('')+'</ul><div class="row"><button class="btn primary" data-s="close">Închide</button></div>';}
  el.innerHTML=h;fitStudyLayout(el,'simulation');if(item)mountItem(el,item);if(pr)mountProb(el,pr,0);}
 $('#simBox').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset.s;
