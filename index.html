@@ -67,8 +67,10 @@ nav.tabs a.on::after{content:"";position:absolute;left:28%;right:28%;bottom:4px;
    <div class="tile"><b>90 p</b><span>tot testul, I + II + III</span></div>
    <div class="tile"><b>2 ore</b><span>simulare completă</span></div>
   </div>
+  <div class="screen-tools"><button type="button" class="btn" id="fullScreenBtn" aria-pressed="false" hidden>Ecran complet</button></div>
  </div>
 </header>
+<div class="screen-message" id="screenMessage" role="status" aria-live="polite" hidden></div>
 <nav class="tabs" aria-label="Secțiuni"><p id="modRow"><a href="#teoreme" data-m="geo" class="on">Geometrie</a><a href="#algebra" data-m="alg">Algebră</a></p><div id="tabRow">
  <a href="#teoreme" class="on">Teoreme</a><a href="#grila">Grilă</a><a href="#probleme">Probleme</a><a href="#figuri">Figuri</a><a href="#examen">Examen</a>
 </div></nav>
@@ -202,15 +204,15 @@ table.f td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabu
  <h2>Corpuri pe care le poți roti</h2>
  <p class="lead">Trage cu degetul pe figură ca să o rotești. Alege un element și vezi triunghiul din care iese formula.</p>
  <div class="chips" id="bodyChips"></div>
- <div class="card">
+ <div class="card body-visual">
   <svg id="bodySvg" class="fig grab" viewBox="0 0 320 250" role="img" aria-label="Corp geometric care se poate roti"></svg>
   <div class="row"><button class="btn" id="rotL">Rotește spre stânga</button><button class="btn" id="rotR">Rotește spre dreapta</button></div>
   <span class="cap">Evidențiază</span>
   <div class="chips" id="optChips"></div>
   <p class="note" id="optNote"></p>
  </div>
- <div class="card"><span class="cap">Dimensiuni</span><div id="bodyPars" style="display:flex;flex-direction:column;gap:8px"></div></div>
- <div class="card"><span class="cap">Formule cu valorile tale</span><table class="f" id="bodyRows"></table></div>
+ <div class="card body-dimensions"><span class="cap">Dimensiuni</span><div id="bodyPars" style="display:flex;flex-direction:column;gap:8px"></div></div>
+ <div class="card body-formulas"><span class="cap">Formule cu valorile tale</span><table class="f" id="bodyRows"></table></div>
 </section>
 
 <style>
@@ -300,8 +302,129 @@ footer{padding:4px 16px 28px;font-size:12px;color:var(--muted)}
 footer a{color:var(--ink2)}
 </style>
 <footer>
- Structura și temele urmează modelul de subiect pentru Evaluarea Națională 2027, publicat de CNCE la 1 noiembrie 2026 pe <a href="https://subiecte.edu.ro">subiecte.edu.ro</a>. Temele urmează programa de examen. Exercițiile și problemele din bancă sunt generate, cu alte numere decât în subiectele oficiale. Problemele din model sunt redate cu rezolvarea împărțită după pașii din barem; la algebră, problema III.2 din model nu este inclusă, iar III.3 este reconstituită din barem. Versiunea 2.0.
+ Structura și temele urmează modelul de subiect pentru Evaluarea Națională 2027, publicat de CNCE la 1 noiembrie 2026 pe <a href="https://subiecte.edu.ro">subiecte.edu.ro</a>. Temele urmează programa de examen. Exercițiile și problemele din bancă sunt generate, cu alte numere decât în subiectele oficiale. Problemele din model sunt redate cu rezolvarea împărțită după pașii din barem; la algebră, problema III.2 din model nu este inclusă, iar III.3 este reconstituită din barem. Versiunea 2.1.
 </footer>
+
+
+<style id="responsive-layout">
+/* Acelasi continut se adapteaza la spatiul real, inclusiv la zoom si rotire. */
+:root{--nav-height:112px}
+main,header.top,nav.tabs,footer{width:100%;min-width:0}
+.view,.card,.study-layout,.study-figure,.study-content,.brand>div{min-width:0}
+.card,.formula,.why,.tip,.q,.note,.part,.throw span,.res li span{overflow-wrap:anywhere}
+.btn,.chip,.opt{max-width:100%;overflow-wrap:anywhere}
+.throw>span:first-child{min-width:0}
+.need li{grid-template-columns:44px minmax(0,1fr) auto}
+.par{grid-template-columns:110px minmax(0,1fr) 58px}
+table.f{table-layout:fixed}
+table.f td{overflow-wrap:anywhere}
+.study-panel{container:study / inline-size}
+.study-layout,.study-content{display:flex;flex-direction:column;gap:12px}
+.study-figure{display:flex;flex-direction:column;gap:6px;align-items:center}
+.study-figure>.fig{flex:none;height:auto}
+.study-figure>.cap2{width:100%}
+#thBox,#aBox,#probCard,#aprobCard,#simBox{scroll-margin-top:calc(var(--nav-height) + 16px)}
+.screen-tools{display:none}
+.screen-message{position:fixed;right:20px;bottom:20px;max-width:min(420px,calc(100vw - 40px));z-index:20;background:var(--ink);color:#fff;border-radius:12px;padding:12px 16px;box-shadow:0 6px 24px #17295730}
+.screen-message[hidden]{display:none}
+
+@media (max-width:420px){
+ main{padding-right:12px;padding-left:12px}
+ header.top,nav.tabs{padding-right:12px;padding-left:12px}
+ .card{padding:12px}
+ .hero{padding-right:12px;padding-left:27px}
+ .tiles{flex-basis:100%;min-width:0;gap:5px}
+ .tile{min-width:0;padding:7px}
+ .brand h1{font-size:25px}
+ .opts{grid-template-columns:1fr}
+ .par{grid-template-columns:94px minmax(0,1fr) 52px;gap:7px}
+ .need li{grid-template-columns:38px minmax(0,1fr);gap:5px}
+ .need a{grid-column:2;justify-self:start}
+ .qhead{flex-wrap:wrap}
+ table.f{font-size:13px}
+ .formula{font-size:18px}
+ .throw small{font-size:12.5px}
+ nav.tabs a{font-size:12px}
+}
+
+@media (min-width:1024px){
+ body{font-size:clamp(16px,1.05vw,19px)}
+ main,header.top,nav.tabs,footer{max-width:none}
+ main{padding:0 clamp(20px,2.1vw,48px) 36px;gap:22px}
+ header.top{padding:18px clamp(20px,2.1vw,48px) 12px}
+ .hero{gap:20px;padding:18px 22px 18px 36px}
+ .brand h1{font-size:clamp(29px,2vw,38px)}
+ .brand p{font-size:15px}
+ .tiles{flex:0 1 430px}
+ .tile{padding:10px 14px}
+ .tile b{font-size:25px}
+ .tile span{font-size:13px}
+ .screen-tools{display:flex;align-items:center}
+ .screen-tools .btn{white-space:nowrap}
+ nav.tabs{display:flex;align-items:stretch;gap:12px;padding:8px clamp(20px,2.1vw,48px) 12px;border-bottom:1px solid var(--rule)}
+ #modRow{flex:0 0 270px;margin:0;align-items:stretch}
+ #modRow a{display:grid;place-items:center;font-size:17px}
+ #tabRow{flex:1;min-width:0;align-items:stretch}
+ nav.tabs a{font-size:15px;padding:10px 8px 13px}
+ h2{font-size:clamp(26px,1.8vw,33px)}
+ h3{font-size:clamp(21px,1.4vw,27px)}
+ .view{gap:18px;padding-top:12px}
+ .card{padding:clamp(18px,1.35vw,28px);gap:14px;border-radius:16px}
+ .cap{font-size:12.5px}
+ .q{font-size:clamp(17px,1.15vw,21px);line-height:1.55}
+ .formula{font-size:clamp(23px,1.65vw,31px);padding:14px}
+ .tip,.why,.note,.steps li{font-size:clamp(15.5px,1vw,18px)}
+ .opt{font-size:clamp(16px,1.05vw,20px);padding:16px;min-height:56px}
+ .btn{font-size:15.5px;padding:10px 16px}
+ .chip{font-size:14.5px;padding:8px 14px}
+ .throw{padding:12px 2px}
+ .throw small{font-size:14px}
+ .fig{max-width:680px;height:auto}
+ table.f{font-size:clamp(15px,1vw,18px)}
+ .par{font-size:16px}
+ .study-layout,.study-content{gap:16px}
+ #thBox[data-mode="lista"],#aBox[data-mode="lista"]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:18px}
+ #thBox[data-mode="lista"]>.chips,#thBox[data-mode="lista"]>.note,
+ #aBox[data-mode="lista"]>.chips,#aBox[data-mode="lista"]>.note{grid-column:1/-1}
+ .js #v-probleme.on,.js #v-algebra-probleme.on{display:grid;grid-template-columns:250px minmax(0,1fr);align-items:start;column-gap:22px}
+ #v-probleme>h2,#v-probleme>.lead,#v-algebra-probleme>h2,#v-algebra-probleme>.lead{grid-column:1/-1}
+ #probChips,#aprobChips{position:sticky;top:calc(var(--nav-height) + 16px);max-height:calc(100dvh - var(--nav-height) - 32px);overflow-y:auto;scrollbar-width:thin;padding-right:4px}
+ #probChips>.chips,#aprobChips>.chips{flex-direction:column;align-items:stretch}
+ #probChips .chip,#aprobChips .chip{text-align:left;border-radius:10px}
+ .js #v-figuri.on{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:22px}
+ #v-figuri>h2{grid-column:1/-1}
+ #v-figuri .fig{max-width:580px}
+ .js #v-corpuri.on{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start;gap:20px}
+ #v-corpuri>h2,#v-corpuri>.lead,#bodyChips{grid-column:1/-1}
+ .body-visual{grid-column:1;grid-row:4/span 2}
+ .body-dimensions,.body-formulas{grid-column:2}
+ .js #v-examen.on{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:22px}
+ #v-examen>h2,#simBox,#v-examen>.card:last-child{grid-column:1/-1}
+ #prog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px}
+ #prog>.cap{grid-column:1/-1}
+ footer{padding:10px clamp(20px,2.1vw,48px) 30px;font-size:13px}
+}
+
+@media (min-width:1360px){
+ #thBox[data-mode="lista"],#aBox[data-mode="lista"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:1900px){
+ #thBox[data-mode="lista"],#aBox[data-mode="lista"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@container study (min-width:860px){
+ .study-layout{display:grid;grid-template-columns:minmax(280px,.95fr) minmax(380px,1.2fr);align-items:start;gap:clamp(24px,3cqw,52px)}
+ .study-figure{position:sticky;top:calc(var(--nav-height) + 18px)}
+ .study-figure>.fig{max-width:760px}
+}
+@media (prefers-reduced-motion:no-preference){
+ .btn,.chip,.opt{transition:background-color .12s,border-color .12s}
+}
+@media print{
+ .screen-tools,.screen-message{display:none!important}
+ nav.tabs{position:static}
+ .study-figure,#probChips,#aprobChips{position:static;max-height:none}
+}
+</style>
 
 <script>
 (function(){'use strict';
@@ -315,7 +438,9 @@ store.t=store.t||{};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}};
 const rad=(c,n)=>c===1?'√'+n:fmt(c)+'√'+n;
 const sq=n=>{const r=Math.sqrt(n);if(Number.isInteger(n))return Number.isInteger(r)?String(r):'√'+n+' ≈ '+fmt(r);return '≈ '+fmt(r);};
-const pim=c=>fmt(c)+'π ≈ '+fmt(c*Math.PI);
+const pim=(n,d=1)=>{const value=n/d;if(!Number.isSafeInteger(n)||!Number.isSafeInteger(d)||d===0)return '≈ '+fmt(value*Math.PI);
+ let a=Math.abs(n),b=Math.abs(d);while(b){const r=a%b;a=b;b=r;}n/=a||1;d/=a||1;if(d<0){n=-n;d=-d;}
+ const coefficient=n===1?'':n===-1?'−':String(n).replace('-','−');return coefficient+'π'+(d===1?'':'/'+d)+' ≈ '+fmt(value*Math.PI);};
 const TYPES=['Puncte și segmente','Unghiuri','Triunghi','Patrulater','Cerc','Corpuri'];
 
 /* ---------- desen 2D ---------- */
@@ -388,28 +513,28 @@ const BODIES={
    {id:'dc',t:'Diagonala cubului',segs:[['A','C','aux'],['A',"C'",'hl']],polys:[['A','C',"C'"]],note:"Triunghiul ACC' este dreptunghic în C: AC'² = AC² + CC'² = 2l² + l², deci AC' = l√3."},
    {id:'un',t:"Unghiul dintre AC și DD'",segs:[['A','C','hl'],['D',"D'",'hl2']],note:"DD' este perpendiculară pe planul bazei, iar AC este în acest plan. Deci unghiul dintre AC și DD' este de 90°. Așa arată itemul II.6 din model."}],
   rows:v=>{const l=v.l;return[['Diagonala bazei','l√2',rad(l,2)+' ≈ '+fmt(l*Math.SQRT2)+' cm'],['Diagonala cubului','l√3',rad(l,3)+' ≈ '+fmt(l*Math.sqrt(3))+' cm'],['Aria laterală','4l²',4*l*l+' cm²'],['Aria totală','6l²',6*l*l+' cm²'],['Volumul','l³',l**3+' cm³']];}},
- piramida:{name:'Piramidă patrulateră',par:[['l','Latura bazei l',2,12,6],['h','Înălțimea h',2,12,4]],
+ piramida:{name:'Piramidă patrulateră regulată',par:[['l','Latura bazei l',2,12,6],['h','Înălțimea h',2,12,4]],
   build:v=>{const a=v.l/2;return{pts:{A:[-a,-a,0],B:[a,-a,0],C:[a,a,0],D:[-a,a,0],V:[0,0,v.h],O:[0,0,0],M:[a,0,0]},faces:[['A','B','C','D'],['V','A','B'],['V','B','C'],['V','C','D'],['V','D','A']],labels:['A','B','C','D','V']};},
   opts:[{id:'h',t:'Înălțimea',segs:[['V','O','hl'],['A','C','aux'],['B','D','aux']],labels:['O'],note:'VO ⊥ (ABC). O este centrul bazei, punctul în care se intersectează diagonalele.'},
    {id:'ap',t:'Apotema',segs:[['V','O','aux'],['O','M','aux'],['V','M','hl']],polys:[['V','O','M']],labels:['O','M'],note:'M este mijlocul lui BC. În triunghiul dreptunghic VOM: VM² = VO² + OM², cu OM = l/2.'},
    {id:'ml',t:'Muchia laterală',segs:[['V','O','aux'],['O','A','aux'],['V','A','hl']],polys:[['V','O','A']],labels:['O'],note:'În triunghiul dreptunghic VOA: VA² = VO² + OA², cu OA = l√2/2.'}],
-  rows:v=>{const l=v.l,h=v.h,ap=Math.sqrt(h*h+l*l/4);return[['Apotema piramidei','√(h² + (l/2)²)',sq(h*h+l*l/4)+' cm'],['Muchia laterală','√(h² + l²/2)',sq(h*h+l*l/2)+' cm'],['Aria bazei','l²',l*l+' cm²'],['Aria laterală','P<sub>b</sub> · a<sub>p</sub> / 2',fmt(2*l*ap)+' cm²'],['Aria totală','A<sub>l</sub> + A<sub>b</sub>',fmt(2*l*ap+l*l)+' cm²'],['Volumul','A<sub>b</sub> · h / 3',fmt(l*l*h/3)+' cm³']];}},
- prisma:{name:'Prismă triunghiulară',par:[['l','Latura bazei l',2,12,6],['h','Înălțimea h',2,12,8]],
+  rows:v=>{const l=v.l,h=v.h,ap=Math.sqrt(h*h+l*l/4),al=2*l*ap,at=al+l*l,n=l*l*h,area=x=>(Number.isInteger(x)?'':'≈ ')+fmt(x);return[['Apotema piramidei','√(h² + (l/2)²)',sq(h*h+l*l/4)+' cm'],['Muchia laterală','√(h² + l²/2)',sq(h*h+l*l/2)+' cm'],['Aria bazei','l²',l*l+' cm²'],['Aria laterală','P<sub>b</sub> · a<sub>p</sub> / 2',area(al)+' cm²'],['Aria totală','A<sub>l</sub> + A<sub>b</sub>',area(at)+' cm²'],['Volumul','A<sub>b</sub> · h / 3',(n%3===0?fmt(n/3):n+'/3 ≈ '+fmt(n/3))+' cm³']];}},
+ prisma:{name:'Prismă triunghiulară regulată',par:[['l','Latura bazei l',2,12,6],['h','Înălțimea h',2,12,8]],
   build:v=>{const l=v.l,r=l*Math.sqrt(3)/6,R=l*Math.sqrt(3)/3,h=v.h;return{pts:{A:[-l/2,-r,0],B:[l/2,-r,0],C:[0,R,0],"A'":[-l/2,-r,h],"B'":[l/2,-r,h],"C'":[0,R,h],M:[0,-r,0]},faces:[['A','B','C'],["A'","B'","C'"],['A','B',"B'","A'"],['B','C',"C'","B'"],['C','A',"A'","C'"]],labels:['A','B','C',"A'","B'","C'"]};},
   opts:[{id:'df',t:'Diagonala feței laterale',segs:[['A',"B'",'hl']],polys:[['A','B',"B'"]],note:"Fața ABB'A' este dreptunghi. În triunghiul dreptunghic ABB': AB'² = l² + h²."},
    {id:'hb',t:'Înălțimea bazei',segs:[['C','M','hl']],labels:['M'],note:'Baza este triunghi echilateral. CM = l√3/2, iar aria bazei este l²√3/4.'}],
   rows:v=>{const l=v.l,h=v.h,ab=l*l*Math.sqrt(3)/4;return[['Aria bazei','l²√3 / 4',rad(l*l/4,3)+' ≈ '+fmt(ab)+' cm²'],['Aria laterală','P<sub>b</sub> · h',3*l*h+' cm²'],['Aria totală','A<sub>l</sub> + 2 · A<sub>b</sub>','≈ '+fmt(3*l*h+2*ab)+' cm²'],['Volumul','A<sub>b</sub> · h',rad(l*l*h/4,3)+' ≈ '+fmt(ab*h)+' cm³'],['Diagonala feței laterale','√(l² + h²)',sq(l*l+h*h)+' cm']];}},
- cilindru:{name:'Cilindru',par:[['R','Raza R',1,8,3],['h','Generatoarea G',2,12,6]],
+ cilindru:{name:'Cilindru circular drept',par:[['R','Raza R',1,8,3],['h','Generatoarea G',2,12,6]],
   build:v=>{const R=v.R,h=v.h;return{pts:{O:[0,0,0],"O'":[0,0,h],A:[R,0,0],B:[-R,0,0],"A'":[R,0,h],"B'":[-R,0,h]},circles:[{z:0,R:R,kind:'cylb'},{z:h,R:R,kind:'top'}],gens:{type:'cyl',R:R,h:h},labels:['O',"O'"],dots:['O',"O'"]};},
   opts:[{id:'r',t:'Raza',segs:[['O','A','hl']],labels:['A'],note:'OA este raza bazei.'},
    {id:'h',t:'Înălțimea',segs:[['O',"O'",'hl']],note:'La cilindrul circular drept, înălțimea este egală cu generatoarea.'},
    {id:'sa',t:'Secțiunea axială',segs:[['A','B','hl'],['B',"B'",'hl'],["B'","A'",'hl'],["A'",'A','hl']],polys:[['A','B',"B'","A'"]],labels:['A','B',"A'","B'"],note:"Secțiunea axială este dreptunghiul ABB'A', cu laturile 2R și G."}],
   rows:v=>{const R=v.R,h=v.h;return[['Aria laterală','2πRG',pim(2*R*h)+' cm²'],['Aria totală','2πR(G + R)',pim(2*R*(h+R))+' cm²'],['Volumul','πR²h',pim(R*R*h)+' cm³']];}},
- con:{name:'Con',par:[['R','Raza R',1,8,3],['h','Înălțimea h',2,12,4]],
+ con:{name:'Con circular drept',par:[['R','Raza R',1,8,3],['h','Înălțimea h',2,12,4]],
   build:v=>{const R=v.R,h=v.h;return{pts:{V:[0,0,h],O:[0,0,0],A:[R,0,0],B:[-R,0,0]},circles:[{z:0,R:R,kind:'cone',h:h}],gens:{type:'cone',R:R,h:h},labels:['V','O'],dots:['O']};},
   opts:[{id:'tri',t:'Triunghiul VOA',segs:[['V','O','hl'],['O','A','hl'],['V','A','hl']],polys:[['V','O','A']],labels:['A'],note:'Triunghiul VOA este dreptunghic în O: G² = R² + h².'},
    {id:'sa',t:'Secțiunea axială',segs:[['V','A','hl'],['V','B','hl'],['A','B','hl']],polys:[['V','A','B']],labels:['A','B'],note:'Secțiunea axială este triunghiul isoscel VAB, cu baza 2R și laturile egale cu G.'}],
-  rows:v=>{const R=v.R,h=v.h,G=Math.sqrt(R*R+h*h),ig=Number.isInteger(G);return[['Generatoarea','√(R² + h²)',sq(R*R+h*h)+' cm'],['Aria laterală','πRG',(ig?pim(R*G):'≈ '+fmt(Math.PI*R*G))+' cm²'],['Aria totală','πR(G + R)',(ig?pim(R*(G+R)):'≈ '+fmt(Math.PI*R*(G+R)))+' cm²'],['Volumul','πR²h / 3',pim(R*R*h/3)+' cm³']];}}
+  rows:v=>{const R=v.R,h=v.h,G=Math.sqrt(R*R+h*h),ig=Number.isInteger(G);return[['Generatoarea','√(R² + h²)',sq(R*R+h*h)+' cm'],['Aria laterală','πRG',(ig?pim(R*G):'≈ '+fmt(Math.PI*R*G))+' cm²'],['Aria totală','πR(G + R)',(ig?pim(R*(G+R)):'≈ '+fmt(Math.PI*R*(G+R)))+' cm²'],['Volumul','πR²h / 3',pim(R*R*h,3)+' cm³']];}}
 };
 let bodyId='piramida',bodyOpt='ap';const bodyVals={},bodySt={yaw:-.55,pitch:.42};
 Object.keys(BODIES).forEach(k=>{bodyVals[k]={};BODIES[k].par.forEach(p=>{bodyVals[k][p[0]]=p[4];});});
@@ -712,25 +837,25 @@ const TH=[
 const GROUPS=[['Unghiuri și triunghiuri',['sumt','ext','iso','cong']],['Triunghiul dreptunghic',['pit','rpit','inalt','cat','u30','med','trig']],['Paralele și asemănare',['thales','tfa','crit','lm','cg']],['Patrulatere',['patr','lmt']],['Cercul',['ins','coarda','tan','cerc','poli']],['Geometrie în spațiu',['dpl','t3p','died']],['Arii și volume',['vpr','vpi','vro','vtr','sfera']],['Opțional · nu apare explicit în programă',['bis']]];
 const CARE=[
 {t:'În triunghiul ABC, ∢A = 90°, AB = 9 cm și BC = 15 cm. Vrei să afli AC.',a:'pit',w:'Triunghi dreptunghic cu două laturi cunoscute: Pitagora. Cauți o catetă, deci scazi.'},
-{t:'În dreptunghiul ABCD știi AB = 12 cm și BC = 5 cm. Vrei diagonala AC.',a:'pit',w:'Diagonala împarte dreptunghiul în două triunghiuri dreptunghice. AC este ipotenuză în triunghiul ABC.'},
+{t:'În dreptunghiul ABCD știi AB = 12 cm și BC = 5 cm. Vrei diagonala AC.',a:'pit',x:['patr'],w:'Diagonala împarte dreptunghiul în două triunghiuri dreptunghice. AC este ipotenuză în triunghiul ABC.'},
 {t:'Un triunghi are laturile de 5 cm, 12 cm și 13 cm. Vrei să arăți că este dreptunghic.',a:'rpit',x:['pit'],w:'Reciproca teoremei lui Pitagora: 13² = 5² + 12², deci triunghiul este dreptunghic.'},
-{t:'În triunghiul ABC, ∢A = 90° și AD ⊥ BC. Știi BD = 4 cm și DC = 9 cm. Vrei să afli AD.',a:'inalt',w:'Înălțimea din unghiul drept și cele două bucăți ale ipotenuzei: teorema înălțimii.'},
-{t:'În triunghiul ABC, ∢A = 90° și AD ⊥ BC. Știi BD = 4 cm și BC = 16 cm. Vrei să afli AB.',a:'cat',w:'O catetă, proiecția ei și ipotenuza întreagă: teorema catetei.'},
-{t:'În triunghiul ABC, ∢A = 90°, ∢B = 30° și BC = 14 cm. Vrei să afli AC.',a:'u30',w:'Triunghi dreptunghic cu unghi de 30°: cateta opusă lui este jumătate din ipotenuză.'},
-{t:'Un triunghi dreptunghic are un unghi de 60° și ipotenuza de 10 cm. Vrei cateta cea mai scurtă.',a:'u30',w:'Dacă un unghi are 60°, celălalt are 30°. Cateta opusă unghiului de 30° este jumătate din ipotenuză.'},
+{t:'În triunghiul ABC, ∢A = 90° și AD ⊥ BC. Știi BD = 4 cm și DC = 9 cm. Vrei să afli AD.',a:'inalt',x:['cat','pit','crit'],w:'Înălțimea din unghiul drept și cele două bucăți ale ipotenuzei: teorema înălțimii.'},
+{t:'În triunghiul ABC, ∢A = 90° și AD ⊥ BC. Știi BD = 4 cm și BC = 16 cm. Vrei să afli AB.',a:'cat',x:['inalt','pit','crit'],w:'O catetă, proiecția ei și ipotenuza întreagă: teorema catetei.'},
+{t:'În triunghiul ABC, ∢A = 90°, ∢B = 30° și BC = 14 cm. Vrei să afli AC.',a:'u30',x:['trig'],w:'Triunghi dreptunghic cu unghi de 30°: cateta opusă lui este jumătate din ipotenuză.'},
+{t:'Un triunghi dreptunghic are un unghi de 60° și ipotenuza de 10 cm. Vrei cateta cea mai scurtă.',a:'u30',x:['trig'],w:'Dacă un unghi are 60°, celălalt are 30°. Cateta opusă unghiului de 30° este jumătate din ipotenuză.'},
 {t:'În triunghiul ABC, ∢A = 90°, M este mijlocul lui BC și BC = 18 cm. Vrei să afli AM.',a:'med',w:'Triunghi dreptunghic și mijlocul ipotenuzei: mediana este jumătate din ipotenuză.'},
-{t:'În triunghiul ABC, MN ∥ BC, cu M pe AB și N pe AC. Știi AM, MB și AN. Vrei să afli NC.',a:'thales',w:'Paralelă la o latură și doar segmente de pe cele două laturi tăiate: Thales.'},
-{t:'În triunghiul VAD, M este pe VA și N pe VD, cu VM / VA = VN / VD = 2/3. Vrei să arăți că MN ∥ AD.',a:'thales',x:['tfa'],w:'Rapoarte egale pe două laturi, se cere paralelism: reciproca teoremei lui Thales.'},
-{t:'În triunghiul ABC, MN ∥ BC, cu M pe AB și N pe AC. Știi AM, AB și BC. Vrei să afli MN.',a:'tfa',w:'Se cere chiar paralela MN: triunghiurile AMN și ABC sunt asemenea, deci folosești teorema fundamentală a asemănării.'},
-{t:'M și N sunt mijloacele laturilor AB și AC ale triunghiului ABC, iar BC = 20 cm. Vrei să afli MN.',a:'lm',w:'Două mijloace de laturi: linia mijlocie este jumătate din a treia latură.'},
-{t:'În patrulaterul ABCD, M este mijlocul lui AB și N este mijlocul lui AD. Știi BD = 14 cm și vrei MN.',a:'lm',w:'Duci diagonala BD. În triunghiul ABD, M și N sunt mijloace, deci MN este linie mijlocie.'},
+{t:'În triunghiul ABC, MN ∥ BC, cu M pe AB și N pe AC. Știi AM, MB și AN. Vrei să afli NC.',a:'thales',x:['tfa','crit'],w:'Paralelă la o latură și doar segmente de pe cele două laturi tăiate: Thales.'},
+{t:'În triunghiul VAD, M este pe VA și N pe VD, cu VM / VA = VN / VD = 2/3. Vrei să arăți că MN ∥ AD.',a:'thales',x:['tfa','crit'],w:'Rapoarte egale pe două laturi, se cere paralelism: reciproca teoremei lui Thales.'},
+{t:'În triunghiul ABC, MN ∥ BC, cu M pe AB și N pe AC. Știi AM, AB și BC. Vrei să afli MN.',a:'tfa',x:['crit','thales'],w:'Se cere chiar paralela MN: triunghiurile AMN și ABC sunt asemenea, deci folosești teorema fundamentală a asemănării.'},
+{t:'M și N sunt mijloacele laturilor AB și AC ale triunghiului ABC, iar BC = 20 cm. Vrei să afli MN.',a:'lm',x:['crit','tfa','thales'],w:'Două mijloace de laturi: linia mijlocie este jumătate din a treia latură.'},
+{t:'În patrulaterul ABCD, M este mijlocul lui AB și N este mijlocul lui AD. Știi BD = 14 cm și vrei MN.',a:'lm',x:['crit','tfa','thales'],w:'Duci diagonala BD. În triunghiul ABD, M și N sunt mijloace, deci MN este linie mijlocie.'},
 {t:'În triunghiul ABC, medianele AM și BN se intersectează în G, iar AM = 12 cm. Vrei să afli AG.',a:'cg',w:'Intersecția medianelor este centrul de greutate, la două treimi de vârf.'},
 {t:'În triunghiul ABC, AD este bisectoarea unghiului A, cu D pe BC. Știi AB = 6 cm, AC = 9 cm și BD = 4 cm. Vrei să afli DC.',a:'bis',w:'Bisectoare dusă până la latura opusă: segmentele BD și DC sunt proporționale cu laturile AB și AC.'},
-{t:'În triunghiul ABC, ∢A = 50° și ∢B = 60°. Latura BC este prelungită dincolo de C până în D. Vrei ∢ACD.',a:'ext',w:'Unghi format cu prelungirea unei laturi: unghi exterior, egal cu suma celor două unghiuri neadiacente.'},
+{t:'În triunghiul ABC, ∢A = 50° și ∢B = 60°. Latura BC este prelungită dincolo de C până în D. Vrei ∢ACD.',a:'ext',x:['sumt'],w:'Unghi format cu prelungirea unei laturi: unghi exterior, egal cu suma celor două unghiuri neadiacente.'},
 {t:'Punctele A, B și C sunt pe un cerc, iar arcul mic AB are 80°. C este pe arcul mare AB. Vrei ∢ACB.',a:'ins',w:'Unghi cu vârful pe cerc: jumătate din arcul cuprins între laturi.'},
 {t:'AB este diametru al unui cerc, iar C este un alt punct de pe cerc. Vrei să arăți că triunghiul ABC este dreptunghic.',a:'ins',w:'∢ACB este înscris și cuprinde un semicerc de 180°, deci are 90°.'},
-{t:'VO este perpendiculară pe planul (ABC), iar OM ⊥ BC, cu M pe BC. Vrei distanța de la V la dreapta BC.',a:'t3p',w:'Perpendiculară pe plan, apoi perpendiculară pe o dreaptă din plan: teorema celor trei perpendiculare arată că VM ⊥ BC.'},
-{t:'Dreapta PA este perpendiculară pe planul dreptunghiului ABCD. Vrei să arăți că PB ⊥ BC.',a:'t3p',w:'PA ⊥ (ABC) și AB ⊥ BC. Din teorema celor trei perpendiculare rezultă PB ⊥ BC.'}
+{t:'VO este perpendiculară pe planul (ABC), iar OM ⊥ BC, cu M pe BC. Vrei distanța de la V la dreapta BC.',a:'t3p',x:['dpl'],w:'Perpendiculară pe plan, apoi perpendiculară pe o dreaptă din plan: teorema celor trei perpendiculare arată că VM ⊥ BC.'},
+{t:'Dreapta PA este perpendiculară pe planul dreptunghiului ABCD. Vrei să arăți că PB ⊥ BC.',a:'t3p',x:['dpl'],w:'PA ⊥ (ABC) și AB ⊥ BC. Din teorema celor trei perpendiculare rezultă PB ⊥ BC.'}
 ];
 /* ---------- unelte comune pentru exercitii ---------- */
 const V=(v,s)=>({v:v,s:s}),VI=x=>V(x,fmt(x)),VR=(c,n)=>V(c*Math.sqrt(n),rad(c,n));
@@ -794,7 +919,7 @@ TH.push(
 {id:'iso',n:'Triunghiul isoscel și echilateral',f:'h = l√3 / 2 și A = l²√3 / 4',
  s:'În triunghiul isoscel, unghiurile de la bază sunt egale, iar înălțimea dusă pe bază este și mediană, și bisectoare. În triunghiul echilateral de latură l, înălțimea este l√3/2, iar aria este l²√3/4.',
  w:'Triunghi isoscel în care duci înălțimea pe bază: apar două triunghiuri dreptunghice egale. Triunghi echilateral: înălțime sau arie.',
- c:'Înălțimea este și mediană doar pe bază, nu pe laturile egale.',
+ c:'Într-un triunghi isoscel care nu este echilateral, înălțimea este și mediană doar dacă este dusă pe bază. Într-un triunghi echilateral, fiecare înălțime este și mediană.',
  fig:()=>fIso('l','','l√3/2'),
  gen(){const v=rnd([0,1,2]);
   if(v===0){const l=rnd([4,6,8,10,12]),m=mk2(VR(l/2,3),[VR(l,3),VI(l/2),VR(l/2,2),VI(l)],' cm');return EX(fIso(l,'','?'),'Triunghiul echilateral ABC are latura de '+l+' cm. Înălțimea AD este:',m,['Triunghi echilateral: înălțimea este și mediană, deci BD = '+l/2+' cm.','AD² = AB² − BD², adică AD = l√3 / 2','AD = '+l+'√3 : 2 = '+rad(l/2,3)+' cm.']);}
@@ -816,7 +941,7 @@ TH.push(
    return EX(svT({ab:'?',ac:'?',bc:'?'}),'Care dintre următoarele pot fi lungimile laturilor unui triunghi dreptunghic?',o,['Am trei laturi și vreau să știu dacă triunghiul este dreptunghic.','Verific dacă pătratul laturii mari este suma pătratelor celorlalte două.',g[2]+'² = '+g[2]*g[2]+' și '+g[0]+'² + '+g[1]+'² = '+g[0]*g[0]+' + '+g[1]*g[1]+' = '+g[2]*g[2]+'. Sunt egale, deci triunghiul cu laturile '+g.join(', ')+' este dreptunghic.']);}
   const t=rnd(TR),k=rnd([0,1,2]),nm=['AB','BC','CA'],opp=['C','A','B'],len=[0,0,0];len[k]=t[2];len[(k+1)%3]=t[0];len[(k+2)%3]=t[1];
   return EX(svT({ab:len[0],bc:len[1],ac:len[2]}),'Triunghiul ABC are AB = '+len[0]+' cm, BC = '+len[1]+' cm și CA = '+len[2]+' cm. Unghiul drept al triunghiului este:',{options:['∢A','∢B','∢C','niciun unghi'],ans:['A','B','C'].indexOf(opp[k])},['Știu toate laturile; cea mai mare este '+nm[k]+'.',nm[k]+'² = suma pătratelor celorlalte două ⇒ unghiul opus lui '+nm[k]+' este drept',t[2]+'² = '+t[2]*t[2]+' = '+t[0]*t[0]+' + '+t[1]*t[1]+', deci unghiul drept este ∢'+opp[k]+'.']);}},
-{id:'trig',n:'Sinus, cosinus, tangentă',f:'sin B = AC / BC · cos B = AB / BC · tg B = AC / AB',
+{id:'trig',n:'Sinus, cosinus, tangentă',f:'sin B = AC / BC; cos B = AB / BC; tg B = AC / AB',
  s:'În triunghiul dreptunghic, sinusul unui unghi ascuțit este raportul dintre cateta opusă și ipotenuză, cosinusul este raportul dintre cateta alăturată și ipotenuză, iar tangenta este raportul dintre cateta opusă și cea alăturată.',
  w:'Triunghi dreptunghic în care știi o latură și un unghi de 30°, 45° sau 60°, sau știi două laturi și ți se cere unghiul. Așa începe problema III.5 din model.',
  c:'Opusă și alăturată se stabilesc față de unghiul despre care vorbești. De ținut minte: sin 30° = 1/2, sin 45° = √2/2, sin 60° = √3/2, tg 45° = 1.',
@@ -840,7 +965,7 @@ TH.push(
 {id:'patr',n:'Paralelogram, dreptunghi, romb, pătrat',f:'A romb = d₁ · d₂ / 2',
  s:'În orice paralelogram laturile opuse sunt egale și paralele, unghiurile opuse sunt egale, cele alăturate sunt suplementare, iar diagonalele se înjumătățesc. Dreptunghiul are diagonalele egale, rombul le are perpendiculare, iar pătratul le are și egale, și perpendiculare.',
  w:'Un patrulater cu diagonale: jumătățile de diagonale formează triunghiuri dreptunghice (romb) sau isoscele (dreptunghi).',
- c:'Diagonalele sunt perpendiculare doar în romb și în pătrat. Sunt egale doar în dreptunghi și în pătrat.',
+ c:'Dintre paralelograme, diagonalele perpendiculare caracterizează rombul (inclusiv pătratul), iar diagonalele egale caracterizează dreptunghiul (inclusiv pătratul). Pentru un patrulater oarecare, aceste proprietăți nu sunt suficiente.',
  fig:()=>fRomb('d₁/2','d₂/2',''),
  gen(){const v=rnd([0,1,2,3]),t=rnd(TR),a=t[0],b=t[1],c=t[2];
   if(v===0){const m=mk(c,[a+b,2*c,c+2,c-1],cm);return EX(fRomb(b,a,'?'),'Rombul ABCD are diagonalele AC = '+2*b+' cm și BD = '+2*a+' cm. Latura rombului este:',m,['Romb: diagonalele sunt perpendiculare și se înjumătățesc, deci OC = '+b+' cm și OD = '+a+' cm.','CD² = OC² + OD²','CD² = '+b*b+' + '+a*a+' = '+c*c+', deci latura este '+c+' cm.']);}
@@ -885,7 +1010,7 @@ TH.push(
   if(v===1){const m=mk(R*R,[2*R,4*R*R,2*R*R,R*R+R],x=>x+'π cm²');return EX(fCirc(R),'Un disc are raza de '+R+' cm. Aria discului este:',m,['Disc cu raza cunoscută.','A = πR²','A = π · '+R+'² = '+R*R+'π cm².']);}
   if(v===2){const m=mk(R*R,[4*R*R,2*R,2*R*R,R*R+2],x=>x+'π cm²');return EX(fCirc(''),'Un disc are diametrul de '+2*R+' cm. Aria discului este:',m,['Am diametrul; raza este jumătate din el: R = '+R+' cm.','A = πR²','A = π · '+R+'² = '+R*R+'π cm².']);}
   const r=rnd([2,4,6,8,10]),m=mk(r*r/4,[r*r,r*r/2,r/2,r*r/4+2],x=>x+'π cm²');return EX(fCirc(r),'Un sfert de disc are raza de '+r+' cm. Aria lui este:',m,['Sfert de disc: un sfert din aria discului întreg.','A = πR² / 4','A = π · '+r*r+' : 4 = '+r*r/4+'π cm².']);}},
-{id:'poli',n:'Triunghi echilateral, pătrat, hexagon regulat',f:'l₃ = R√3 · l₄ = R√2 · l₆ = R',
+{id:'poli',n:'Triunghi echilateral, pătrat, hexagon regulat',f:'l₃ = R√3; l₄ = R√2; l₆ = R',
  s:'Într-un cerc de rază R, triunghiul echilateral înscris are latura R√3, pătratul înscris are latura R√2, iar hexagonul regulat înscris are latura R. Diagonala pătratului de latură l este l√2.',
  w:'Poligon regulat înscris în cerc, diagonala unui pătrat, sau un hexagon regulat, care se descompune în 6 triunghiuri echilaterale.',
  c:'Hexagonul regulat are latura egală cu raza. Aria lui este de 6 ori aria unui triunghi echilateral de latură R.',
@@ -895,7 +1020,7 @@ TH.push(
   if(v===1){const R=rnd([2,3,4,5,6,8]),w=rnd([0,1,2]),L=[VI(R),VR(R,2),VR(R,3),VI(2*R)],cor=L[[2,1,0][w]];return EX(fPoly([3,4,6][w],'?'),['Un triunghi echilateral','Un pătrat','Un hexagon regulat'][w]+' este înscris într-un cerc de rază '+R+' cm. Latura lui este:',{options:L.map(x=>x.s+' cm'),ans:L.indexOf(cor)},['Poligon regulat înscris în cerc de rază R.',['l₃ = R√3','l₄ = R√2','l₆ = R'][w],'Latura este '+cor.s+' cm.']);}
   const l=rnd([2,4,6,8]),k=3*l*l/2,m=mk2(VR(k,3),[VR(l*l/4,3),VI(6*l),VR(2*k,3),VI(k)],' cm²');return EX(fPoly(6,l),'Un hexagon regulat are latura de '+l+' cm. Aria hexagonului este:',m,['Hexagonul regulat este format din 6 triunghiuri echilaterale de latură '+l+' cm.','Aria = 6 · l²√3 / 4','Aria = 6 · '+l*l+'√3 : 4 = '+rad(k,3)+' cm².']);}},
 {id:'dpl',n:'Dreaptă perpendiculară pe plan',f:'d ⊥ α ⇒ d ⊥ orice dreaptă din α',
- s:'O dreaptă perpendiculară pe un plan este perpendiculară pe orice dreaptă din acel plan. Unghiul unei drepte cu un plan este unghiul dintre dreaptă și proiecția ei pe plan. Distanța de la un punct la un plan este lungimea perpendicularei duse din punct pe plan.',
+ s:'O dreaptă perpendiculară pe un plan este perpendiculară pe orice dreaptă din acel plan. Pentru o dreaptă care nu este perpendiculară pe plan, unghiul cu planul este unghiul dintre dreaptă și proiecția ei ortogonală pe plan. Pentru o dreaptă perpendiculară pe plan, unghiul este de 90°. Distanța de la un punct la un plan este lungimea perpendicularei duse din punct pe plan.',
  w:'O muchie sau o înălțime perpendiculară pe bază: apar triunghiuri dreptunghice în spațiu. Se cere unghiul unei drepte cu planul bazei sau o distanță la un plan.',
  c:'Ca să arăți că d ⊥ α ai nevoie de DOUĂ drepte concurente din plan, ambele perpendiculare pe d.',
  fig:()=>f3(scTet(4,4)),
@@ -930,7 +1055,7 @@ TH.push(
   if(v===0){const Vv=l*l*h/3,m=mk(Vv,[l*l*h,2*l*ap,l*l*ap/3,Vv+8],cm3);return EX(sc3p(d,h),'Piramida patrulateră regulată VABCD are latura bazei de '+l+' cm și înălțimea VO = '+h+' cm. Volumul piramidei este:',m,['Piramidă cu baza pătrat: A_b = '+l+'² = '+l*l+' cm².','V = A_b · h / 3','V = '+l*l+' · '+h+' : 3 = '+Vv+' cm³.']);}
   if(v===1){const m=mk(2*l*ap,[2*l*h,4*l*ap,l*ap,2*l*ap+l*l],cm2);return EX(sc3p(d,h),'Piramida patrulateră regulată VABCD are latura bazei de '+l+' cm și înălțimea VO = '+h+' cm. Aria laterală a piramidei este:',m,['Am nevoie de apotema VM, din triunghiul VOM dreptunghic în O, cu OM = '+d+' cm.','VM² = VO² + OM², apoi A_l = P_b · VM / 2','VM = '+ap+' cm, A_l = '+4*l+' · '+ap+' : 2 = '+2*l*ap+' cm².']);}
   const m=mk(h,[Math.abs(ap-d),ap+d,h+2,h+1],cm);return EX(sc3p(d,h),'Piramida patrulateră regulată VABCD are latura bazei de '+l+' cm și apotema VM = '+ap+' cm. Înălțimea VO este:',m,['Triunghiul VOM este dreptunghic în O, cu OM = jumătate din latură = '+d+' cm.','VO² = VM² − OM²','VO² = '+ap*ap+' − '+d*d+' = '+h*h+', deci VO = '+h+' cm.']);}},
-{id:'vro',n:'Cilindrul și conul',f:'V cilindru = πR²h · V con = πR²h / 3',
+{id:'vro',n:'Cilindrul și conul',f:'V cilindru = πR²h; V con = πR²h / 3',
  s:'Cilindrul circular drept are aria laterală 2πRG și volumul πR²h. Conul circular drept are aria laterală πRG și volumul πR²h/3, iar raza, înălțimea și generatoarea lui formează un triunghi dreptunghic.',
  w:'Rezervoare, pahare, cornete: volum sau arie laterală. La con, generatoarea se află cu Pitagora.',
  c:'La con nu uita împărțirea la 3 în volum. Generatoarea este ipotenuza: G² = R² + h².',
@@ -977,7 +1102,7 @@ const L2=[
 {id:'a8',tags:['lm','pit'],gen(){const t=rnd(TRE),m=mk(t[2]/2,[t[2],(t[0]+t[1])/2,t[2]/2+2,t[0]/2],cm);return EX(fLm('?',''),'În triunghiul ABC, ∢A = 90°, AB = '+t[0]+' cm și AC = '+t[1]+' cm. M și N sunt mijloacele laturilor AB și AC. Lungimea segmentului MN este:',m,['MN este linie mijlocie, deci am nevoie de BC, care este ipotenuză.','BC² = AB² + AC², apoi MN = BC / 2','BC = '+t[2]+' cm, deci MN = '+t[2]/2+' cm.']);}},
 {id:'a9',tags:['cg','med'],gen(){const k=rnd([2,3,4,5,6]),m=mk(2*k,[3*k,k,4*k,6*k],cm);return EX(fMed('',6*k),'În triunghiul ABC, ∢A = 90° și BC = '+6*k+' cm. M este mijlocul lui BC, iar G este centrul de greutate al triunghiului. Lungimea segmentului AG este:',m,['AM este mediana din unghiul drept, iar G se află pe ea.','AM = BC / 2, apoi AG = 2/3 · AM','AM = '+3*k+' cm, AG = 2/3 · '+3*k+' = '+2*k+' cm.']);}},
 {id:'a10',tags:['ins'],gen(){let x,y,a;do{x=rnd([60,80,100,120,140]);y=rnd([60,80,100,120,140]);a=(360-x-y)/2;}while(a<20||a===(x+y)/2);const B=cpt(90),A=cpt(90+x),C=cpt(90-y),lab=(p,s)=>{const u=un(p,CO);return tx(p,s,u[0]*13,u[1]*13+5);},m=mk(a,[(x+y)/2,360-x-y,a+10,x/2],dg);
-  return EX(svgw(320,190,cB()+ln(B,A)+ln(B,C)+[A,B,C].map(dt).join('')+lab(A,'A')+lab(B,'B')+lab(C,'C')+tx(CO,'O',10,-6)),'Punctele A, B și C sunt pe un cerc. Arcul mic AB are '+x+'°, iar arcul mic BC are '+y+'°. Măsura unghiului ABC este:',m,['∢ABC este înscris și cuprinde arcul AC care nu îl conține pe B.','Arcul AC = 360° − arcul AB − arcul BC, apoi ∢ABC = arcul AC / 2','Arcul AC = '+(360-x-y)+'°, deci ∢ABC = '+a+'°.']);}},
+  return EX(svgw(320,190,cB()+ln(B,A)+ln(B,C)+[A,B,C].map(dt).join('')+lab(A,'A')+lab(B,'B')+lab(C,'C')+tx(CO,'O',10,-6)),'Punctele distincte A, B și C sunt pe un cerc. Arcele mici AB și BC au doar punctul B în comun. Arcul mic AB are '+x+'°, iar arcul mic BC are '+y+'°. Măsura unghiului ABC este:',m,['∢ABC este înscris și cuprinde arcul AC care nu îl conține pe B.','Arcul AC = 360° − arcul AB − arcul BC, apoi ∢ABC = arcul AC / 2','Arcul AC = '+(360-x-y)+'°, deci ∢ABC = '+a+'°.']);}},
 {id:'a11',tags:['tan','u30'],gen(){const k=rnd([3,4,5,6,7,8,9]);return EX(fTan(k,'',2*k,true),"Din punctul P, exterior unui cerc de centru O și rază "+k+" cm, se duc tangentele PT și PT'. Dacă OP = "+2*k+" cm, măsura unghiului TPT' este:",{options:['30°','60°','90°','120°'],ans:1},['Raza este perpendiculară pe tangentă: triunghiul OTP este dreptunghic în T, iar OT este jumătate din OP.','Cateta egală cu jumătate din ipotenuză se opune unui unghi de 30°',"∢OPT = 30° și, la fel, ∢OPT' = 30°, deci ∢TPT' = 60°."]);}},
 {id:'a12',tags:['coarda','u30'],gen(){const k=rnd([2,3,4,5,6]),m=mk2(VI(k),[VR(k,3),VI(2*k),VR(k,2),VR(2*k,3)],' cm');return EX(fCh(1,2,'?','',2*k),'Într-un cerc de centru O și rază '+2*k+' cm, coarda AB are ∢AOB = 120°. Distanța de la O la coarda AB este:',m,['Duc OM ⊥ AB. În triunghiul isoscel AOB, OM este și bisectoare: ∢BOM = 60°, deci ∢OBM = 30°.','În triunghiul dreptunghic OMB, OM este cateta opusă unghiului de 30°','OM = OB : 2 = '+k+' cm.']);}},
 {id:'a13',tags:['t3p','pit'],gen(){const t=rnd(TR),h=t[0],d=t[1],c=t[2],m=mk(c,[h,h+d,c+2,d],cm),sc=scTet(h,d,true);return EX(f3(sc),'Dreapta VA este perpendiculară pe planul triunghiului ABC, în care ∢ABC = 90°. Dacă VA = '+h+' cm și AB = '+d+' cm, distanța de la V la dreapta BC este:',m,['VA ⊥ (ABC) și AB ⊥ BC: din teorema celor trei perpendiculare, VB ⊥ BC.','Distanța este VB, cu VB² = VA² + AB²','VB² = '+h*h+' + '+d*d+' = '+c*c+', deci distanța este '+c+' cm.']);}},
@@ -1011,10 +1136,10 @@ const L3=[
 {id:'c14',tags:['med','u30'],gen(){const k=rnd([2,3,4,5,6]),m=mk(6*k,[4*k,8*k,12*k,2*k],cm);return EX(fMed('',4*k),'În triunghiul ABC, ∢A = 90°, ∢C = 30° și BC = '+4*k+' cm. M este mijlocul lui BC. Perimetrul triunghiului ABM este:',m,['Un unghi de 30° și mijlocul ipotenuzei: două teoreme pe aceeași figură.','AB = BC / 2 (cateta opusă unghiului de 30°) și AM = BC / 2 (mediana pe ipotenuză)','AB = AM = BM = '+2*k+' cm, deci perimetrul este '+6*k+' cm.']);}}
 ];
 CARE.push(
-{t:'În triunghiul isoscel ABC, cu AB = AC, știi ∢A = 40°. Vrei ∢B.',a:'sumt',w:'Unghiurile de la bază sunt egale, iar suma celor trei unghiuri este 180°.'},
-{t:'Triunghiul ABC este isoscel, cu AB = AC = 13 cm și BC = 10 cm. Vrei să arăți că piciorul înălțimii din A este mijlocul lui BC.',a:'iso',w:'În triunghiul isoscel, înălțimea dusă pe bază este și mediană.'},
-{t:'Vrei să arăți că două segmente sunt egale. Le găsești ca laturi în două triunghiuri care au câte două laturi egale și unghiul dintre ele egal.',a:'cong',w:'Două laturi și unghiul dintre ele: triunghiurile sunt congruente (LUL), deci și a treia latură este egală.'},
-{t:'În triunghiul ABC, ∢A = 90°, ∢B = 45° și BC = 8 cm. Vrei să afli AC.',a:'trig',x:['pit','u30'],w:'Știi ipotenuza și un unghi: sin B = AC / BC.'},
+{t:'În triunghiul isoscel ABC, cu AB = AC, știi ∢A = 40°. Vrei ∢B.',a:'sumt',x:['iso'],w:'Unghiurile de la bază sunt egale, iar suma celor trei unghiuri este 180°.'},
+{t:'Triunghiul ABC este isoscel, cu AB = AC = 13 cm și BC = 10 cm. Vrei să arăți că piciorul înălțimii din A este mijlocul lui BC.',a:'iso',x:['cong','pit'],w:'În triunghiul isoscel, înălțimea dusă pe bază este și mediană.'},
+{t:'Vrei să arăți că două segmente sunt egale. Le găsești ca laturi în două triunghiuri care au câte două laturi egale și unghiul dintre ele egal.',a:'cong',x:['crit'],w:'Două laturi și unghiul dintre ele: triunghiurile sunt congruente (LUL), deci și a treia latură este egală.'},
+{t:'În triunghiul ABC, ∢A = 90°, ∢B = 45° și BC = 8 cm. Vrei să afli AC.',a:'trig',x:['pit','u30','iso'],w:'Știi ipotenuza și un unghi: sin B = AC / BC.'},
 {t:'În triunghiul dreptunghic ABC știi catetele AB = 5 cm și AC = 5√3 cm. Vrei măsura unghiului B.',a:'trig',x:['u30'],w:'Două catete și se cere un unghi: tg B = AC / AB = √3, deci ∢B = 60°.'},
 {t:'Triunghiurile ABC și MNP au ∢A = ∢M și ∢B = ∢N. Știi AB, MN și BC. Vrei NP.',a:'crit',x:['tfa','thales'],w:'Două unghiuri egale: triunghiurile sunt asemenea (UU), deci laturile sunt proporționale.'},
 {t:'Două triunghiuri asemenea au raportul laturilor 2/3. Știi aria celui mic și o vrei pe a celui mare.',a:'crit',x:['tfa'],w:'Raportul ariilor este pătratul raportului de asemănare: 4/9.'},
@@ -1023,7 +1148,7 @@ CARE.push(
 {t:'În paralelogramul ABCD știi ∢A = 70°. Vrei ∢B.',a:'patr',x:['sumt'],w:'În paralelogram, unghiurile alăturate aceleiași laturi sunt suplementare.'},
 {t:'O roată are raza de 30 cm. Vrei distanța parcursă la o rotație completă.',a:'cerc',w:'O rotație completă înseamnă lungimea cercului: 2πR.'},
 {t:'PT este tangentă în T la cercul de centru O. Vrei să arăți că triunghiul OTP este dreptunghic.',a:'tan',x:['rpit'],w:'Raza dusă în punctul de tangență este perpendiculară pe tangentă.'},
-{t:'Într-un cerc de rază 10 cm, o coardă AB se află la 6 cm de centru. Vrei să arăți că piciorul perpendicularei din centru este mijlocul lui AB.',a:'coarda',w:'Perpendiculara din centru pe o coardă trece prin mijlocul coardei.'},
+{t:'Într-un cerc de rază 10 cm, o coardă AB se află la 6 cm de centru. Vrei să arăți că piciorul perpendicularei din centru este mijlocul lui AB.',a:'coarda',x:['iso','cong','pit'],w:'Perpendiculara din centru pe o coardă trece prin mijlocul coardei.'},
 {t:'Un pătrat este înscris într-un cerc de rază 5 cm. Vrei latura pătratului.',a:'poli',x:['pit'],w:'Pătratul înscris în cercul de rază R are latura R√2.'},
 {t:'MA este perpendiculară pe planul pătratului ABCD. Vrei unghiul dintre dreapta MC și planul (ABC).',a:'dpl',x:['t3p','died'],w:'Unghiul dreptei cu planul este unghiul dintre MC și proiecția ei AC, adică ∢MCA.'},
 {t:'În piramida patrulateră regulată VABCD vrei unghiul dintre fața (VBC) și planul bazei.',a:'died',x:['dpl'],w:'Unghi între două plane: iei perpendicularele pe muchia comună BC, adică apotemele VM și OM.'},
@@ -1069,7 +1194,7 @@ const BANK=[
   steps:[S(0,'Coboară perpendicularele din D și din C pe AB. Cât este AE?','Fie DE ⊥ AB și CF ⊥ AB. EFCD este dreptunghi, deci EF = CD, iar AE = FB = (AB − CD) : 2 = '+x+' cm.'),S(0,'Triunghiul AED este dreptunghic în E.','DE² = AD² − AE² = '+L*L+' − '+x*x+' = '+h*h+', deci DE = '+h+' cm.'),
    S(1,'Scrie formula ariei trapezului.','Aria = (AB + CD) · DE : 2 = ('+AB+' + '+b+') · '+h+' : 2 = '+ar+' cm².'),S(1,'Pentru diagonala AC folosește triunghiul AFC. Cât este AF?','AF = AB − FB = '+AB+' − '+x+' = '+(AB-x)+' cm.'),
    S(1,'Triunghiul AFC este dreptunghic în F.','AC² = AF² + CF² = '+(AB-x)*(AB-x)+' + '+h*h+' = '+ac*ac+', deci AC = '+ac+' cm.')],
-  fig:()=>{const k=235/AB,A=[42,150],B=[42+AB*k,150],D=[42+x*k,150-h*k],C=[42+(x+b)*k,150-h*k],E=[D[0],150],F=[C[0],150];return svgw(320,172,pg([A,B,C,D],'e')+ln(D,E,'aux')+ln(C,F,'aux')+ln(A,C,'hl')+ra(E,D,B,6)+ra(F,C,B,6)+tx(A,'A',-9,14)+tx(B,'B',9,14)+tx(C,'C',9,-6)+tx(D,'D',-9,-6)+tx(E,'E',0,17)+tx(F,'F',0,17));}};}},
+  fig:()=>{const k=Math.min(235/AB,125/h),x0=(320-AB*k)/2,A=[x0,150],B=[x0+AB*k,150],D=[x0+x*k,150-h*k],C=[x0+(x+b)*k,150-h*k],E=[D[0],150],F=[C[0],150];return svgw(320,172,pg([A,B,C,D],'e')+ln(D,E,'aux')+ln(C,F,'aux')+ln(A,C,'hl')+ra(E,D,B,6)+ra(F,C,B,6)+tx(A,'A',-9,14)+tx(B,'B',9,14)+tx(C,'C',9,-6)+tx(D,'D',-9,-6)+tx(E,'E',0,17)+tx(F,'F',0,17));}};}},
 {id:'b4',chip:'Paralelogram cu unghi de 60°',sp:0,make(){const k=rnd([2,3,4,5]);
  return{st:'ABCD este un paralelogram cu AB = '+3*k+' cm, AD = '+2*k+' cm și ∢BAD = 60°.',parts:['a) Arată că distanța de la D la dreapta AB este '+rad(k,3)+' cm. (2p)','b) Calculează aria paralelogramului și lungimea diagonalei BD. (3p)'],
   steps:[S(0,'Duci DE ⊥ AB. Ce raport trigonometric leagă DE de AD?','Fie DE ⊥ AB, cu E pe AB. În triunghiul dreptunghic AED, sin 60° = DE / AD.'),S(0,'sin 60° = √3/2.','DE = '+2*k+' · √3/2 = '+rad(k,3)+' cm.'),
@@ -1126,6 +1251,8 @@ const nz=x=>x<0?'−'+fmt(-x):fmt(x);
 const frS=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;if(d<0){n=-n;d=-d;}return d===1?nz(n):nz(n)+'/'+d;};
 const VF=(n,d)=>V(n/d,frS(n,d));
 const sup=(b,e)=>b+'<sup>'+e+'</sup>';
+const powerOpts=(correct,candidates)=>{const options=[],seen=new Set(),add=p=>{const value=(BigInt(p[0])**BigInt(p[1])).toString();if(options.length<4&&!seen.has(value)){seen.add(value);options.push(sup(p[0],p[1]));}};
+ add(correct);candidates.forEach(add);let k=1;while(options.length<4)add([correct[0],correct[1]+k++]);return pickOpt(options,sup(correct[0],correct[1]));};
 const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 function mkz(cor,cands,f){const set=[cor];cands.forEach(c=>{if(set.length<4&&Number.isInteger(c)&&!set.includes(c))set.push(c);});let k=1;while(set.length<4){const c=cor+k*(k%2?1:-1);if(!set.includes(c))set.push(c);k++;}set.sort((a,b)=>a-b);return{options:set.map(f||nz),ans:set.indexOf(cor)};}
 const lin=(a,b)=>(a===1?'':a===-1?'−':nz(a))+'x'+(b===0?'':b<0?' − '+(-b):' + '+b);
@@ -1176,7 +1303,7 @@ const ATH=[
   if(v===1){const m=mk(n-r,[r,n+r,n-p,n-r+10],lei);return EX('','Un produs costă '+n+' lei. După o reducere de '+p+'%, prețul produsului este:',m,['Reducere cu un procent din preț.','Reducerea = p% din preț; prețul nou = preț − reducere','Reducerea este '+p+' · '+n+' : 100 = '+r+' lei, deci prețul nou este '+n+' − '+r+' = '+(n-r)+' lei.']);}
   if(v===2){const m=mk(p,[100-p,p/2,p+5,p*2],x=>x+'%');return EX('','Numărul '+r+' reprezintă din numărul '+n+':',m,['Cât la sută reprezintă un număr din altul.','p = a · 100 / b',r+' · 100 : '+n+' = '+p+', deci '+p+'%.']);}
   const f=rnd([[3,4],[2,5],[5,6],[2,3],[3,8]]),N=f[1]*rnd([6,10,12,15,20]),R=N*f[0]/f[1],m=mk(R,[N*f[1]/f[0],N-R,N/f[1],R+f[0]],String);return EX('',f[0]+'/'+f[1]+' din '+N+' este:',m,['Fracție dintr-un număr.','a/b din n = n · a : b',N+' · '+f[0]+' : '+f[1]+' = '+R+'.']);}},
-{id:'qzec',n:'Fracții zecimale periodice',f:'0,(a) = a/9 · 0,(ab) = ab/99',
+{id:'qzec',n:'Fracții zecimale periodice',f:'0,(a) = a/9; 0,(ab) = ab/99',
  s:'O fracție zecimală periodică are un grup de cifre care se repetă la nesfârșit, scris între paranteze: 3,5(1) = 3,5111… și 3,(51) = 3,5151…. Se compară scriind mai multe zecimale. O fracție periodică simplă se transformă punând perioada la numărător și atâția de 9 câte cifre are perioada la numitor.',
  w:'Se cere cel mai mare sau cel mai mic număr dintr-o mulțime de zecimale, ori transformarea în fracție ordinară. Este itemul I.4 din model.',
  c:'3,5(1) și 3,(51) nu sunt același număr. Scrie 4–5 zecimale din fiecare înainte să compari.',
@@ -1186,23 +1313,23 @@ const ATH=[
    return EX('','Cel mai mare element al mulțimii A = { '+o.join('; ')+' } este:',{options:o,ans:k},['Compar numere zecimale, dintre care două sunt periodice.',X+','+a+'('+b+') = '+X+','+a+b+b+b+'… și '+X+',('+a+b+') = '+X+','+a+b+a+b+'…','Primele două zecimale coincid. La a treia zecimală apar 0, '+b+', '+a+' și '+b+(a>b?'; cea mai mare este '+a:'; apoi, la a patra zecimală, '+X+','+a+'('+b+') are '+b+', iar '+X+','+a+b+b+' are 0')+'. Cel mai mare este '+o[k]+'.']);}
   if(v===1){const a=rnd([1,2,3,4,5,6,7,8]),m=mk2(VF(a,9),[VF(a,10),VF(a,90),VF(a,99),VF(a,100)]);return EX('','Fracția zecimală periodică 0,('+a+') este egală cu:',m,['Fracție periodică simplă, cu o cifră în perioadă.','0,(a) = a/9','0,('+a+') = '+a+'/9'+(gcd(a,9)>1?' = '+frS(a,9):'')+'.']);}
   let a,b;do{a=ri(1,8);b=ri(1,9);}while(a===b);const m=mk2(VF(9*a+b,90),[VF(10*a+b,99),VF(10*a+b,100),VF(10*a+b,90),VF(9*a+b,99)]);return EX('','Fracția zecimală periodică 0,'+a+'('+b+') este egală cu:',m,['Fracție periodică mixtă: o cifră înaintea perioadei, o cifră în perioadă.','0,a(b) = (ab − a) / 90','0,'+a+'('+b+') = ('+(10*a+b)+' − '+a+') / 90 = '+(9*a+b)+'/90'+(gcd(9*a+b,90)>1?' = '+frS(9*a+b,90):'')+'.']);}},
-{id:'qput',n:'Puteri',f:'aᵐ · aⁿ = aᵐ⁺ⁿ · aᵐ : aⁿ = aᵐ⁻ⁿ · (aᵐ)ⁿ = aᵐⁿ',
+{id:'qput',n:'Puteri',f:'aᵐ · aⁿ = aᵐ⁺ⁿ; aᵐ : aⁿ = aᵐ⁻ⁿ; (aᵐ)ⁿ = aᵐⁿ',
  s:'La înmulțirea puterilor cu aceeași bază se adună exponenții, la împărțire se scad, iar la ridicarea unei puteri la altă putere exponenții se înmulțesc. Orice număr nenul la puterea 0 este 1.',
  w:'Calcule cu puteri care au aceeași bază sau care se pot aduce la aceeași bază.',
  c:'Regulile merg doar pentru aceeași bază. Și 2⁵ + 2⁵ nu este 2¹⁰, ci 2 · 2⁵ = 2⁶.',
  fig:()=>'',
  gen(){const v=rnd([0,1,2,3]),b=rnd([2,3,5]);let m,n;do{m=ri(2,7);n=ri(2,5);}while(m===n||m+n===m*n||m*n===m+n+1);
-  if(v===0){const o=pickOpt([sup(b,m+n),sup(b,m*n),sup(b*b,m+n),sup(b,m+n+1)],sup(b,m+n));return EX('','Rezultatul calculului '+sup(b,m)+' · '+sup(b,n)+' este:',o,['Înmulțire de puteri cu aceeași bază.','aᵐ · aⁿ = aᵐ⁺ⁿ',sup(b,m)+' · '+sup(b,n)+' = '+sup(b,m+'+'+n)+' = '+sup(b,m+n)+'.']);}
-  if(v===1){const o=pickOpt([sup(b,m*n),sup(b,m+n),sup(b,m*n+1),sup(b*n,m)],sup(b,m*n));return EX('','Rezultatul calculului ('+sup(b,m)+')'+'<sup>'+n+'</sup> este:',o,['Putere ridicată la altă putere.','(aᵐ)ⁿ = aᵐⁿ','('+sup(b,m)+')<sup>'+n+'</sup> = '+sup(b,m+'·'+n)+' = '+sup(b,m*n)+'.']);}
-  if(v===2){const M=Math.max(m,n)+2,N=Math.min(m,n),o=pickOpt([sup(b,M-N),sup(b,M+N),sup(b,M*N),sup(1,M-N)],sup(b,M-N));return EX('','Rezultatul calculului '+sup(b,M)+' : '+sup(b,N)+' este:',o,['Împărțire de puteri cu aceeași bază.','aᵐ : aⁿ = aᵐ⁻ⁿ',sup(b,M)+' : '+sup(b,N)+' = '+sup(b,M+'−'+N)+' = '+sup(b,M-N)+'.']);}
-  const a=rnd([3,4,5,6]),o=pickOpt([sup(2,a+1),sup(2,2*a),sup(2,a*a),sup(2,a+2)],sup(2,a+1));return EX('','Rezultatul calculului '+sup(2,a)+' + '+sup(2,a)+' este:',o,['Adunare de două puteri egale; aici nu se adună exponenții.','x + x = 2 · x, apoi aᵐ · aⁿ = aᵐ⁺ⁿ',sup(2,a)+' + '+sup(2,a)+' = 2 · '+sup(2,a)+' = '+sup(2,a+1)+'.']);}},
-{id:'qrad',n:'Radicali',f:'√(a² · b) = a√b · √a · √b = √(ab)',
- s:'Un factor care este pătrat perfect iese de sub radical: √(a² · b) = a√b. Radicalii cu același număr sub radical se adună ca termenii asemenea. Pentru a raționaliza numitorul k/√n, amplifici cu √n.',
+  if(v===0){const o=powerOpts([b,m+n],[[b,m*n],[b*b,m+n],[b,m+n+1]]);return EX('','Rezultatul calculului '+sup(b,m)+' · '+sup(b,n)+' este:',o,['Înmulțire de puteri cu aceeași bază.','aᵐ · aⁿ = aᵐ⁺ⁿ',sup(b,m)+' · '+sup(b,n)+' = '+sup(b,m+'+'+n)+' = '+sup(b,m+n)+'.']);}
+  if(v===1){const o=powerOpts([b,m*n],[[b,m+n],[b,m*n+1],[b*n,m]]);return EX('','Rezultatul calculului ('+sup(b,m)+')'+'<sup>'+n+'</sup> este:',o,['Putere ridicată la altă putere.','(aᵐ)ⁿ = aᵐⁿ','('+sup(b,m)+')<sup>'+n+'</sup> = '+sup(b,m+'·'+n)+' = '+sup(b,m*n)+'.']);}
+  if(v===2){const M=Math.max(m,n)+2,N=Math.min(m,n),o=powerOpts([b,M-N],[[b,M+N],[b,M*N],[1,M-N]]);return EX('','Rezultatul calculului '+sup(b,M)+' : '+sup(b,N)+' este:',o,['Împărțire de puteri cu aceeași bază.','aᵐ : aⁿ = aᵐ⁻ⁿ',sup(b,M)+' : '+sup(b,N)+' = '+sup(b,M+'−'+N)+' = '+sup(b,M-N)+'.']);}
+  const a=rnd([3,4,5,6]),o=powerOpts([2,a+1],[[2,2*a],[2,a*a],[2,a+2]]);return EX('','Rezultatul calculului '+sup(2,a)+' + '+sup(2,a)+' este:',o,['Adunare de două puteri egale; aici nu se adună exponenții.','x + x = 2 · x, apoi aᵐ · aⁿ = aᵐ⁺ⁿ',sup(2,a)+' + '+sup(2,a)+' = 2 · '+sup(2,a)+' = '+sup(2,a+1)+'.']);}},
+{id:'qrad',n:'Radicali',f:'√(a² · b) = |a|√b (b ≥ 0); √a · √b = √(ab) (a, b ≥ 0)',
+ s:'Pentru orice număr real a și b ≥ 0, √(a² · b) = |a|√b. Dacă a ≥ 0, rezultă √(a² · b) = a√b. Pentru a, b ≥ 0, avem √a · √b = √(ab). Radicalii cu același număr sub radical se adună ca termenii asemenea. Pentru a raționaliza numitorul k/√n, cu n > 0, amplifici cu √n.',
  w:'Radicali de adus la forma cea mai simplă, sume de radicali, fracții cu radical la numitor.',
  c:'√a + √b nu este √(a + b). Se pot aduna doar radicalii identici: 2√3 + 5√3 = 7√3.',
  fig:()=>'',
  gen(){const v=rnd([0,1,2,3]),n=rnd([2,3,5,6,7]),nn={2:3,3:5,5:6,6:7,7:10}[n];
-  if(v===0){const k=rnd([2,3,4,5,6]),m=mk2(VR(k,n),[VR(k*k,n),VI(k*n),VR(2*k,n),VR(k,nn)]);return EX('','Numărul √'+k*k*n+' este egal cu:',m,['Caut un pătrat perfect care divide numărul de sub radical.','√(a² · b) = a√b','√'+k*k*n+' = √('+k*k+' · '+n+') = '+rad(k,n)+'.']);}
+  if(v===0){const k=rnd([2,3,4,5,6]),m=mk2(VR(k,n),[VR(k*k,n),VI(k*n),VR(2*k,n),VR(k,nn)]);return EX('','Numărul √'+k*k*n+' este egal cu:',m,['Caut un pătrat perfect care divide numărul de sub radical.','√(a² · b) = |a|√b; aici a ≥ 0','√'+k*k*n+' = √('+k*k+' · '+n+') = '+rad(k,n)+'.']);}
   if(v===1){const a=ri(2,6),b=ri(2,6),c=ri(1,a+b-2),r=a+b-c,m=mk2(VR(r,n),[VR(a+b+c,n),VR(r+1,n),VI(r),VR(r,nn)]);return EX('','Rezultatul calculului '+rad(a,n)+' + '+rad(b,n)+' − '+rad(c,n)+' este:',m,['Toți termenii au același radical: sunt termeni asemenea.','a√n + b√n − c√n = (a + b − c)√n','('+a+' + '+b+' − '+c+')√'+n+' = '+rad(r,n)+'.']);}
   if(v===2){const mm=rnd([2,3,4,5]),k=mm*n,m=mk2(VR(mm,n),[VR(k,n),VI(mm),VR(mm,nn),VI(k)]);return EX('','După raționalizarea numitorului, fracția '+k+'/√'+n+' este egală cu:',m,['Radical la numitor: amplific fracția cu acel radical.','k/√n = k√n / n',k+'/√'+n+' = '+k+'√'+n+' / '+n+' = '+rad(mm,n)+'.']);}
   const p=rnd([[2,8,4],[3,12,6],[5,20,10],[2,18,6],[3,27,9],[2,32,8],[6,24,12]]),m=mk(p[2],[p[0]+p[1],p[0]*p[1],2*p[2],p[2]+1],String);return EX('','Rezultatul calculului √'+p[0]+' · √'+p[1]+' este:',m,['Produs de radicali.','√a · √b = √(ab)','√'+p[0]+' · √'+p[1]+' = √'+p[0]*p[1]+' = '+p[2]+'.']);}},
@@ -1216,17 +1343,17 @@ const ATH=[
   if(v===1){const a=-ri(1,4),b=ri(2,6),t=rnd([0,1,2,3]),I=['['+nz(a)+', '+b+']','('+nz(a)+', '+b+')','['+nz(a)+', '+b+')','('+nz(a)+', '+b+']'][t],cn=[b-a+1,b-a-1,b-a,b-a][t],m=mk(cn,[b-a+1,b-a,b-a-1,b-a+2],String);return EX('','Numărul numerelor întregi din intervalul '+I+' este:',m,['Număr întregii dintr-un interval; mă uit la paranteze.','Paranteza pătrată include capătul, cea rotundă îl exclude.','Întregii sunt de la '+nz(t===1||t===3?a+1:a)+' la '+(t===1||t===2?b-1:b)+', adică '+cn+' numere.']);}
   if(v===2){const k=ri(2,9);return EX('','Soluțiile ecuației |x| = '+k+' sunt:',{options:['doar '+k,'doar −'+k,'−'+k+' și '+k,'ecuația nu are soluții'],ans:2},['Ecuație cu modul.','|x| = k, cu k > 0, are soluțiile x = k și x = −k.','x = '+k+' sau x = −'+k+'.']);}
   const a=ri(1,4),r=ri(5,8),o=pickOpt([nz(a-r)+' și '+(a+r),'doar '+(a+r),'−'+r+' și '+r,(r-a)+' și '+(a+r)],nz(a-r)+' și '+(a+r));return EX('','Soluțiile ecuației |x − '+a+'| = '+r+' sunt:',o,['Ecuație cu modul: expresia din modul poate fi '+r+' sau −'+r+'.','x − '+a+' = '+r+' sau x − '+a+' = −'+r,'x = '+(a+r)+' sau x = '+nz(a-r)+'.']);}},
-{id:'qprop',n:'Proporții și proporționalitate',f:'a/b = c/d ⇔ a · d = b · c',
+{id:'qprop',n:'Proporții și proporționalitate',f:'a/b = c/d ⇔ a · d = b · c (b ≠ 0, d ≠ 0)',
  s:'Într-o proporție, produsul mezilor este egal cu produsul extremilor. Două mărimi sunt direct proporționale dacă raportul lor rămâne constant și invers proporționale dacă produsul lor rămâne constant.',
  w:'„x kg costă…”, „n muncitori termină în…”, împărțirea unei sume în părți proporționale. Este itemul I.2 din model.',
- c:'Întâi stabilește dacă mărimile cresc împreună (direct) sau una crește când cealaltă scade (invers). Mai mulți muncitori înseamnă mai puține zile.',
+ c:'Faptul că două mărimi cresc împreună nu dovedește proporționalitatea directă: raportul lor trebuie să fie constant. La proporționalitatea inversă, produsul trebuie să rămână constant. Pentru muncitori presupui același ritm de lucru și aceeași lucrare.',
  fig:()=>'',
  gen(){const v=rnd([0,0,1,2,3]);
   if(v===0){const p=rnd([2,3,4,5,6]),a=rnd([3,4,5,6,8]);let b;do{b=rnd([2,3,5,7,9]);}while(b===a);const m=mk(p*b,[p*a,p,p*a+b,p*b+p],lei);return EX('',a+' kg de mere costă '+p*a+' lei. '+b+' kg de mere, de același fel, costă:',m,['Cantitatea și prețul sunt direct proporționale.','Aflu prețul unui kilogram, apoi înmulțesc.','1 kg costă '+p*a+' : '+a+' = '+p+' lei, deci '+b+' kg costă '+p*b+' lei.']);}
   if(v===1){const t=rnd([[6,4,8,3],[4,6,3,8],[8,3,6,4],[5,6,10,3],[10,3,6,5],[6,10,4,15],[9,4,6,6],[12,5,10,6]]),m=mk(t[3],[t[1]*t[2]/t[0],t[0]*t[1],t[3]+1,t[1]],x=>x+' zile');return EX('',t[0]+' muncitori termină o lucrare în '+t[1]+' zile. În același ritm, '+t[2]+' muncitori ar termina lucrarea în:',m,['Numărul de muncitori și numărul de zile sunt invers proporționale.','Produsul rămâne constant: muncitori · zile.',t[0]+' · '+t[1]+' = '+t[0]*t[1]+', deci '+t[2]+' muncitori au nevoie de '+t[0]*t[1]+' : '+t[2]+' = '+t[3]+' zile.']);}
   if(v===2){const t=rnd([[6,10,4],[8,9,6],[12,5,4],[15,4,6],[9,8,12],[10,6,4]]),x=t[0]*t[1]/t[2],m=mk(x,[t[0]+t[1]-t[2],x+1,x+3,t[0]*t[1]],String);return EX('','Dacă x/'+t[0]+' = '+t[1]+'/'+t[2]+', atunci x este egal cu:',m,['O proporție cu un termen necunoscut.','Produsul mezilor = produsul extremilor.','x · '+t[2]+' = '+t[0]+' · '+t[1]+', deci x = '+t[0]*t[1]+' : '+t[2]+' = '+x+'.']);}
   const f=rnd([[2,3],[3,5],[1,4],[3,4],[2,5]]),k=rnd([4,5,6,8,10]),Sm=k*(f[0]+f[1]),m=mk(k*f[1],[k*f[0],k,Sm-k,Sm/2],lei);return EX('','Suma de '+Sm+' lei se împarte în două părți direct proporționale cu numerele '+f[0]+' și '+f[1]+'. Partea mai mare este:',m,['Împărțire în părți direct proporționale.','Părțile sunt '+f[0]+'k și '+f[1]+'k, cu '+f[0]+'k + '+f[1]+'k = suma.',(f[0]+f[1])+'k = '+Sm+', k = '+k+', deci partea mai mare este '+f[1]+' · '+k+' = '+k*f[1]+' lei.']);}},
-{id:'qmed',n:'Medii',f:'m_a = (a + b) / 2 · m_g = √(a · b)',
+{id:'qmed',n:'Medii',f:'m_a = (a + b) / 2; m_g = √(a · b)',
  s:'Media aritmetică este suma numerelor împărțită la câte sunt. Media aritmetică ponderată înmulțește fiecare număr cu ponderea lui și împarte la suma ponderilor. Media geometrică a două numere pozitive este radicalul produsului lor.',
  w:'Note, temperaturi, vârste, „media geometrică a numerelor…”. Este itemul I.5 din model.',
  c:'La media geometrică înmulțești numerele, nu le aduni. La cea ponderată împarți la suma ponderilor, nu la câte numere sunt.',
@@ -1245,8 +1372,8 @@ const ATH=[
   if(v===0){let r,a,g;do{r=ri(2,6);a=ri(2,7);g=ri(1,5);}while(r===a||r===g||a===g);const t=r+a+g,m=mk2(VF(r,t),[VF(r,a+g),VF(a,t),VF(g,t),VF(1,r)]);return EX('','Într-o urnă sunt '+r+' bile roșii, '+a+' bile albastre și '+g+' bile verzi. Se extrage o bilă la întâmplare. Probabilitatea ca bila să fie roșie este:',m,['O extragere la întâmplare: număr cazurile favorabile și pe cele posibile.','P = cazuri favorabile / cazuri posibile','Sunt '+r+' bile roșii din '+t+' bile, deci P = '+r+'/'+t+(gcd(r,t)>1?' = '+frS(r,t):'')+'.']);}
   if(v===1){const e=rnd([['un număr par',3,'2, 4, 6'],['un număr mai mare decât 4',2,'5, 6'],['un număr prim',3,'2, 3, 5'],['un divizor al lui 6',4,'1, 2, 3, 6'],['un multiplu de 3',2,'3, 6'],['cel mult 5',5,'1, 2, 3, 4, 5']]),m=mk2(VF(e[1],6),[VF(1,6),VF(1,2),VF(1,3),VF(2,3),VF(5,6)]);return EX('','Se aruncă un zar obișnuit. Probabilitatea de a obține '+e[0]+' este:',m,['Un zar are 6 fețe, deci 6 cazuri posibile.','P = cazuri favorabile / cazuri posibile','Cazurile favorabile sunt '+e[2]+', adică '+e[1]+' din 6, deci P = '+frS(e[1],6)+'.']);}
   const n=rnd([20,30,40,50]),d=rnd([3,4,6,7]),c=Math.floor(n/d),m=mk2(VF(c,n),[VF(d,n),VF(c+1,n),VF(c-1,n),VF(1,d)]);return EX('','Se alege la întâmplare un număr natural de la 1 la '+n+'. Probabilitatea ca numărul ales să fie divizibil cu '+d+' este:',m,['Număr multiplii lui '+d+' dintre primele '+n+' numere.','P = cazuri favorabile / cazuri posibile','Multiplii lui '+d+' până la '+n+' sunt '+(c<=4?Array.from({length:c},(_,i)=>(i+1)*d).join(', '):d+', '+2*d+', …, '+c*d)+', adică '+c+' numere. P = '+c+'/'+n+(gcd(c,n)>1?' = '+frS(c,n):'')+'.']);}},
-{id:'qstat',n:'Date, tabele și diagrame',f:'mediana = valoarea din mijloc, după ordonare',
- s:'Dintr-o diagramă se citesc valorile de pe axă, apoi se compară sau se adună. Mediana unui șir este valoarea din mijloc după ce ordonezi numerele. Modul este valoarea care apare cel mai des. Amplitudinea este diferența dintre cea mai mare și cea mai mică valoare.',
+{id:'qstat',n:'Date, tabele și diagrame',f:'mediana: valoarea centrală sau media celor două valori centrale',
+ s:'Dintr-o diagramă se citesc valorile de pe axă, apoi se compară sau se adună. Pentru mediană, ordonezi mai întâi numerele. Dacă numărul valorilor este impar, mediana este valoarea din mijloc; dacă este par, mediana este media aritmetică a celor două valori centrale. Modul este valoarea care apare cel mai des. Amplitudinea este diferența dintre cea mai mare și cea mai mică valoare.',
  w:'Un tabel sau o diagramă cu coloane și o afirmație de verificat. Este itemul I.6 din model, cu răspuns adevărat sau fals.',
  c:'Pentru mediană ordonezi întâi numerele. „Un sfert din” înseamnă împărțit la 4, nu minus 4.',
  fig:()=>fBars(['ian','feb','mar','apr','mai'],[1500,2000,500,2500,1000],500),
@@ -1255,9 +1382,9 @@ const ATH=[
    if(v===2){const mx=Math.max.apply(null,vals),mn=Math.min.apply(null,vals),m=mk(mx-mn,[mx,mx+mn,mn,mx-mn+500],String);return EX(fBars(sh,vals,500),'Diagrama arată numărul de cărți vândute de o librărie în primele cinci luni ale anului. Diferența dintre cea mai bună și cea mai slabă lună este de:',m,['Citesc de pe diagramă cea mai mare și cea mai mică valoare.','Diferența = valoarea maximă − valoarea minimă',mx+' − '+mn+' = '+(mx-mn)+' cărți.']);}
    const R=rnd([['dublul',2,1],['jumătate',1,2],['un sfert',1,4],['triplul',3,1]]);if(rnd([0,1])){const base=500*ri(1,R[1]*R[2]===4?1:2);vals[j]=base*R[2];vals[i]=base*R[1];if(vals[i]>3000||vals[j]>3000){vals[j]=500*R[2];vals[i]=500*R[1];}}
    const tr=vals[i]*R[2]===vals[j]*R[1];return EX(fBars(sh,vals,500),'Diagrama arată numărul de cărți vândute de o librărie în primele cinci luni ale anului. Afirmația „Numărul de cărți vândute în '+L[i]+' este '+(R[0]==='jumătate'?'jumătate din numărul':R[0]==='un sfert'?'un sfert din numărul':R[0]+' numărului')+' de cărți vândute în '+L[j]+'” este:',{options:['adevărată','falsă'],ans:tr?0:1},['Citesc de pe diagramă cele două valori.','Verific relația dintre ele prin calcul.','În '+L[i]+' s-au vândut '+vals[i]+' cărți, iar în '+L[j]+' '+vals[j]+'. '+(R[0]==='dublul'?'Dublul lui '+vals[j]+' este '+2*vals[j]:R[0]==='triplul'?'Triplul lui '+vals[j]+' este '+3*vals[j]:R[0]==='jumătate'?'Jumătate din '+vals[j]+' este '+vals[j]/2:'Un sfert din '+vals[j]+' este '+vals[j]/4)+', deci afirmația este '+(tr?'adevărată':'falsă')+'.']);}
-  if(v===1){const s=[];let x=ri(2,6);for(let i=0;i<5;i++){s.push(x);x+=ri(1,4);}const Lx=shuf(s.slice()),m=mk(s[2],[Lx[2],s[1],s[3],Math.round((s[0]+s[4])/2)],String);return EX('','Mediana șirului de date '+Lx.join(', ')+' este:',m,['Mediana: ordonez întâi datele.','Mediana este valoarea din mijloc a șirului ordonat.','Ordonat: '+s.join(', ')+'. Valoarea din mijloc este '+s[2]+'.']);}
+  if(v===1){const N=rnd([5,6]),s=[];let x=ri(2,6);for(let i=0;i<N;i++){s.push(x);x+=ri(1,4);}const Lx=shuf(s.slice()),k=Math.floor(N/2),median=N%2?s[k]:(s[k-1]+s[k])/2,m=mk2(VI(median),[VI(Lx[k]),VI(s[k-1]),VI(s[k]),VI((s[0]+s[N-1])/2),VI(median+1)]);return EX('','Mediana șirului de date '+Lx.join(', ')+' este:',m,['Mediana: ordonez întâi datele.',N%2?'Pentru un număr impar de valori, mediana este valoarea din mijloc a șirului ordonat.':'Pentru un număr par de valori, mediana este media aritmetică a celor două valori centrale.','Ordonat: '+s.join(', ')+'. '+(N%2?'Valoarea din mijloc este '+fmt(median)+'.':'Valorile centrale sunt '+s[k-1]+' și '+s[k]+'. Mediana este ('+s[k-1]+' + '+s[k]+') : 2 = '+fmt(median)+'.')]);}
   const a=ri(4,9),pool=shuf([4,5,6,7,8,9,10].filter(z=>z!==a)),b=pool[0],c=pool[1],Ls=shuf([a,a,a,b,b,c,pool[2]]),m=mk(a,[b,c,3,7],String);return EX('','Notele unui elev la matematică sunt '+Ls.join(', ')+'. Modul acestui șir de date este:',m,['Modul: valoarea care apare cel mai des.','Număr de câte ori apare fiecare valoare.','Nota '+a+' apare de 3 ori, mai des decât oricare alta, deci modul este '+a+'.']);}},
-{id:'qfcp',n:'Formule de calcul prescurtat',f:'(a ± b)² = a² ± 2ab + b² · (a − b)(a + b) = a² − b²',
+{id:'qfcp',n:'Formule de calcul prescurtat',f:'(a ± b)² = a² ± 2ab + b²; (a − b)(a + b) = a² − b²',
  s:'Pătratul unei sume este suma pătratelor plus dublul produsului. Pătratul unei diferențe are dublul produsului cu minus. Produsul dintre sumă și diferență este diferența pătratelor.',
  w:'Paranteze la pătrat, produse de forma (a − b)(a + b), expresii E(x) de adus la o formă simplă. Apar la problema III.2.',
  c:'(a + b)² nu este a² + b². Nu uita termenul din mijloc, 2ab.',
@@ -1267,7 +1394,7 @@ const ATH=[
   if(v===1){const c='x² − '+2*a+'x + '+a*a,o=pickOpt([c,'x² − '+a*a,'x² − '+2*a+'x − '+a*a,'x² + '+2*a+'x + '+a*a],c);return EX('','(x − '+a+')² este egal cu:',o,['Pătratul unei diferențe.','(a − b)² = a² − 2ab + b²','(x − '+a+')² = x² − 2 · x · '+a+' + '+a+'² = '+c+'.']);}
   if(v===2){const c='x² − '+a*a,o=pickOpt([c,'x² + '+a*a,'x² − '+2*a+'x + '+a*a,'x² − '+a],c);return EX('','(x − '+a+')(x + '+a+') este egal cu:',o,['Produsul dintre o diferență și o sumă cu aceiași termeni.','(a − b)(a + b) = a² − b²','(x − '+a+')(x + '+a+') = x² − '+a+'² = '+c+'.']);}
   const n=rnd([2,3,5,6,7]),c=(n+1)+' + 2√'+n,o=pickOpt([c,String(n+1),n+' + 2√'+n,(n+1)+' + √'+n],c);return EX('','(√'+n+' + 1)² este egal cu:',o,['Pătratul unei sume în care un termen este radical.','(a + b)² = a² + 2ab + b²','(√'+n+')² + 2 · √'+n+' · 1 + 1² = '+n+' + 2√'+n+' + 1 = '+c+'.']);}},
-{id:'qdesc',n:'Descompuneri în factori',f:'x² − a² = (x − a)(x + a) · x² + 2ax + a² = (x + a)²',
+{id:'qdesc',n:'Descompuneri în factori',f:'x² − a² = (x − a)(x + a); x² + 2ax + a² = (x + a)²',
  s:'A descompune în factori înseamnă a scrie o sumă ca produs: scoți factorul comun, recunoști o formulă de calcul prescurtat sau cauți două numere cu suma și produsul date.',
  w:'Se cere „descompune”, „simplifică fracția” sau rezolvarea unei ecuații de gradul al II-lea fără formula cu Δ.',
  c:'x² + a² nu se descompune. Doar diferența de pătrate se scrie ca produs.',
@@ -1296,7 +1423,7 @@ const ATH=[
   if(v===1){const a=ri(1,9),b=a+ri(3,9),x=a-b,m=mkz(x,[b-a,a+b,-(a+b)]);return EX('','Soluția ecuației '+a+' − x = '+b+' este:',m,['Ecuație de gradul I, cu minus în fața lui x.','Mut numărul în dreapta: −x = '+b+' − '+a,'−x = '+(b-a)+', deci x = '+nz(x)+'.']);}
   if(v===2){const a=ri(2,5),k=ri(2,6),b=ri(1,7),x=b+k,m=mkz(x,[k-b,b+a*k,a*k,x+1]);return EX('','Soluția ecuației '+a+'(x − '+b+') = '+a*k+' este:',m,['Ecuație cu paranteză.','Împart la '+a+', apoi mut numărul.','x − '+b+' = '+k+', deci x = '+x+'.']);}
   const a=ri(2,5),b=ri(1,6),c=b+ri(1,6),x=a*(c-b),m=mkz(x,[(c-b),a*c+b,a*(c+b),x+a]);return EX('','Soluția ecuației x/'+a+' + '+b+' = '+c+' este:',m,['Ecuație cu x la numărătorul unei fracții.','Mut numărul, apoi înmulțesc cu numitorul.','x/'+a+' = '+(c-b)+', deci x = '+x+'.']);}},
-{id:'qec2',n:'Ecuația de gradul al II-lea',f:'Δ = b² − 4ac · x = (−b ± √Δ) / (2a)',
+{id:'qec2',n:'Ecuația de gradul al II-lea',f:'Δ = b² − 4ac; x = (−b ± √Δ) / (2a)',
  s:'Ecuația ax² + bx + c = 0 se rezolvă cu Δ = b² − 4ac. Dacă Δ > 0 are două soluții, dacă Δ = 0 are una, dacă Δ < 0 nu are soluții reale. Uneori este mai rapid să descompui în factori.',
  w:'O egalitate în care apare x². Apare în probleme cu arii sau cu produse.',
  c:'x² = 9 are două soluții, 3 și −3. La formula cu Δ, atenție la semnul lui b.',
@@ -1346,7 +1473,7 @@ const ATH=[
    if(o.options.filter(onG).length!==1)return this.gen();
    return EX('','Se consideră funcția f : ℝ → ℝ, f(x) = '+lin(a,b)+'. Punctul care aparține graficului funcției este:',o,['Un punct este pe grafic dacă a doua coordonată este valoarea funcției în prima.','A(m, n) ∈ G_f ⇔ f(m) = n','f('+nz(k)+') = '+nz(y)+', deci punctul '+c+' este pe grafic.']);}
   const mm=rnd([1,2,3,-1,-2]),n=a*mm+b,m=mkz(a,[n-b,-a,a+1,n+b]);return EX('','Punctul A('+nz(mm)+', '+nz(n)+') aparține graficului funcției f : ℝ → ℝ, f(x) = ax '+(b<0?'− '+(-b):'+ '+b)+'. Valoarea lui a este:',m,['Punctul este pe grafic, deci coordonatele lui verifică f(x) = y.','f('+nz(mm)+') = '+nz(n),lin(mm,b).replace('x','a')+' = '+nz(n)+', deci '+lin(mm,0).replace('x','a')+' = '+nz(n-b)+' și a = '+nz(a)+'.']);}},
-{id:'qf2',n:'Graficul și axele de coordonate',f:'G_f ∩ Ox: f(x) = 0 · G_f ∩ Oy: x = 0',
+{id:'qf2',n:'Graficul și axele de coordonate',f:'G_f ∩ Ox: f(x) = 0; G_f ∩ Oy: x = 0',
  s:'Graficul intersectează axa Ox în punctul în care f(x) = 0 și axa Oy în punctul (0, f(0)). Împreună cu originea, cele două puncte formează un triunghi dreptunghic, cu catetele pe axe.',
  w:'Se cer punctele în care graficul taie axele, aria triunghiului format cu axele sau punctul de intersecție a două grafice. Este problema III.3 din model.',
  c:'Pe Ox punctul are y = 0, pe Oy are x = 0. La arie lungimile sunt pozitive: folosești modulul coordonatelor.',
@@ -1391,16 +1518,16 @@ const ACARE=[
 {t:'Ai de comparat numerele 3,5(1) și 3,(51).',a:'qzec',w:'Fracții zecimale periodice: scrii mai multe zecimale din fiecare.'},
 {t:'Ai de calculat 2⁵ · 2³ : 2⁴.',a:'qput',x:['qop'],w:'Puteri cu aceeași bază: aduni și scazi exponenții.'},
 {t:'Vrei să scrii √50 în forma cea mai simplă.',a:'qrad',w:'Scoți factorul pătrat perfect de sub radical: √50 = 5√2.'},
-{t:'Ai de rezolvat |x − 3| = 5.',a:'qmod',x:['qec1'],w:'Ecuație cu modul: expresia din modul poate fi 5 sau −5.'},
+{t:'Ai de rezolvat |x − 3| = 5.',a:'qmod',x:['qec1','qec2'],w:'Ecuație cu modul: expresia din modul poate fi 5 sau −5.'},
 {t:'Un elev are nota 8 la teză, cu pondere 1, și media 9 la oral, cu pondere 3. Vrei media finală.',a:'qmed',w:'Medie aritmetică ponderată.'},
 {t:'Într-o pungă sunt 4 bomboane cu lămâie și 6 cu căpșuni. Vrei șansa de a scoate una cu lămâie.',a:'qprob',x:['qfr'],w:'Cazuri favorabile supra cazuri posibile.'},
-{t:'O diagramă arată vânzările pe 5 luni și ți se cere să verifici dacă o lună a vândut dublul alteia.',a:'qstat',w:'Citești valorile de pe diagramă și le compari.'},
+{t:'O diagramă arată vânzările pe 5 luni și ți se cere să verifici dacă o lună a vândut dublul alteia.',a:'qstat',x:['qprop'],w:'Citești valorile de pe diagramă și le compari.'},
 {t:'Ai de desfăcut paranteza (x + 3)².',a:'qfcp',x:['qdesc'],w:'Pătratul unei sume: x² + 6x + 9.'},
 {t:'Ai de scris x² − 9 ca produs.',a:'qdesc',x:['qfcp'],w:'Diferență de pătrate: (x − 3)(x + 3).'},
-{t:'Ai de simplificat fracția (x² − 4) / (x − 2).',a:'qfa',x:['qdesc'],w:'Fracție algebrică: descompui numărătorul și simplifici.'},
+{t:'Ai de simplificat fracția (x² − 4) / (x − 2).',a:'qfa',x:['qdesc','qfcp'],w:'Fracție algebrică: descompui numărătorul și simplifici.'},
 {t:'Ai de rezolvat 2 − x = 8.',a:'qec1',w:'O necunoscută la puterea întâi: ecuație de gradul I.'},
 {t:'Ai de rezolvat x² − 5x + 6 = 0.',a:'qec2',x:['qdesc'],w:'Apare x²: ecuație de gradul al II-lea.'},
-{t:'La un spectacol s-au vândut bilete de 20 de lei și de 10 lei. Știi câte bilete s-au vândut în total și suma încasată.',a:'qsis',x:['qpb'],w:'Două necunoscute și două condiții: sistem de două ecuații.'},
+{t:'La un spectacol s-au vândut bilete de 20 de lei și de 10 lei. Știi câte bilete s-au vândut în total și suma încasată.',a:'qsis',x:['qpb','qec1'],w:'Două necunoscute și două condiții: sistem de două ecuații.'},
 {t:'Ai de rezolvat 3x − 5 ≤ 7.',a:'qinec',x:['qec1'],w:'Semn de inegalitate: inecuație; soluția este un interval.'},
 {t:'Funcția este f(x) = 2x − 4 și vrei să știi dacă punctul A(3, 2) este pe grafic.',a:'qf1',x:['qf2'],w:'Calculezi f(3) și compari cu a doua coordonată.'},
 {t:'Funcția este f(x) = 2x − 4 și vrei aria triunghiului format de grafic cu axele.',a:'qf2',x:['qf1'],w:'Afli punctele de intersecție cu axele; triunghiul este dreptunghic în origine.'}
@@ -1473,6 +1600,21 @@ function optBtns(list,ans,one,picked){const done=picked!==null&&picked!==undefin
 const stepsHtml=(s,lab)=>'<ol class="app"><li><b>Recunosc.</b> '+s[0]+'</li><li><b>'+lab+'.</b> '+s[1]+'</li><li><b>Calculez.</b> '+s[2]+'</li></ol>';
 const mkItemOf=(slots,i)=>{const e=rnd(slots[i])();e.t=i;if(!e.why)e.why=e.steps[0]+' '+e.steps[1]+(/[.!?]$/.test(e.steps[1])?' ':'. ')+e.steps[2];return e;};
 
+
+/* Reasezare vizuala: aceleasi elemente si aceleasi evenimente pe orice ecran. */
+function fitStudyLayout(el,kind){
+ if(!el)return;
+ el.classList.add('study-panel');el.dataset.study=kind;
+ const figure=Array.from(el.children).find(n=>n.matches('svg.fig'));
+ if(!figure)return;
+ const grid=document.createElement('div'),art=document.createElement('div'),content=document.createElement('div');
+ grid.className='study-layout';art.className='study-figure';content.className='study-content';
+ let next=figure.nextSibling;art.appendChild(figure);
+ if(next&&next.nodeType===1&&next.classList.contains('cap2')){const after=next.nextSibling;art.appendChild(next);next=after;}
+ while(next){const after=next.nextSibling;content.appendChild(next);next=after;}
+ grid.append(art,content);el.appendChild(grid);
+}
+
 function topicUI(C){const st={mode:'lista',id:null,lvl:1,ex:null,picked:null,mix:false,care:null,last:null,cs:[0,0],demo:null,tpl:null,card:null},box=$(C.box),by=id=>C.TH.find(t=>t.id===id);
  store[C.xk]=store[C.xk]||{l2:[0,0],l3:[0,0]};
  const L2by=id=>C.L2.filter(x=>x.tags.includes(id)),L3by=id=>C.L3.filter(x=>x.tags.includes(id));
@@ -1501,7 +1643,7 @@ function topicUI(C){const st={mode:'lista',id:null,lvl:1,ex:null,picked:null,mix
    h+='<div class="card"><div class="qhead"><span class="cap">'+C.careCap+'</span><span class="pts">'+st.cs[0]+' din '+st.cs[1]+'</span></div><p class="q">'+c.it.t+'</p>'+optBtns(c.names.map(id=>by(id).n),ai,true,st.picked);
    if(done)h+='<div class="why"><b>'+(st.picked===ai?'Corect.':'Greșit.')+'</b> '+c.it.w+'</div><div class="row"><button class="btn primary" data-go="care">Altă situație</button><button class="btn" data-th="'+c.it.a+'">Vezi tema</button></div>';
    h+='</div>';}
-  box.innerHTML=h;mount3(box,item);}
+  box.innerHTML=h;box.dataset.mode=m;fitStudyLayout($('.card:not(.list)',box),m==='card'?'lesson':'exercise');mount3(box,item);}
  box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;let nav=true;const d=b.dataset;
   if(d.go){if(d.go==='lista'){st.mode='lista';st.mix=false;}if(d.go==='mix'){st.mode='ex';st.mix=true;newEx();}if(d.go==='care'){st.mode='care';newCare();}}
   else if(d.lv){st.lvl=+d.lv;newEx();}
@@ -1524,7 +1666,7 @@ function quizUI(C){const el=$(C.box);let q=null;
   const it=q.items[q.i],done=q.picked!==null;
   let h='<div class="qhead"><span class="cap">Itemul '+(q.i+1)+' din 6 · '+C.types[it.t]+'</span><span class="pts">5p</span></div><div class="qdots">'+[0,1,2,3,4,5].map(k=>'<i class="'+(k<q.res.length?(q.res[k]?'ok':'no'):k===q.i?'cur':'')+'"></i>').join('')+'</div>'+it.fig+'<p class="q">'+it.q+'</p>'+optBtns(it.options,it.ans,false,q.picked);
   if(done)h+='<div class="why"><b>'+(q.picked===it.ans?'Corect, 5 puncte.':'Greșit, 0 puncte. La grilă nu există punctaj parțial.')+'</b> '+it.why+'</div><div class="row"><button class="btn primary" data-q="next">'+(q.i<5?'Următorul item':'Vezi rezultatul')+'</button></div>';
-  el.innerHTML=h;mountItem(el,it);}
+  el.innerHTML=h;fitStudyLayout(el,'quiz');mountItem(el,it);}
  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.q==='new'){fresh();return;}
   if(b.dataset.q==='next'){q.i++;q.picked=null;draw();return;}
@@ -1546,7 +1688,7 @@ function probUI(C){const chips=$(C.chips),card=$(C.card);let cur=null,pS={r:0,h:
   h+='<p class="note">Puncte din barem parcurse: <b>'+pS.r+' din 5</b></p><div class="row">';
   if(pS.r<5)h+='<button class="btn" data-p="hint"'+(pS.h?' disabled':'')+'>Dă-mi un indiciu</button><button class="btn primary" data-p="step">Arată pasul următor</button>';
   h+=(pS.r>0?'<button class="btn" data-p="reset">De la capăt</button>':'')+(p.kind==='b'?'<button class="btn" data-p="new">Aceeași problemă, alte numere</button>':'')+'</div>';
-  card.innerHTML=h;mountProb(card,p,pS.r);}
+  card.innerHTML=h;fitStudyLayout(card,'problem');mountProb(card,p,pS.r);}
  chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m!==undefined)open('m',+b.dataset.m);else if(b.dataset.b!==undefined)open('b',+b.dataset.b);try{card.scrollIntoView({block:'start'});}catch(x){}});
  card.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.p;
   if(a==='hint')pS.h=true;
@@ -1584,7 +1726,7 @@ function drawSim(){const el=$('#simBox');let h='',item=null,pr=null;
   if(!sim.shown)h+='<p class="note">Rezolvă pe hârtie, complet, ca la examen. Când ai terminat, compară cu baremul.</p><div class="row"><button class="btn primary" data-s="show">Am terminat, arată baremul</button><button class="btn" data-s="stop">Oprește simularea</button></div>';
   else h+='<span class="cap">Barem · bifează pașii pe care i-ai scris corect</span><ul class="steps">'+pr.steps.map((s,i)=>'<li><input type="checkbox" id="sc'+i+'" data-c="'+i+'"'+(c[i]?' checked':'')+'><label for="sc'+i+'">'+s.text+' <b>(1p)</b></label></li>').join('')+'</ul><div class="row"><button class="btn primary" data-s="next">'+(sim.pi<sim.probs.length-1?'Problema următoare':'Vezi rezultatul')+'</button></div>';}
  else{const tot=sim.g+sim.p;h='<span class="cap">Rezultatul simulării · '+SIMM[sim.mode].n+'</span><h3>'+tot+' din '+sim.max+' de puncte</h3><p>Grilă: <b>'+sim.g+' din '+sim.items.length*5+'</b>. Subiectul al III-lea, autoevaluat: <b>'+sim.p+' din '+sim.probs.length*5+'</b>. Timp folosit: '+tfmt(sim.used)+'.'+(sim.mode==='tot'?' Cu cele 10 puncte din oficiu, nota estimată este <b>'+fmt((tot+10)/10)+'</b>.':'')+'</p><ul class="res">'+sim.items.map((it,i)=>{const ok=sim.ans[i]===it.ans;return '<li><span>'+it.lab+(ok?'':'<small>Corect: '+it.options[it.ans]+'. '+it.why+'</small>')+'</span><span class="'+(ok?'y':'n')+'">'+(ok?'5p':'0p')+'</span></li>';}).join('')+sim.probs.map((p,i)=>'<li><span>III · '+p.title+'</span><span class="y">'+sim.chk[i].filter(Boolean).length+'p din 5</span></li>').join('')+'</ul><div class="row"><button class="btn primary" data-s="close">Închide</button></div>';}
- el.innerHTML=h;if(item)mountItem(el,item);if(pr)mountProb(el,pr,0);}
+ el.innerHTML=h;fitStudyLayout(el,'simulation');if(item)mountItem(el,item);if(pr)mountProb(el,pr,0);}
 $('#simBox').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset.s;
  if(SIMM[s]){simStart(s);return;}
  if(s==='stop'||s==='close'){sim.on=false;clearInterval(sim.timer);drawSim();drawProgress();return;}
@@ -1612,6 +1754,25 @@ function route(){let h=location.hash.slice(1);if(h==='corpuri')h='figuri';const 
  if(h==='examen')drawProgress();window.scrollTo(0,0);}
 window.addEventListener('hashchange',route);
 document.documentElement.classList.add('js');route();
+
+/* Latimea ferestrei stabileste afisarea; nu depindem de numele dispozitivului. */
+(function(){
+ const root=document.documentElement,nav=$('nav.tabs'),button=$('#fullScreenBtn'),message=$('#screenMessage');
+ let frame=0,messageTimer=null;
+ const measure=()=>{frame=0;root.style.setProperty('--nav-height',Math.ceil(nav.getBoundingClientRect().height)+'px');};
+ const schedule=()=>{if(!frame)frame=requestAnimationFrame(measure);};
+ if(typeof ResizeObserver!=='undefined')new ResizeObserver(schedule).observe(nav);
+ window.addEventListener('resize',schedule,{passive:true});
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(schedule);
+ const sync=()=>{const active=!!document.fullscreenElement;button.textContent=active?'Iesire din ecran complet':'Ecran complet';button.setAttribute('aria-pressed',String(active));schedule();};
+ button.hidden=!(document.fullscreenEnabled&&root.requestFullscreen);
+ button.addEventListener('click',async()=>{
+  try{if(document.fullscreenElement)await document.exitFullscreen();else await root.requestFullscreen();}
+  catch(e){message.textContent='Pentru ecran complet, apasa F11 in browser.';message.hidden=false;clearTimeout(messageTimer);messageTimer=setTimeout(()=>{message.hidden=true;},5000);}
+ });
+ document.addEventListener('fullscreenchange',sync);schedule();
+})();
+
 })();
 </script>
 </body>
